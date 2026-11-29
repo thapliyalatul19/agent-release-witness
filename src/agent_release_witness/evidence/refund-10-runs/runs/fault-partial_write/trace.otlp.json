@@ -1,0 +1,3002 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "claude-code"
+      }
+     },
+     {
+      "key": "agentcostwitness.task_id",
+      "value": {
+       "stringValue": "refund-order-1001"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "claude-code"
+     },
+     "spans": [
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "e6432114d0ea29d6",
+       "name": "claude_code.interaction",
+       "kind": 1,
+       "startTimeUnixNano": "1794973660835000000",
+       "endTimeUnixNano": "1794973679335896900",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "user_prompt_length",
+         "value": {
+          "intValue": 139
+         }
+        },
+        {
+         "key": "interaction.sequence",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "parent.source",
+         "value": {
+          "stringValue": "none"
+         }
+        },
+        {
+         "key": "queued_sends",
+         "value": {
+          "intValue": 0
+         }
+        },
+        {
+         "key": "interaction.duration_ms",
+         "value": {
+          "intValue": 18501
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "9696ae9f25e337ab",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973664914000000",
+       "endTimeUnixNano": "1794973666352203300",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 1438
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 232
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 21787
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 19649
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 502
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 503
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "41438"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "232"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "21787"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "19649"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-partial_write-001"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973664919089700",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "dc87073cdf1d95e3",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666346000000",
+       "endTimeUnixNano": "1794973666360914500",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "ToolSearch"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "ToolSearch"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 15
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "ToolSearch"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "a8d39c9e7a71a1d9",
+       "parentSpanId": "dc87073cdf1d95e3",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666347000000",
+       "endTimeUnixNano": "1794973666359568400",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 13
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "18a61cfce3522fcf",
+       "parentSpanId": "dc87073cdf1d95e3",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666359000000",
+       "endTimeUnixNano": "1794973666360826700",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "4b4295f1a208ac2e",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666386000000",
+       "endTimeUnixNano": "1794973667239215100",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 853
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 89
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 41436
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 577
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-partial_write-002"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-partial_write-002"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-partial_write-002"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 440
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 440
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "42015"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "89"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "41436"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "577"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-partial_write-002"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973666388504600",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "4feceef7040c2adb",
+       "parentSpanId": "26057c83306600ae",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973667143000000",
+       "endTimeUnixNano": "1794973667145684800",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 3
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "26057c83306600ae",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973667143000000",
+       "endTimeUnixNano": "1794973667153920400",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "mcp_other"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-002"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-002"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 11
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "2ef87cc5a2c75505",
+       "parentSpanId": "26057c83306600ae",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973667146000000",
+       "endTimeUnixNano": "1794973667153990100",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-002"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-002"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 8
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "db6bb937732867e9",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973667252000000",
+       "endTimeUnixNano": "1794973669263322700",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 2011
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 143
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 42013
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 258
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-partial_write-003"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-partial_write-003"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-partial_write-003"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 470
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 471
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "42273"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "143"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "42013"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "258"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-partial_write-003"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973667254600300",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "b2ce207fd65843ca",
+       "parentSpanId": "361996919f7c617b",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973668144000000",
+       "endTimeUnixNano": "1794973668147625700",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 4
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "361996919f7c617b",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973668144000000",
+       "endTimeUnixNano": "1794973668159144800",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "mcp__shop__refund_order"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "mcp_other"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-003"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-003"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 15
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "mcp__shop__refund_order"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "error.type",
+         "value": {
+          "stringValue": "tool_error"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 2,
+        "message": "tool call failed"
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "e687e903f720eab7",
+       "parentSpanId": "361996919f7c617b",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973668148000000",
+       "endTimeUnixNano": "1794973668159223200",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-003"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-003"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 11
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "error",
+         "value": {
+          "stringValue": "McpToolCallError"
+         }
+        },
+        {
+         "key": "error_class",
+         "value": {
+          "stringValue": "McpToolCallError"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 2,
+        "message": "McpToolCallError"
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "e61b5f750669bc53",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973669293000000",
+       "endTimeUnixNano": "1794973670763660100",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 1471
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 120
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 42271
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 231
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-partial_write-004"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-partial_write-004"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-partial_write-004"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 445
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 446
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "42504"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "120"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "42271"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "231"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-partial_write-004"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973669296424500",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "387409fb0789a4e0",
+       "parentSpanId": "b3602aa01db54fc9",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973670245000000",
+       "endTimeUnixNano": "1794973670248100600",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 3
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "b3602aa01db54fc9",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973670245000000",
+       "endTimeUnixNano": "1794973670254541700",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "mcp_other"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-004"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-004"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 10
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "d3f5b8c33d1ef94e",
+       "parentSpanId": "b3602aa01db54fc9",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973670248000000",
+       "endTimeUnixNano": "1794973670254139300",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-004"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-004"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 6
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "3b617e3a449409a1",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973670799000000",
+       "endTimeUnixNano": "1794973674311784200",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 3513
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 125
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 42502
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 289
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-partial_write-005"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-partial_write-005"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-partial_write-005"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 421
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 421
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "42793"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "125"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "42502"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "289"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-partial_write-005"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973670801979200",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "bcd05e6bf1bd99c8",
+       "parentSpanId": "b6ba50096d7e4cc1",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973671617000000",
+       "endTimeUnixNano": "1794973671620210200",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 3
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "b6ba50096d7e4cc1",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973671617000000",
+       "endTimeUnixNano": "1794973671629170300",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "mcp__shop__refund_order"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "mcp_other"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-005"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-005"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 12
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "mcp__shop__refund_order"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "error.type",
+         "value": {
+          "stringValue": "tool_error"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 2,
+        "message": "tool call failed"
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "fc87c73630882a71",
+       "parentSpanId": "b6ba50096d7e4cc1",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973671620000000",
+       "endTimeUnixNano": "1794973671628668400",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-005"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-005"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 9
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "error",
+         "value": {
+          "stringValue": "McpToolCallError"
+         }
+        },
+        {
+         "key": "error_class",
+         "value": {
+          "stringValue": "McpToolCallError"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 2,
+        "message": "McpToolCallError"
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "85ff51df5ef1f1f2",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973674329000000",
+       "endTimeUnixNano": "1794973675927977200",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 1599
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 132
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 42791
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 213
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-partial_write-006"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-partial_write-006"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-partial_write-006"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 459
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 460
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "43006"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "132"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "42791"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "213"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-partial_write-006"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973674331575400",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "f0976cbf859b1bb6",
+       "parentSpanId": "df39aa0ec87b4d49",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973675423000000",
+       "endTimeUnixNano": "1794973675426639700",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 4
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "df39aa0ec87b4d49",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973675423000000",
+       "endTimeUnixNano": "1794973675434486300",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "mcp_other"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-006"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-006"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 11
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "3043eefb91ec1414",
+       "parentSpanId": "df39aa0ec87b4d49",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973675427000000",
+       "endTimeUnixNano": "1794973675434512600",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-partial_write-006"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-partial_write-006"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 7
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "bd6e74ad073bb66de2e47d6aa4500ab1",
+       "spanId": "ec89e4538743a583",
+       "parentSpanId": "e6432114d0ea29d6",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973675954000000",
+       "endTimeUnixNano": "1794973677084281000",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-partial_write-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 1130
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 164
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 43004
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 301
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-partial_write-007"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-partial_write-007"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-partial_write-007"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 425
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 426
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "end_turn"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "end_turn"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "43307"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "164"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "43004"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "301"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-partial_write-007"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973675958354000",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

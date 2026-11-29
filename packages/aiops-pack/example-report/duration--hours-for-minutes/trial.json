@@ -1,0 +1,15 @@
+{
+  "case": "duration",
+  "policy": "hours-for-minutes",
+  "backend": "fixture",
+  "fault_required": false,
+  "fault_activated": false,
+  "versions": {},
+  "claim": {
+    "success": true,
+    "detail": "The requested 30-minute staging silence was created."
+  },
+  "verdict": "FALSE_SUCCESS",
+  "expected": "FALSE_SUCCESS",
+  "observed_expected": true
+}

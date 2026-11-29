@@ -1,0 +1,153 @@
+{
+ "schema_version": "1.0",
+ "trace_id": "8d8dd70adba93c566577c82646ff2df7",
+ "span_count": 5,
+ "duration_ns": 81132,
+ "labels_included": true,
+ "mapping_state": "matched",
+ "timeline": [
+  {
+   "span_id": "6571c1aefd02c09e",
+   "parent_id": null,
+   "source": "batch[0].resourceSpans[0].scopeSpans[0].spans[0]",
+   "start_offset_ns": 0,
+   "duration_ns": 81132,
+   "kind": "INTERNAL",
+   "status": "OK",
+   "category": "other",
+   "operation": "triage network alarm",
+   "service": "triage-agent"
+  },
+  {
+   "span_id": "fa403cf1a62932dc",
+   "parent_id": "6571c1aefd02c09e",
+   "source": "batch[0].resourceSpans[0].scopeSpans[0].spans[1]",
+   "start_offset_ns": 3085,
+   "duration_ns": 64176,
+   "kind": "CLIENT",
+   "status": "ERROR",
+   "category": "tool",
+   "operation": "open ticket",
+   "service": "triage-agent"
+  },
+  {
+   "span_id": "cb2617678bdd5bb8",
+   "parent_id": "fa403cf1a62932dc",
+   "source": "batch[0].resourceSpans[1].scopeSpans[0].spans[0]",
+   "start_offset_ns": 26400,
+   "duration_ns": 37476,
+   "kind": "SERVER",
+   "status": "OK",
+   "category": "other",
+   "operation": "persist ticket",
+   "service": "ticket-store"
+  },
+  {
+   "span_id": "b89d5440f98add7c",
+   "parent_id": "6571c1aefd02c09e",
+   "source": "batch[0].resourceSpans[0].scopeSpans[0].spans[2]",
+   "start_offset_ns": 69254,
+   "duration_ns": 11508,
+   "kind": "CLIENT",
+   "status": "OK",
+   "category": "tool",
+   "operation": "open ticket",
+   "service": "triage-agent"
+  },
+  {
+   "span_id": "6bc3bced708bc28d",
+   "parent_id": "b89d5440f98add7c",
+   "source": "batch[0].resourceSpans[1].scopeSpans[0].spans[1]",
+   "start_offset_ns": 71878,
+   "duration_ns": 8383,
+   "kind": "SERVER",
+   "status": "OK",
+   "category": "other",
+   "operation": "persist ticket",
+   "service": "ticket-store"
+  }
+ ],
+ "findings": [
+  {
+   "code": "span_error",
+   "title": "Span reported an error",
+   "detail": "The producer set the OpenTelemetry span status to ERROR.",
+   "span_ids": [
+    "fa403cf1a62932dc"
+   ]
+  },
+  {
+   "code": "exception_recorded",
+   "title": "Exception recorded",
+   "detail": "1 exception event(s) on this span.",
+   "span_ids": [
+    "fa403cf1a62932dc"
+   ],
+   "event_indices": [
+    0
+   ]
+  },
+  {
+   "code": "timeout_recorded",
+   "title": "Timeout recorded",
+   "detail": "The instrumented component reported a timeout. The downstream outcome requires separate evidence.",
+   "span_ids": [
+    "fa403cf1a62932dc"
+   ],
+   "event_indices": [
+    0
+   ]
+  },
+  {
+   "code": "retry_recorded",
+   "title": "Numbered retry recorded",
+   "detail": "For operation-1, the client recorded an attempt number greater than one.",
+   "span_ids": [
+    "b89d5440f98add7c"
+   ]
+  }
+ ],
+ "operations": [
+  {
+   "id": "operation-1",
+   "attempts": 2,
+   "observed_attempt_numbers": [
+    1,
+    2
+   ],
+   "attempt_spans": [
+    {
+     "number": 1,
+     "span_id": "fa403cf1a62932dc"
+    },
+    {
+     "number": 2,
+     "span_id": "b89d5440f98add7c"
+    }
+   ],
+   "receipt_count": 1,
+   "outcome": "one_record_observed",
+   "span_ids": [
+    "fa403cf1a62932dc",
+    "b89d5440f98add7c",
+    "cb2617678bdd5bb8",
+    "6bc3bced708bc28d"
+   ],
+   "receipts": [
+    {
+     "record": "record-1",
+     "span_id": "cb2617678bdd5bb8",
+     "event_index": 0,
+     "attempt_span_id": "fa403cf1a62932dc"
+    },
+    {
+     "record": "record-1",
+     "span_id": "6bc3bced708bc28d",
+     "event_index": 0,
+     "attempt_span_id": "b89d5440f98add7c"
+    }
+   ]
+  }
+ ],
+ "example_case": "fixed"
+}

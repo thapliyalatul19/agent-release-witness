@@ -1,0 +1,783 @@
+{
+  "schema_version": "1.0",
+  "tool": "agentcostwitness",
+  "tool_version": "0.1.0",
+  "verdict": "INCONCLUSIVE",
+  "exit_code": 2,
+  "summary": {
+    "matched_tasks": 2,
+    "unmatched_baseline": 0,
+    "unmatched_candidate": 0,
+    "baseline_runs": 2,
+    "candidate_runs": 2,
+    "blocking_findings": 0,
+    "inconclusive_findings": 2
+  },
+  "prices": {
+    "as_of": "2026-11-17",
+    "currency": "USD",
+    "sha256": "d74248579aeb0a21f34ccc865242507059bcb22e830313a9de448db4e72dae29",
+    "missing_cache": "unknown"
+  },
+  "policy": {
+    "schema_version": "1.0",
+    "minimum_samples": 3,
+    "allow_single_sample": false,
+    "effective_minimum_samples": 3,
+    "unmatched_tasks": "inconclusive",
+    "limits": {
+      "cost": {
+        "max_increase_pct": 15
+      },
+      "model_calls": {
+        "max": 40
+      }
+    },
+    "sha256": "8439f9f62292d1d026601bcdf41cc84c2e452a54245dd2c93153e443859ae702"
+  },
+  "settings": {
+    "task_attribute": "agentcostwitness.task_id",
+    "retry_attribute": "agentcostwitness.retry",
+    "attempt_attribute": "agentcostwitness.attempt",
+    "labels": "visible",
+    "statistics": "descriptive_not_significance_tests"
+  },
+  "sources": {
+    "baseline": {
+      "files": 1,
+      "spans": 10,
+      "duplicates": 0,
+      "sha256": [
+        "6c9ebf587e2b5c03c573f06c326d17e554e3096cbffc7ea584ed935dca49103b"
+      ]
+    },
+    "candidate": {
+      "files": 1,
+      "spans": 18,
+      "duplicates": 0,
+      "sha256": [
+        "2b338323c8955e9af76d9e980a0efa817ce76c579bb51f51c17f1cd726aa2c8b"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "task": "route-ticket",
+      "status": "matched",
+      "baseline_samples": 1,
+      "candidate_samples": 1,
+      "sample_quality": "single_sample",
+      "metrics": {
+        "input_tokens": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 3600,
+            "p25": 3600,
+            "median": 3600,
+            "p75": 3600,
+            "max": 3600
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 8400,
+            "p25": 8400,
+            "median": 8400,
+            "p75": 8400,
+            "max": 8400
+          },
+          "change_pct": 133.33333333333334,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "output_tokens": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 240,
+            "p25": 240,
+            "median": 240,
+            "p75": 240,
+            "max": 240
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 560,
+            "p25": 560,
+            "median": 560,
+            "p75": 560,
+            "max": 560
+          },
+          "change_pct": 133.33333333333334,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "cached_tokens": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "change_pct": 0,
+          "change_kind": "equal_zero",
+          "ranges_overlap": true
+        },
+        "cache_write_tokens": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "change_pct": 0,
+          "change_kind": "equal_zero",
+          "ranges_overlap": true
+        },
+        "model_calls": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 3,
+            "p25": 3,
+            "median": 3,
+            "p75": 3,
+            "max": 3
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 7,
+            "p25": 7,
+            "median": 7,
+            "p75": 7,
+            "max": 7
+          },
+          "change_pct": 133.33333333333334,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "tool_calls": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 2,
+            "p25": 2,
+            "median": 2,
+            "p75": 2,
+            "max": 2
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 6,
+            "p25": 6,
+            "median": 6,
+            "p75": 6,
+            "max": 6
+          },
+          "change_pct": 200,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "retries": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 8,
+            "p25": 8,
+            "median": 8,
+            "p75": 8,
+            "max": 8
+          },
+          "change_pct": null,
+          "change_kind": "from_zero",
+          "ranges_overlap": false
+        },
+        "wall_time_ms": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 8000,
+            "p25": 8000,
+            "median": 8000,
+            "p75": 8000,
+            "max": 8000
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 22000,
+            "p25": 22000,
+            "median": 22000,
+            "p75": 22000,
+            "max": 22000
+          },
+          "change_pct": 175,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "cost": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 0.00912,
+            "p25": 0.00912,
+            "median": 0.00912,
+            "p75": 0.00912,
+            "max": 0.00912
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 0.02128,
+            "p25": 0.02128,
+            "median": 0.02128,
+            "p75": 0.02128,
+            "max": 0.02128
+          },
+          "change_pct": 133.33333333333334,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "input_tokens_per_call": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 1200,
+            "p25": 1200,
+            "median": 1200,
+            "p75": 1200,
+            "max": 1200
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 1200,
+            "p25": 1200,
+            "median": 1200,
+            "p75": 1200,
+            "max": 1200
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "cache_hit_ratio": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "change_pct": 0,
+          "change_kind": "equal_zero",
+          "ranges_overlap": true
+        },
+        "max_tool_repetitions": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 2,
+            "p25": 2,
+            "median": 2,
+            "p75": 2,
+            "max": 2
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 6,
+            "p25": 6,
+            "median": 6,
+            "p75": 6,
+            "max": 6
+          },
+          "change_pct": 200,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        }
+      },
+      "models": {
+        "baseline": [
+          "demo/demo-small"
+        ],
+        "candidate": [
+          "demo/demo-small"
+        ]
+      },
+      "tools": {
+        "baseline": [
+          "lookup-routing"
+        ],
+        "candidate": [
+          "lookup-routing"
+        ]
+      }
+    },
+    {
+      "task": "summarize-incident",
+      "status": "matched",
+      "baseline_samples": 1,
+      "candidate_samples": 1,
+      "sample_quality": "single_sample",
+      "metrics": {
+        "input_tokens": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 40000,
+            "p25": 40000,
+            "median": 40000,
+            "p75": 40000,
+            "max": 40000
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 40000,
+            "p25": 40000,
+            "median": 40000,
+            "p75": 40000,
+            "max": 40000
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "output_tokens": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 200,
+            "p25": 200,
+            "median": 200,
+            "p75": 200,
+            "max": 200
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 200,
+            "p25": 200,
+            "median": 200,
+            "p75": 200,
+            "max": 200
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "cached_tokens": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 36000,
+            "p25": 36000,
+            "median": 36000,
+            "p75": 36000,
+            "max": 36000
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "change_pct": -100,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "cache_write_tokens": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "change_pct": 0,
+          "change_kind": "equal_zero",
+          "ranges_overlap": true
+        },
+        "model_calls": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 2,
+            "p25": 2,
+            "median": 2,
+            "p75": 2,
+            "max": 2
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 2,
+            "p25": 2,
+            "median": 2,
+            "p75": 2,
+            "max": 2
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "tool_calls": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 1,
+            "p25": 1,
+            "median": 1,
+            "p75": 1,
+            "max": 1
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 1,
+            "p25": 1,
+            "median": 1,
+            "p75": 1,
+            "max": 1
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "retries": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "change_pct": 0,
+          "change_kind": "equal_zero",
+          "ranges_overlap": true
+        },
+        "wall_time_ms": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 8000,
+            "p25": 8000,
+            "median": 8000,
+            "p75": 8000,
+            "max": 8000
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 8000,
+            "p25": 8000,
+            "median": 8000,
+            "p75": 8000,
+            "max": 8000
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "cost": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 0.0168,
+            "p25": 0.0168,
+            "median": 0.0168,
+            "p75": 0.0168,
+            "max": 0.0168
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 0.0816,
+            "p25": 0.0816,
+            "median": 0.0816,
+            "p75": 0.0816,
+            "max": 0.0816
+          },
+          "change_pct": 385.7142857142857,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "input_tokens_per_call": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 20000,
+            "p25": 20000,
+            "median": 20000,
+            "p75": 20000,
+            "max": 20000
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 20000,
+            "p25": 20000,
+            "median": 20000,
+            "p75": 20000,
+            "max": 20000
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "cache_hit_ratio": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 0.9,
+            "p25": 0.9,
+            "median": 0.9,
+            "p75": 0.9,
+            "max": 0.9
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "change_pct": -100,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "max_tool_repetitions": {
+          "baseline": {
+            "n": 1,
+            "missing": 0,
+            "min": 1,
+            "p25": 1,
+            "median": 1,
+            "p75": 1,
+            "max": 1
+          },
+          "candidate": {
+            "n": 1,
+            "missing": 0,
+            "min": 1,
+            "p25": 1,
+            "median": 1,
+            "p75": 1,
+            "max": 1
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        }
+      },
+      "models": {
+        "baseline": [
+          "demo/demo-small"
+        ],
+        "candidate": [
+          "demo/demo-small"
+        ]
+      },
+      "tools": {
+        "baseline": [
+          "fetch-incident"
+        ],
+        "candidate": [
+          "fetch-incident"
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "code": "INSUFFICIENT_SAMPLES",
+      "severity": "warning",
+      "task": "route-ticket",
+      "baseline": 1,
+      "candidate": 1,
+      "change_pct": 0,
+      "metric": null,
+      "message": "Too few independent runs for the configured budget decision; this is a single sample comparison.",
+      "blocking": false,
+      "inconclusive": true,
+      "evidence": {
+        "required_per_side": 3,
+        "single_sample": true
+      }
+    },
+    {
+      "code": "MORE_MODEL_CALLS",
+      "severity": "info",
+      "task": "route-ticket",
+      "baseline": 3,
+      "candidate": 7,
+      "change_pct": 133.33333333333334,
+      "metric": "model_calls",
+      "message": "More model calls were observed per run.",
+      "blocking": false,
+      "inconclusive": false,
+      "evidence": {
+        "statistic": "median",
+        "ranges_overlap": false,
+        "interpretation": "observed_signal_not_proven_cause"
+      }
+    },
+    {
+      "code": "MORE_OUTPUT_TOKENS",
+      "severity": "info",
+      "task": "route-ticket",
+      "baseline": 240,
+      "candidate": 560,
+      "change_pct": 133.33333333333334,
+      "metric": "output_tokens",
+      "message": "More output tokens were observed per run.",
+      "blocking": false,
+      "inconclusive": false,
+      "evidence": {
+        "statistic": "median",
+        "ranges_overlap": false,
+        "interpretation": "observed_signal_not_proven_cause"
+      }
+    },
+    {
+      "code": "MORE_RETRIES",
+      "severity": "info",
+      "task": "route-ticket",
+      "baseline": 0,
+      "candidate": 8,
+      "change_pct": null,
+      "metric": "retries",
+      "message": "More explicitly marked retry calls were observed per run.",
+      "blocking": false,
+      "inconclusive": false,
+      "evidence": {
+        "statistic": "median",
+        "ranges_overlap": false,
+        "interpretation": "observed_signal_not_proven_cause"
+      }
+    },
+    {
+      "code": "TOOL_REPETITION",
+      "severity": "info",
+      "task": "route-ticket",
+      "baseline": 2,
+      "candidate": 6,
+      "change_pct": 200,
+      "metric": "max_tool_repetitions",
+      "message": "Repeated calls to the same tool increased. Inspect for an unintended loop; repetition alone does not prove one.",
+      "blocking": false,
+      "inconclusive": false,
+      "evidence": {
+        "minimum_candidate_repetitions": 3
+      }
+    },
+    {
+      "code": "INSUFFICIENT_SAMPLES",
+      "severity": "warning",
+      "task": "summarize-incident",
+      "baseline": 1,
+      "candidate": 1,
+      "change_pct": 0,
+      "metric": null,
+      "message": "Too few independent runs for the configured budget decision; this is a single sample comparison.",
+      "blocking": false,
+      "inconclusive": true,
+      "evidence": {
+        "required_per_side": 3,
+        "single_sample": true
+      }
+    },
+    {
+      "code": "CACHE_HIT_LOSS",
+      "severity": "info",
+      "task": "summarize-incident",
+      "baseline": 0.9,
+      "candidate": 0,
+      "change_pct": -100,
+      "metric": "cache_hit_ratio",
+      "message": "The observed cache-read share of input tokens fell.",
+      "blocking": false,
+      "inconclusive": false,
+      "evidence": {
+        "percentage_point_change": -90,
+        "interpretation": "observed_signal_not_proven_cause"
+      }
+    }
+  ]
+}

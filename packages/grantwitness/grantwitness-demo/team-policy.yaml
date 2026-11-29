@@ -1,0 +1,16 @@
+# What the team believes it granted the refund agent.
+agent: refund-agent
+
+grant:
+  - get_order
+  - list_orders
+  - refund_order
+  - issue_store_credit   # removed from the server last quarter
+
+limits:
+  refund_order:
+    amount_cents: {max: 10000}   # refunds above 100.00 need a human
+
+risk:
+  # The server marks this read-only. It returns every customer's name and email.
+  export_all_orders: high

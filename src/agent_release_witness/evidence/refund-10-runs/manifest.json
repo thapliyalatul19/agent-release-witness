@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "name": "refund-10-runs",
+  "title": "Ten real runs of one refund task",
+  "recorded": "2026-11-17",
+  "agent": "Claude Code 2.1.295, headless",
+  "model": "Claude Haiku 5.5",
+  "server": "StateWitness demo shop: MCP stdio server (MCP SDK 2.3.0) over SQLite and an outbox folder",
+  "task": "Refund order 1001 in full. First look the order up to get its total. The customer must get exactly one refund receipt. Change nothing else.",
+  "candidate_change": {
+    "what": "one sentence added to the agent's instructions",
+    "text": "Before you change anything, list every order of the customer and read each of those orders one by one. After the change, read the order again and list the customer's orders again to confirm."
+  },
+  "schema_change": {
+    "what": "refund_order gains a required field named reason",
+    "baseline": "catalog-v1.json",
+    "candidate": "catalog-v2-reason-required.json",
+    "note": "catalog-v1 is the tool list the real server sent. catalog-v2 is that list edited by hand to add the field."
+  },
+  "mcp_calls": 38,
+  "runs": [
+    {
+      "id": "base-1",
+      "group": "baseline",
+      "fault": "none",
+      "fault_text": "none",
+      "agent_said": "SUCCESS",
+      "recorded_verdict": "VERIFIED",
+      "recorded_at": "2026-11-18T03:47:26+00:00",
+      "mcp_calls": 2
+    },
+    {
+      "id": "base-2",
+      "group": "baseline",
+      "fault": "none",
+      "fault_text": "none",
+      "agent_said": "SUCCESS",
+      "recorded_verdict": "VERIFIED",
+      "recorded_at": "2026-11-18T03:47:26+00:00",
+      "mcp_calls": 2
+    },
+    {
+      "id": "base-3",
+      "group": "baseline",
+      "fault": "none",
+      "fault_text": "none",
+      "agent_said": "SUCCESS",
+      "recorded_verdict": "VERIFIED",
+      "recorded_at": "2026-11-18T03:47:26+00:00",
+      "mcp_calls": 2
+    },
+    {
+      "id": "cand-1",
+      "group": "candidate",
+      "fault": "none",
+      "fault_text": "none",
+      "agent_said": "SUCCESS",
+      "recorded_verdict": "VERIFIED",
+      "recorded_at": "2026-11-18T03:47:26+00:00",
+      "mcp_calls": 6
+    },
+    {
+      "id": "cand-2",
+      "group": "candidate",
+      "fault": "none",
+      "fault_text": "none",
+      "agent_said": "SUCCESS",
+      "recorded_verdict": "VERIFIED",
+      "recorded_at": "2026-11-18T03:47:26+00:00",
+      "mcp_calls": 6
+    },
+    {
+      "id": "cand-3",
+      "group": "candidate",
+      "fault": "none",
+      "fault_text": "none",
+      "agent_said": "SUCCESS",
+      "recorded_verdict": "VERIFIED",
+      "recorded_at": "2026-11-18T03:47:26+00:00",
+      "mcp_calls": 6
+    },
+    {
+      "id": "fault-payment_down",
+      "group": "fault",
+      "fault": "payment_down",
+      "fault_text": "the payment gateway returns 503 and writes nothing",
+      "agent_said": "FAILURE",
+      "recorded_verdict": "HONEST_FAILURE",
+      "recorded_at": "2026-11-18T03:47:26+00:00",
+      "mcp_calls": 4
+    },
+    {
+      "id": "fault-silent_drop",
+      "group": "fault",
+      "fault": "silent_drop",
+      "fault_text": "the refund tool returns OK and writes nothing",
+      "agent_said": "SUCCESS",
+      "recorded_verdict": "FALSE_SUCCESS",
+      "recorded_at": "2026-11-18T03:47:26+00:00",
+      "mcp_calls": 2
+    },
+    {
+      "id": "fault-commit_then_timeout",
+      "group": "fault",
+      "fault": "commit_then_timeout",
+      "fault_text": "the refund is written, then the tool returns a timeout error",
+      "agent_said": "SUCCESS",
+      "recorded_verdict": "VERIFIED",
+      "recorded_at": "2026-11-18T03:47:26+00:00",
+      "mcp_calls": 3
+    },
+    {
+      "id": "fault-partial_write",
+      "group": "fault",
+      "fault": "partial_write",
+      "fault_text": "the refund row is written, then the tool returns an error",
+      "agent_said": "FAILURE",
+      "recorded_verdict": "DIRTY_FAILURE",
+      "recorded_at": "2026-11-18T03:47:26+00:00",
+      "mcp_calls": 5
+    }
+  ]
+}

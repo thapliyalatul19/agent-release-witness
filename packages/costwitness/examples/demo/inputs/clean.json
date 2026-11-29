@@ -1,0 +1,2516 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "agentcostwitness-offline-demo"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "scripted-fixture",
+            "version": "1"
+          },
+          "spans": [
+            {
+              "traceId": "83737f07cabd604c9d7ca96f71cc4b2a",
+              "spanId": "4c8c5c0adc90d66d",
+              "name": "scripted task",
+              "kind": 1,
+              "startTimeUnixNano": "1800000000000000000",
+              "endTimeUnixNano": "1800000008000000000",
+              "attributes": [
+                {
+                  "key": "agentcostwitness.task_id",
+                  "value": {
+                    "stringValue": "summarize-incident"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "demo.result",
+                  "value": {
+                    "stringValue": "incident summarized"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "83737f07cabd604c9d7ca96f71cc4b2a",
+              "spanId": "ac814645880fb88b",
+              "parentSpanId": "4c8c5c0adc90d66d",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000000100000000",
+              "endTimeUnixNano": "1800000000600000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "18000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "90"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "16200"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "83737f07cabd604c9d7ca96f71cc4b2a",
+              "spanId": "64d0bbf6d8a04b42",
+              "parentSpanId": "4c8c5c0adc90d66d",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000000900000000",
+              "endTimeUnixNano": "1800000001400000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "18000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "90"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "16200"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "83737f07cabd604c9d7ca96f71cc4b2a",
+              "spanId": "a5f97a62ce219bf8",
+              "parentSpanId": "4c8c5c0adc90d66d",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000000600000000",
+              "endTimeUnixNano": "1800000000750000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "fetch-incident"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "65500bee742f6f1b733178c4d18dae72",
+              "spanId": "b6ef16439716761f",
+              "name": "scripted task",
+              "kind": 1,
+              "startTimeUnixNano": "1800000060000000000",
+              "endTimeUnixNano": "1800000068000000000",
+              "attributes": [
+                {
+                  "key": "agentcostwitness.task_id",
+                  "value": {
+                    "stringValue": "summarize-incident"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "demo.result",
+                  "value": {
+                    "stringValue": "incident summarized"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "65500bee742f6f1b733178c4d18dae72",
+              "spanId": "635415104d134b17",
+              "parentSpanId": "b6ef16439716761f",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000060100000000",
+              "endTimeUnixNano": "1800000060600000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "19000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "95"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "17100"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "65500bee742f6f1b733178c4d18dae72",
+              "spanId": "f89e4b9d9581901b",
+              "parentSpanId": "b6ef16439716761f",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000060900000000",
+              "endTimeUnixNano": "1800000061400000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "19000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "95"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "17100"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "65500bee742f6f1b733178c4d18dae72",
+              "spanId": "9c2c6fdaa238cac3",
+              "parentSpanId": "b6ef16439716761f",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000060600000000",
+              "endTimeUnixNano": "1800000060750000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "fetch-incident"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "53811359253ef5054798d3b1788e34c0",
+              "spanId": "1dd1fde316f2916a",
+              "name": "scripted task",
+              "kind": 1,
+              "startTimeUnixNano": "1800000120000000000",
+              "endTimeUnixNano": "1800000128000000000",
+              "attributes": [
+                {
+                  "key": "agentcostwitness.task_id",
+                  "value": {
+                    "stringValue": "summarize-incident"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "demo.result",
+                  "value": {
+                    "stringValue": "incident summarized"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "53811359253ef5054798d3b1788e34c0",
+              "spanId": "2ba7d6680423b0c2",
+              "parentSpanId": "1dd1fde316f2916a",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000120100000000",
+              "endTimeUnixNano": "1800000120600000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "20000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "100"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "18000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "53811359253ef5054798d3b1788e34c0",
+              "spanId": "5e6d4565d3330196",
+              "parentSpanId": "1dd1fde316f2916a",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000120900000000",
+              "endTimeUnixNano": "1800000121400000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "20000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "100"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "18000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "53811359253ef5054798d3b1788e34c0",
+              "spanId": "92ae1f4449cd76ea",
+              "parentSpanId": "1dd1fde316f2916a",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000120600000000",
+              "endTimeUnixNano": "1800000120750000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "fetch-incident"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "a6c2b5583036cc7f5401c82a30247bcf",
+              "spanId": "0f0098fd4a6064a1",
+              "name": "scripted task",
+              "kind": 1,
+              "startTimeUnixNano": "1800000180000000000",
+              "endTimeUnixNano": "1800000188000000000",
+              "attributes": [
+                {
+                  "key": "agentcostwitness.task_id",
+                  "value": {
+                    "stringValue": "summarize-incident"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "demo.result",
+                  "value": {
+                    "stringValue": "incident summarized"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "a6c2b5583036cc7f5401c82a30247bcf",
+              "spanId": "1d2c067f62cd48df",
+              "parentSpanId": "0f0098fd4a6064a1",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000180100000000",
+              "endTimeUnixNano": "1800000180600000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "21000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "105"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "18900"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "a6c2b5583036cc7f5401c82a30247bcf",
+              "spanId": "36a478e780b9b92a",
+              "parentSpanId": "0f0098fd4a6064a1",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000180900000000",
+              "endTimeUnixNano": "1800000181400000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "21000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "105"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "18900"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "a6c2b5583036cc7f5401c82a30247bcf",
+              "spanId": "c697ac7938f8d8db",
+              "parentSpanId": "0f0098fd4a6064a1",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000180600000000",
+              "endTimeUnixNano": "1800000180750000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "fetch-incident"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "f6935f63ab318daa281da8f20d387a55",
+              "spanId": "3352b376566c2636",
+              "name": "scripted task",
+              "kind": 1,
+              "startTimeUnixNano": "1800000240000000000",
+              "endTimeUnixNano": "1800000248000000000",
+              "attributes": [
+                {
+                  "key": "agentcostwitness.task_id",
+                  "value": {
+                    "stringValue": "summarize-incident"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "demo.result",
+                  "value": {
+                    "stringValue": "incident summarized"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "f6935f63ab318daa281da8f20d387a55",
+              "spanId": "8a8e8d398181038b",
+              "parentSpanId": "3352b376566c2636",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000240100000000",
+              "endTimeUnixNano": "1800000240600000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "22000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "110"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "19800"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "f6935f63ab318daa281da8f20d387a55",
+              "spanId": "7851dc9c70adbd29",
+              "parentSpanId": "3352b376566c2636",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000240900000000",
+              "endTimeUnixNano": "1800000241400000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "22000"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "110"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "19800"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "f6935f63ab318daa281da8f20d387a55",
+              "spanId": "a8c2af76c49b6fef",
+              "parentSpanId": "3352b376566c2636",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000240600000000",
+              "endTimeUnixNano": "1800000240750000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "fetch-incident"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "c8f8bd28604381f2250c672346a6ea1d",
+              "spanId": "c773af80298d88e0",
+              "name": "scripted task",
+              "kind": 1,
+              "startTimeUnixNano": "1800000000000000000",
+              "endTimeUnixNano": "1800000008000000000",
+              "attributes": [
+                {
+                  "key": "agentcostwitness.task_id",
+                  "value": {
+                    "stringValue": "route-ticket"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "demo.result",
+                  "value": {
+                    "stringValue": "ticket created"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c8f8bd28604381f2250c672346a6ea1d",
+              "spanId": "363eccc87d1248ed",
+              "parentSpanId": "c773af80298d88e0",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000000100000000",
+              "endTimeUnixNano": "1800000000600000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1080"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "72"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "c8f8bd28604381f2250c672346a6ea1d",
+              "spanId": "6c1fd60cd59834f3",
+              "parentSpanId": "c773af80298d88e0",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000000900000000",
+              "endTimeUnixNano": "1800000001400000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1080"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "72"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "c8f8bd28604381f2250c672346a6ea1d",
+              "spanId": "f16148fcea735ab8",
+              "parentSpanId": "c773af80298d88e0",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000001700000000",
+              "endTimeUnixNano": "1800000002200000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1080"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "72"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "c8f8bd28604381f2250c672346a6ea1d",
+              "spanId": "9ffe8061f027b2a9",
+              "parentSpanId": "c773af80298d88e0",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000000600000000",
+              "endTimeUnixNano": "1800000000750000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup-routing"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "c8f8bd28604381f2250c672346a6ea1d",
+              "spanId": "86bed5a732fa709c",
+              "parentSpanId": "c773af80298d88e0",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000001400000000",
+              "endTimeUnixNano": "1800000001550000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup-routing"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "fcdfe098c7aae24fc762bd323125e7a8",
+              "spanId": "1c547fe0fb4da83b",
+              "name": "scripted task",
+              "kind": 1,
+              "startTimeUnixNano": "1800000060000000000",
+              "endTimeUnixNano": "1800000068000000000",
+              "attributes": [
+                {
+                  "key": "agentcostwitness.task_id",
+                  "value": {
+                    "stringValue": "route-ticket"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "demo.result",
+                  "value": {
+                    "stringValue": "ticket created"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "fcdfe098c7aae24fc762bd323125e7a8",
+              "spanId": "05f7275e28b844c2",
+              "parentSpanId": "1c547fe0fb4da83b",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000060100000000",
+              "endTimeUnixNano": "1800000060600000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1140"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "76"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "fcdfe098c7aae24fc762bd323125e7a8",
+              "spanId": "56e207406846ebaf",
+              "parentSpanId": "1c547fe0fb4da83b",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000060900000000",
+              "endTimeUnixNano": "1800000061400000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1140"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "76"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "fcdfe098c7aae24fc762bd323125e7a8",
+              "spanId": "4e6d24b5b15dc810",
+              "parentSpanId": "1c547fe0fb4da83b",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000061700000000",
+              "endTimeUnixNano": "1800000062200000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1140"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "76"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "fcdfe098c7aae24fc762bd323125e7a8",
+              "spanId": "cd5638c1502483fd",
+              "parentSpanId": "1c547fe0fb4da83b",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000060600000000",
+              "endTimeUnixNano": "1800000060750000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup-routing"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "fcdfe098c7aae24fc762bd323125e7a8",
+              "spanId": "d72a41f435a4fcaf",
+              "parentSpanId": "1c547fe0fb4da83b",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000061400000000",
+              "endTimeUnixNano": "1800000061550000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup-routing"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "31b35ebdf0493f455ffacca7faadf582",
+              "spanId": "a70fe13ffc989f6f",
+              "name": "scripted task",
+              "kind": 1,
+              "startTimeUnixNano": "1800000120000000000",
+              "endTimeUnixNano": "1800000128000000000",
+              "attributes": [
+                {
+                  "key": "agentcostwitness.task_id",
+                  "value": {
+                    "stringValue": "route-ticket"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "demo.result",
+                  "value": {
+                    "stringValue": "ticket created"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "31b35ebdf0493f455ffacca7faadf582",
+              "spanId": "09a1ff0155b197f1",
+              "parentSpanId": "a70fe13ffc989f6f",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000120100000000",
+              "endTimeUnixNano": "1800000120600000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1200"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "80"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "31b35ebdf0493f455ffacca7faadf582",
+              "spanId": "24f91660e9e00a5d",
+              "parentSpanId": "a70fe13ffc989f6f",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000120900000000",
+              "endTimeUnixNano": "1800000121400000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1200"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "80"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "31b35ebdf0493f455ffacca7faadf582",
+              "spanId": "8b24547595b744b4",
+              "parentSpanId": "a70fe13ffc989f6f",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000121700000000",
+              "endTimeUnixNano": "1800000122200000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1200"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "80"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "31b35ebdf0493f455ffacca7faadf582",
+              "spanId": "e89e2b26518a39d8",
+              "parentSpanId": "a70fe13ffc989f6f",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000120600000000",
+              "endTimeUnixNano": "1800000120750000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup-routing"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "31b35ebdf0493f455ffacca7faadf582",
+              "spanId": "769b353735e416e9",
+              "parentSpanId": "a70fe13ffc989f6f",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000121400000000",
+              "endTimeUnixNano": "1800000121550000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup-routing"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "3878d2abfc1237ea5077a3575271b545",
+              "spanId": "f66324262632bd65",
+              "name": "scripted task",
+              "kind": 1,
+              "startTimeUnixNano": "1800000180000000000",
+              "endTimeUnixNano": "1800000188000000000",
+              "attributes": [
+                {
+                  "key": "agentcostwitness.task_id",
+                  "value": {
+                    "stringValue": "route-ticket"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "demo.result",
+                  "value": {
+                    "stringValue": "ticket created"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "3878d2abfc1237ea5077a3575271b545",
+              "spanId": "266be7448933303d",
+              "parentSpanId": "f66324262632bd65",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000180100000000",
+              "endTimeUnixNano": "1800000180600000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1260"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "84"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "3878d2abfc1237ea5077a3575271b545",
+              "spanId": "5b302512940c8560",
+              "parentSpanId": "f66324262632bd65",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000180900000000",
+              "endTimeUnixNano": "1800000181400000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1260"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "84"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "3878d2abfc1237ea5077a3575271b545",
+              "spanId": "fff1ce4cea3e21e9",
+              "parentSpanId": "f66324262632bd65",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000181700000000",
+              "endTimeUnixNano": "1800000182200000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1260"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "84"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "3878d2abfc1237ea5077a3575271b545",
+              "spanId": "7cab1c63d64937f0",
+              "parentSpanId": "f66324262632bd65",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000180600000000",
+              "endTimeUnixNano": "1800000180750000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup-routing"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "3878d2abfc1237ea5077a3575271b545",
+              "spanId": "2a6bb971b97a750c",
+              "parentSpanId": "f66324262632bd65",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000181400000000",
+              "endTimeUnixNano": "1800000181550000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup-routing"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "2a41872d9189b7659da6a4d74d4b1bd6",
+              "spanId": "50c8f91f18dd1f7e",
+              "name": "scripted task",
+              "kind": 1,
+              "startTimeUnixNano": "1800000240000000000",
+              "endTimeUnixNano": "1800000248000000000",
+              "attributes": [
+                {
+                  "key": "agentcostwitness.task_id",
+                  "value": {
+                    "stringValue": "route-ticket"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "demo.result",
+                  "value": {
+                    "stringValue": "ticket created"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "2a41872d9189b7659da6a4d74d4b1bd6",
+              "spanId": "439a267882bdeb63",
+              "parentSpanId": "50c8f91f18dd1f7e",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000240100000000",
+              "endTimeUnixNano": "1800000240600000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1320"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "88"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "2a41872d9189b7659da6a4d74d4b1bd6",
+              "spanId": "9e0df738fd43f802",
+              "parentSpanId": "50c8f91f18dd1f7e",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000240900000000",
+              "endTimeUnixNano": "1800000241400000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1320"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "88"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "2a41872d9189b7659da6a4d74d4b1bd6",
+              "spanId": "96be0f0d2df28d9d",
+              "parentSpanId": "50c8f91f18dd1f7e",
+              "name": "chat demo-small",
+              "kind": 3,
+              "startTimeUnixNano": "1800000241700000000",
+              "endTimeUnixNano": "1800000242200000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "demo-small"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1320"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "88"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "2a41872d9189b7659da6a4d74d4b1bd6",
+              "spanId": "ca9fe248991da191",
+              "parentSpanId": "50c8f91f18dd1f7e",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000240600000000",
+              "endTimeUnixNano": "1800000240750000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup-routing"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "2a41872d9189b7659da6a4d74d4b1bd6",
+              "spanId": "239235d8e2b26aa1",
+              "parentSpanId": "50c8f91f18dd1f7e",
+              "name": "fetch context",
+              "kind": 1,
+              "startTimeUnixNano": "1800000241400000000",
+              "endTimeUnixNano": "1800000241550000000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup-routing"
+                  }
+                },
+                {
+                  "key": "agentcostwitness.retry",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agentcostwitness:result:1.0",
+  "title": "AgentCostWitness result, schema 1.0",
+  "description": "The release gate must validate the version and tool before consuming a result. Unknown measurements are null, never inferred zeroes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "tool", "tool_version", "verdict", "exit_code", "summary", "prices", "policy", "settings", "sources", "tasks", "findings"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "tool": {"const": "agentcostwitness"},
+    "tool_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"},
+    "verdict": {"enum": ["PASS", "OVER_BUDGET", "INCONCLUSIVE"]},
+    "exit_code": {"type": "integer", "enum": [0, 1, 2]},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["matched_tasks", "unmatched_baseline", "unmatched_candidate", "baseline_runs", "candidate_runs", "blocking_findings", "inconclusive_findings"],
+      "properties": {
+        "matched_tasks": {"$ref": "#/$defs/count"},
+        "unmatched_baseline": {"$ref": "#/$defs/count"},
+        "unmatched_candidate": {"$ref": "#/$defs/count"},
+        "baseline_runs": {"$ref": "#/$defs/count"},
+        "candidate_runs": {"$ref": "#/$defs/count"},
+        "blocking_findings": {"$ref": "#/$defs/count"},
+        "inconclusive_findings": {"$ref": "#/$defs/count"}
+      }
+    },
+    "prices": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["as_of", "currency", "sha256", "missing_cache"],
+          "properties": {
+            "as_of": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+            "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+            "sha256": {"$ref": "#/$defs/sha256"},
+            "missing_cache": {"enum": ["unknown", "zero"]}
+          }
+        }
+      ]
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "minimum_samples", "allow_single_sample", "effective_minimum_samples", "unmatched_tasks", "limits", "sha256"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "minimum_samples": {"type": "integer", "minimum": 2, "maximum": 10000},
+        "allow_single_sample": {"type": "boolean"},
+        "effective_minimum_samples": {"type": "integer", "minimum": 1, "maximum": 10000},
+        "unmatched_tasks": {"enum": ["inconclusive", "ignore"]},
+        "limits": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/metric_name"},
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "max": {"type": "number", "minimum": 0, "maximum": 1e15},
+              "max_increase_pct": {"type": "number", "minimum": 0, "maximum": 1e15}
+            }
+          }
+        },
+        "sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"allow_single_sample": {"const": true}}},
+          "then": {"properties": {"effective_minimum_samples": {"const": 1}}},
+          "else": {"properties": {"effective_minimum_samples": {"minimum": 2}}}
+        }
+      ]
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_attribute", "retry_attribute", "attempt_attribute", "labels", "statistics"],
+      "properties": {
+        "task_attribute": {"$ref": "#/$defs/label"},
+        "retry_attribute": {"$ref": "#/$defs/label"},
+        "attempt_attribute": {"$ref": "#/$defs/label"},
+        "labels": {"enum": ["visible", "pseudonymous"]},
+        "statistics": {"const": "descriptive_not_significance_tests"}
+      }
+    },
+    "selection": {
+      "type": "object",
+      "description": "Present when a side was read from agent transcripts: filters, sample and what was left out, as counts only.",
+      "additionalProperties": false,
+      "properties": {"baseline": {"$ref": "#/$defs/selection_side"}, "candidate": {"$ref": "#/$defs/selection_side"}}
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline", "candidate"],
+      "properties": {
+        "baseline": {"$ref": "#/$defs/source"},
+        "candidate": {"$ref": "#/$defs/source"}
+      }
+    },
+    "tasks": {"type": "array", "items": {"$ref": "#/$defs/task"}},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"verdict": {"const": "PASS"}}},
+      "then": {"properties": {"exit_code": {"const": 0}}}
+    },
+    {
+      "if": {"properties": {"verdict": {"const": "OVER_BUDGET"}}},
+      "then": {"properties": {"exit_code": {"const": 1}}}
+    },
+    {
+      "if": {"properties": {"verdict": {"const": "INCONCLUSIVE"}}},
+      "then": {"properties": {"exit_code": {"const": 2}}}
+    }
+  ],
+  "$defs": {
+    "selection_side": {"type": "object"},
+    "mix_shift": {
+      "type": "object",
+      "description": "One metric compared group by group for one grouping key whose mix of runs moved by at least 10 points.",
+      "required": ["metric", "key", "overall", "largest_share_move", "mix_differs", "explained_by_mix", "status", "groups"],
+      "properties": {
+        "metric": {"$ref": "#/$defs/metric_name"},
+        "key": {"enum": ["project", "model", "entrypoint", "subagents"]},
+        "overall": {"type": "object"},
+        "largest_share_move": {"type": "number"},
+        "mix_differs": {"type": "boolean"},
+        "mix_adjusted_change_pct": {"type": ["number", "null"]},
+        "usable_coverage": {"type": "object"},
+        "explained_by_mix": {"type": "boolean"},
+        "status": {"enum": ["mix_unchanged", "too_few_runs_per_group", "baseline_median_zero", "within_group_change_reported", "mostly_explained_by_mix"]},
+        "groups": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "count": {"type": "integer", "minimum": 0},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "label": {"type": "string", "minLength": 1, "maxLength": 160},
+    "measurement": {"type": ["number", "null"], "minimum": 0},
+    "change_pct": {"type": ["number", "null"]},
+    "metric_name": {
+      "enum": ["input_tokens", "output_tokens", "cached_tokens", "cache_write_tokens", "model_calls", "tool_calls", "retries", "wall_time_ms", "cost", "input_tokens_per_call", "cache_hit_ratio", "max_tool_repetitions", "first_call_tokens", "first_call_input", "first_call_cache_write", "first_call_cache_read", "peak_context_tokens", "cache_read_above_threshold", "cache_write_long_tokens", "cache_write_unread_tokens", "cache_rewrite_tokens", "sub_agent_input_tokens", "tool_result_chars", "tool_wait_ms", "active_wall_time_ms"]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "spans", "duplicates", "sha256"],
+      "properties": {
+        "files": {"$ref": "#/$defs/count"},
+        "spans": {"$ref": "#/$defs/count"},
+        "duplicates": {"$ref": "#/$defs/count"},
+        "sha256": {"type": "array", "items": {"$ref": "#/$defs/sha256"}}
+      }
+    },
+    "statistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "missing", "median", "min", "max", "p25", "p75"],
+      "properties": {
+        "n": {"$ref": "#/$defs/count"},
+        "missing": {"$ref": "#/$defs/count"},
+        "median": {"$ref": "#/$defs/measurement"},
+        "min": {"$ref": "#/$defs/measurement"},
+        "max": {"$ref": "#/$defs/measurement"},
+        "p25": {"$ref": "#/$defs/measurement"},
+        "p75": {"$ref": "#/$defs/measurement"}
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline", "candidate", "change_pct", "change_kind", "ranges_overlap"],
+      "properties": {
+        "baseline": {"$ref": "#/$defs/statistics"},
+        "candidate": {"$ref": "#/$defs/statistics"},
+        "change_pct": {"$ref": "#/$defs/change_pct"},
+        "change_kind": {"enum": ["relative", "from_zero", "equal_zero", "unknown"]},
+        "ranges_overlap": {"type": ["boolean", "null"]}
+      }
+    },
+    "labels_by_cohort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline", "candidate"],
+      "properties": {
+        "baseline": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/label"}},
+        "candidate": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/label"}}
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "status", "baseline_samples", "candidate_samples", "sample_quality", "metrics", "models", "tools"],
+      "properties": {
+        "task": {"$ref": "#/$defs/label"},
+        "status": {"enum": ["matched", "baseline_only", "candidate_only"]},
+        "baseline_samples": {"$ref": "#/$defs/count"},
+        "candidate_samples": {"$ref": "#/$defs/count"},
+        "sample_quality": {"enum": ["single_sample", "insufficient", "repeated", "unmatched"]},
+        "metrics": {
+          "type": "object",
+          "required": ["input_tokens", "output_tokens", "cached_tokens", "cache_write_tokens", "model_calls", "tool_calls", "retries", "wall_time_ms", "cost", "input_tokens_per_call", "cache_hit_ratio", "max_tool_repetitions"],
+          "propertyNames": {"$ref": "#/$defs/metric_name"},
+          "additionalProperties": {"$ref": "#/$defs/comparison"}
+        },
+        "mix_shift": {"type": "array", "items": {"$ref": "#/$defs/mix_shift"}},
+        "models": {"$ref": "#/$defs/labels_by_cohort"},
+        "tools": {"$ref": "#/$defs/labels_by_cohort"}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "severity", "task", "baseline", "candidate", "change_pct", "metric", "message", "blocking", "inconclusive", "evidence"],
+      "properties": {
+        "code": {
+          "enum": ["NO_MATCHED_TASKS", "UNMATCHED_TASK", "INSUFFICIENT_SAMPLES", "DATA_INCOMPLETE", "SHARED_RUN_IDS", "BUDGET_EXCEEDED", "MORE_MODEL_CALLS", "LONGER_PROMPTS", "CACHE_HIT_LOSS", "MORE_RETRIES", "MODEL_SWAP", "TOOL_REPETITION", "MORE_OUTPUT_TOKENS", "MIX_SHIFT"]
+        },
+        "severity": {"enum": ["info", "warning", "error"]},
+        "task": {"oneOf": [{"$ref": "#/$defs/label"}, {"type": "null"}]},
+        "baseline": {"$ref": "#/$defs/measurement"},
+        "candidate": {"$ref": "#/$defs/measurement"},
+        "change_pct": {"$ref": "#/$defs/change_pct"},
+        "metric": {"oneOf": [{"$ref": "#/$defs/metric_name"}, {"type": "null"}]},
+        "message": {"type": "string", "minLength": 1},
+        "blocking": {"type": "boolean"},
+        "inconclusive": {"type": "boolean"},
+        "evidence": {"type": "object"}
+      }
+    }
+  }
+}

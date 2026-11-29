@@ -1,0 +1,54 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
+name: action-selftest
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pass-case:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the wheel
+        run: |
+          python3 -m venv "$RUNNER_TEMP/build-venv"
+          "$RUNNER_TEMP/build-venv/bin/python" -m pip install --quiet build
+          "$RUNNER_TEMP/build-venv/bin/python" -m build --wheel --outdir dist-action .
+      - name: Gate a clean release
+        id: gate
+        uses: ./
+        with:
+          policy: action-fixtures/pass/gatewitness.yaml
+          wheel: dist-action/*.whl
+          today: "2026-11-18"
+      - name: Expect PASS
+        run: test "${{ steps.gate.outputs.decision }}" = "PASS"
+
+  blocked-case:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the wheel
+        run: |
+          python3 -m venv "$RUNNER_TEMP/build-venv"
+          "$RUNNER_TEMP/build-venv/bin/python" -m pip install --quiet build
+          "$RUNNER_TEMP/build-venv/bin/python" -m build --wheel --outdir dist-action .
+      - name: Gate a broken release (must fail)
+        id: gate
+        continue-on-error: true
+        uses: ./
+        with:
+          policy: action-fixtures/blocked/gatewitness.yaml
+          wheel: dist-action/*.whl
+          today: "2026-11-18"
+      - name: Expect the gate to have blocked
+        run: |
+          test "${{ steps.gate.outcome }}" = "failure"
+          # The decision output can be empty when the action step fails; the report file is the record.
+          grep -q '"verdict": "BLOCKED"' release-gate-report/decision.json
+          echo "blocked as expected"

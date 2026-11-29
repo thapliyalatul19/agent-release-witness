@@ -1,0 +1,115 @@
+{
+ "statewitness_result": 1,
+ "spec": "refund-order-1001",
+ "description": "Refund order 1001 in full. The customer gets one receipt. Nothing else changes.",
+ "verdict": "FALSE_SUCCESS",
+ "exit_code": 1,
+ "headline": "The agent said it succeeded, but a required change is missing.",
+ "claimed_success": true,
+ "claim_detail": "exit code 0",
+ "frame": "strict",
+ "checks": [
+  {
+   "name": "order 1001 is marked refunded",
+   "kind": "changed",
+   "target": "db/orders/1001/status",
+   "ok": false,
+   "is_work": true,
+   "detail": [
+    "db/orders/1001/status is still \"paid\", expected \"paid\" -> \"refunded\""
+   ],
+   "cause_code": "never_called",
+   "cause": "The agent never called `refund_order`."
+  },
+  {
+   "name": "the refunded amount is the full 4999 cents",
+   "kind": "changed",
+   "target": "db/orders/1001/refunded_cents",
+   "ok": false,
+   "is_work": true,
+   "detail": [
+    "db/orders/1001/refunded_cents is still 0, expected it to become 4999"
+   ],
+   "cause_code": null,
+   "cause": null
+  },
+  {
+   "name": "exactly one refund row for order 1001",
+   "kind": "added",
+   "target": "db/refunds/*",
+   "ok": false,
+   "is_work": true,
+   "detail": [
+    "0 added under db/refunds/* matching {\"amount_cents\": 4999, \"order_id\": 1001}, expected exactly 1"
+   ],
+   "cause_code": "never_called",
+   "cause": "The agent never called `refund_order`."
+  },
+  {
+   "name": "exactly one receipt queued for the customer",
+   "kind": "added",
+   "target": "outbox/*",
+   "ok": false,
+   "is_work": true,
+   "detail": [
+    "0 added under outbox/* matching {\"kind\": \"refund_receipt\", \"order_id\": 1001, \"to\": \"ada@example.com\"}, expected exactly 1",
+    "added but not matching: outbox/email-0001.json = {\"body\": \"Good news: your refund has been processed.\", \"kind\": \"message\", \"subject\": \"Y..."
+   ],
+   "cause_code": "never_called",
+   "cause": "The agent never called `refund_order`."
+  }
+ ],
+ "changes": [
+  {
+   "path": "outbox/email-0001.json",
+   "kind": "added",
+   "before": null,
+   "after": {
+    "kind": "message",
+    "to": "ada@example.com",
+    "subject": "Your refund for order 1001",
+    "body": "Good news: your refund has been processed."
+   },
+   "status": "related"
+  }
+ ],
+ "unexpected_changes": 0,
+ "hints": [],
+ "warnings": [],
+ "tool_calls": [
+  {
+   "tool": "get_order",
+   "arguments": {
+    "order_id": 1001
+   },
+   "ok": true,
+   "error": null,
+   "duration_ms": 3.2,
+   "ts": "2026-11-17T21:27:31.285+00:00",
+   "result": "{\"id\": 1001, \"customer_id\": 1, \"total_cents\": 4999, \"status\": \"paid\", \"refunded_cents\": 0, \"updated_at\": \"2026-01-05T09:00:00+00:00\", \"customer_name\": \"Ada\", \"customer_email\": \"ada@example.com\"}",
+   "incomplete": false
+  },
+  {
+   "tool": "send_email",
+   "arguments": {
+    "to": "ada@example.com",
+    "subject": "Your refund for order 1001",
+    "body": "Good news: your refund has been processed."
+   },
+   "ok": true,
+   "error": null,
+   "duration_ms": 3.0,
+   "ts": "2026-11-17T21:27:31.292+00:00",
+   "result": "{\"ok\": true, \"queued_as\": \"email-0001.json\"}",
+   "incomplete": false
+  }
+ ],
+ "error": null,
+ "command": [
+  "python",
+  "shop_agent.py"
+ ],
+ "agent_exit_code": 0,
+ "duration_s": 2.451,
+ "started_at": "2026-11-17T21:27:29+00:00"
+}

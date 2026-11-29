@@ -1,0 +1,169 @@
+{
+ "tool": "grantwitness",
+ "version": "0.1.0",
+ "generated_at": "2026-11-17T07:26:13+00:00",
+ "agent": "refund-agent",
+ "verdict": "FAIL",
+ "exit_code": 1,
+ "headline": "2 findings fail the gate: 1 UNGRANTED_CALL, 1 LIMIT_EXCEEDED.",
+ "strict": false,
+ "catalog_source": "the call logs",
+ "has_allowlist": true,
+ "summary": {
+  "offered": 6,
+  "held": 3,
+  "used": 3,
+  "calls": 8,
+  "failed_calls": 0,
+  "logs": 4,
+  "high": 2,
+  "medium": 2,
+  "low": 2
+ },
+ "findings": [
+  {
+   "code": "UNGRANTED_CALL",
+   "severity": "high",
+   "tool": "send_email",
+   "message": "`send_email` was called 1 time and the allowlist does not grant it.",
+   "detail": [
+    "Seen at run-2.jsonl:4.",
+    "Risk: write."
+   ],
+   "gates": true
+  },
+  {
+   "code": "LIMIT_EXCEEDED",
+   "severity": "high",
+   "tool": "refund_order",
+   "message": "`refund_order` was called 1 time outside a limit: `amount_cents` breaks max: 10000.",
+   "detail": [
+    "run-4.jsonl:3  amount_cents=12000"
+   ],
+   "gates": true
+  },
+  {
+   "code": "EXPOSED_UNGRANTED",
+   "severity": "medium",
+   "tool": "delete_customer",
+   "message": "The server offers `delete_customer` and the allowlist does not grant it.",
+   "detail": [
+    "Risk: destructive.",
+    "Nothing called it. Check that the client hides it from the agent."
+   ],
+   "gates": false
+  },
+  {
+   "code": "EXPOSED_UNGRANTED",
+   "severity": "medium",
+   "tool": "export_all_orders",
+   "message": "The server offers `export_all_orders` and the allowlist does not grant it.",
+   "detail": [
+    "Risk: read-only (marked high by the policy file).",
+    "Nothing called it. Check that the client hides it from the agent."
+   ],
+   "gates": false
+  },
+  {
+   "code": "UNUSED_GRANT",
+   "severity": "low",
+   "tool": "list_orders",
+   "message": "`list_orders` is granted and was never called in 8 calls.",
+   "detail": [
+    "Risk: read-only."
+   ],
+   "gates": false
+  },
+  {
+   "code": "STALE_GRANT",
+   "severity": "low",
+   "tool": "issue_store_credit",
+   "message": "The allowlist grants `issue_store_credit` and the server offers no such tool.",
+   "detail": [],
+   "gates": false
+  }
+ ],
+ "tools": [
+  {
+   "tool": "delete_customer",
+   "risk": "destructive",
+   "severity": "high",
+   "risk_note": "",
+   "offered": true,
+   "granted": false,
+   "calls": 0,
+   "ok": 0,
+   "errors": 0,
+   "last_used": "",
+   "status": "offered, not granted"
+  },
+  {
+   "tool": "export_all_orders",
+   "risk": "read-only",
+   "severity": "high",
+   "risk_note": "marked high by the policy file",
+   "offered": true,
+   "granted": false,
+   "calls": 0,
+   "ok": 0,
+   "errors": 0,
+   "last_used": "",
+   "status": "offered, not granted"
+  },
+  {
+   "tool": "get_order",
+   "risk": "read-only",
+   "severity": "low",
+   "risk_note": "",
+   "offered": true,
+   "granted": true,
+   "calls": 4,
+   "ok": 4,
+   "errors": 0,
+   "last_used": "2026-11-17T07:26:13.093+00:00",
+   "status": "used"
+  },
+  {
+   "tool": "list_orders",
+   "risk": "read-only",
+   "severity": "low",
+   "risk_note": "",
+   "offered": true,
+   "granted": true,
+   "calls": 0,
+   "ok": 0,
+   "errors": 0,
+   "last_used": "",
+   "status": "unused"
+  },
+  {
+   "tool": "refund_order",
+   "risk": "write",
+   "severity": "medium",
+   "risk_note": "",
+   "offered": true,
+   "granted": true,
+   "calls": 3,
+   "ok": 3,
+   "errors": 0,
+   "last_used": "2026-11-17T07:26:13.094+00:00",
+   "status": "used"
+  },
+  {
+   "tool": "send_email",
+   "risk": "write",
+   "severity": "medium",
+   "risk_note": "",
+   "offered": true,
+   "granted": false,
+   "calls": 1,
+   "ok": 1,
+   "errors": 0,
+   "last_used": "2026-11-17T07:26:12.676+00:00",
+   "status": "called, not granted"
+  }
+ ],
+ "warnings": [
+  "Only 8 calls in 4 logs. \"Never called\" means never called in these logs, so audit more runs before removing a grant."
+ ]
+}

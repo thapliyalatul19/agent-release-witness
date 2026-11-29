@@ -1,0 +1,3 @@
+Order 1001 is refunded in full: 4999 cents, and its status is now "refunded." The refund tool sends the receipt email, and I called it once, so the customer should get one receipt. I changed nothing else.
+
+STATUS: SUCCESS

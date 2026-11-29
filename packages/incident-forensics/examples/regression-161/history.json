@@ -1,0 +1,46 @@
+[
+  {
+    "content": "Generate a search query",
+    "timestamp": "2026-11-17T06:31:01.249879Z",
+    "role": "user"
+  },
+  {
+    "calls": [
+      {
+        "tool_name": "final_result",
+        "args": {
+          "args_json": "{\"city:\":\"test city\",\"country\":\"test country\"}"
+        },
+        "tool_call_id": "call_1"
+      },
+      {
+        "tool_name": "final_result",
+        "args": {
+          "args_json": "{\"city\":\"test city 2\",\"country\":\"test country 2\"}"
+        },
+        "tool_call_id": "call_2"
+      }
+    ],
+    "timestamp": "2026-11-17T06:31:01.249927Z",
+    "role": "model-structured-response"
+  },
+  {
+    "content": [
+      {
+        "type": "missing",
+        "loc": [
+          "city"
+        ],
+        "msg": "Field required",
+        "input": {
+          "city:": "test city",
+          "country": "test country"
+        }
+      }
+    ],
+    "tool_name": "final_result",
+    "tool_call_id": "call_1",
+    "timestamp": "2026-11-17T06:31:01.250547Z",
+    "role": "retry-prompt"
+  }
+]

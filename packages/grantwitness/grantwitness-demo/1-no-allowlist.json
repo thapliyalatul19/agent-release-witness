@@ -1,0 +1,138 @@
+{
+  "tool": "grantwitness",
+  "version": "0.1.0",
+  "generated_at": "2026-11-17T07:26:12+00:00",
+  "agent": "refund-agent",
+  "verdict": "FAIL",
+  "exit_code": 1,
+  "headline": "1 finding fails the gate: 1 UNUSED_GRANT.",
+  "strict": false,
+  "catalog_source": "the call logs",
+  "has_allowlist": false,
+  "summary": {
+    "offered": 6,
+    "held": 6,
+    "used": 3,
+    "calls": 6,
+    "failed_calls": 0,
+    "logs": 3,
+    "high": 1,
+    "medium": 0,
+    "low": 2
+  },
+  "findings": [
+    {
+      "code": "UNUSED_GRANT",
+      "severity": "high",
+      "tool": "delete_customer",
+      "message": "`delete_customer` is offered to the agent and was never called in 6 calls.",
+      "detail": [
+        "Risk: destructive."
+      ],
+      "gates": true
+    },
+    {
+      "code": "UNUSED_GRANT",
+      "severity": "low",
+      "tool": "export_all_orders",
+      "message": "`export_all_orders` is offered to the agent and was never called in 6 calls.",
+      "detail": [
+        "Risk: read-only."
+      ],
+      "gates": false
+    },
+    {
+      "code": "UNUSED_GRANT",
+      "severity": "low",
+      "tool": "list_orders",
+      "message": "`list_orders` is offered to the agent and was never called in 6 calls.",
+      "detail": [
+        "Risk: read-only."
+      ],
+      "gates": false
+    }
+  ],
+  "tools": [
+    {
+      "tool": "delete_customer",
+      "risk": "destructive",
+      "severity": "high",
+      "risk_note": "",
+      "offered": true,
+      "granted": true,
+      "calls": 0,
+      "ok": 0,
+      "errors": 0,
+      "last_used": "",
+      "status": "unused"
+    },
+    {
+      "tool": "export_all_orders",
+      "risk": "read-only",
+      "severity": "low",
+      "risk_note": "",
+      "offered": true,
+      "granted": true,
+      "calls": 0,
+      "ok": 0,
+      "errors": 0,
+      "last_used": "",
+      "status": "unused"
+    },
+    {
+      "tool": "get_order",
+      "risk": "read-only",
+      "severity": "low",
+      "risk_note": "",
+      "offered": true,
+      "granted": true,
+      "calls": 3,
+      "ok": 3,
+      "errors": 0,
+      "last_used": "2026-11-17T07:26:12.288+00:00",
+      "status": "used"
+    },
+    {
+      "tool": "list_orders",
+      "risk": "read-only",
+      "severity": "low",
+      "risk_note": "",
+      "offered": true,
+      "granted": true,
+      "calls": 0,
+      "ok": 0,
+      "errors": 0,
+      "last_used": "",
+      "status": "unused"
+    },
+    {
+      "tool": "refund_order",
+      "risk": "write",
+      "severity": "medium",
+      "risk_note": "",
+      "offered": true,
+      "granted": true,
+      "calls": 2,
+      "ok": 2,
+      "errors": 0,
+      "last_used": "2026-11-17T07:26:12.093+00:00",
+      "status": "used"
+    },
+    {
+      "tool": "send_email",
+      "risk": "write",
+      "severity": "medium",
+      "risk_note": "",
+      "offered": true,
+      "granted": true,
+      "calls": 1,
+      "ok": 1,
+      "errors": 0,
+      "last_used": "2026-11-17T07:26:12.094+00:00",
+      "status": "used"
+    }
+  ],
+  "warnings": [
+    "Only 6 calls in 3 logs. \"Never called\" means never called in these logs, so audit more runs before removing a grant."
+  ]
+}

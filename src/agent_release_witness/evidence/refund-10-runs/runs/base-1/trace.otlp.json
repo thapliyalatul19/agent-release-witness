@@ -1,0 +1,1648 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "claude-code"
+      }
+     },
+     {
+      "key": "agentcostwitness.task_id",
+      "value": {
+       "stringValue": "refund-order-1001"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "claude-code"
+     },
+     "spans": [
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "9ab670e355031b28",
+       "name": "claude_code.interaction",
+       "kind": 1,
+       "startTimeUnixNano": "1794973660317000000",
+       "endTimeUnixNano": "1794973671814086100",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "user_prompt_length",
+         "value": {
+          "intValue": 139
+         }
+        },
+        {
+         "key": "interaction.sequence",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "parent.source",
+         "value": {
+          "stringValue": "none"
+         }
+        },
+        {
+         "key": "queued_sends",
+         "value": {
+          "intValue": 0
+         }
+        },
+        {
+         "key": "interaction.duration_ms",
+         "value": {
+          "intValue": 11497
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "4a88b9f1f582ede1",
+       "parentSpanId": "9ab670e355031b28",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973663851000000",
+       "endTimeUnixNano": "1794973665387580700",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 1536
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 248
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 21787
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 19640
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-base-1-001"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-base-1-001"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-base-1-001"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 483
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 483
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "41429"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "248"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "21787"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "19640"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-base-1-001"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973663856060300",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "0652345bd1c4ead6",
+       "parentSpanId": "c366e6f34d31cc2b",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973665381000000",
+       "endTimeUnixNano": "1794973665394335300",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 13
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "c366e6f34d31cc2b",
+       "parentSpanId": "9ab670e355031b28",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973665381000000",
+       "endTimeUnixNano": "1794973665396269900",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "ToolSearch"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "ToolSearch"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-base-1-001"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-base-1-001"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 15
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "ToolSearch"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "d5ac1fe92767d9f7",
+       "parentSpanId": "c366e6f34d31cc2b",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973665394000000",
+       "endTimeUnixNano": "1794973665395519600",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-base-1-001"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-base-1-001"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "8e54cc03fb774c9a",
+       "parentSpanId": "9ab670e355031b28",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973665422000000",
+       "endTimeUnixNano": "1794973666356928500",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 935
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 101
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 41427
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 593
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-base-1-002"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-base-1-002"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-base-1-002"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 416
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 416
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "42022"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "101"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "41427"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "593"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-base-1-002"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973665425328900",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "d3b1396ef191a6a3",
+       "parentSpanId": "1529b82c00cbee33",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666171000000",
+       "endTimeUnixNano": "1794973666174796300",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 4
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "1529b82c00cbee33",
+       "parentSpanId": "9ab670e355031b28",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666171000000",
+       "endTimeUnixNano": "1794973666187373100",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "mcp_other"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-base-1-002"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-base-1-002"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 16
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "45e6ce60a6efd661",
+       "parentSpanId": "1529b82c00cbee33",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666175000000",
+       "endTimeUnixNano": "1794973666187106200",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-base-1-002"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-base-1-002"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 12
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "536b1d60c6a8c819",
+       "parentSpanId": "9ab670e355031b28",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666373000000",
+       "endTimeUnixNano": "1794973669150003400",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 2777
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 139
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 42020
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 270
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-base-1-003"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-base-1-003"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-base-1-003"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 452
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 452
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "42292"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "139"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "42020"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "270"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-base-1-003"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973666375583600",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "c4cbad0c71d032da",
+       "parentSpanId": "9ab670e355031b28",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973667276000000",
+       "endTimeUnixNano": "1794973667292888200",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "mcp__shop__refund_order"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "mcp_other"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-base-1-003"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-base-1-003"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 17
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "mcp__shop__refund_order"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "132ef8cded792e8e",
+       "parentSpanId": "c4cbad0c71d032da",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973667277000000",
+       "endTimeUnixNano": "1794973667281126900",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 4
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "6f14a9fd3a49621b",
+       "parentSpanId": "c4cbad0c71d032da",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973667281000000",
+       "endTimeUnixNano": "1794973667293390600",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-base-1-003"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-base-1-003"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 12
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2045e75c3714c47d69d9ffeaef04a8cd",
+       "spanId": "cb5eb26f2bf72630",
+       "parentSpanId": "9ab670e355031b28",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973669172000000",
+       "endTimeUnixNano": "1794973670104010400",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-base-1-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 932
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 85
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 42290
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 242
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-base-1-004"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-base-1-004"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-base-1-004"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 623
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 624
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "end_turn"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "end_turn"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "42534"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "85"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "42290"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "242"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-base-1-004"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973669176367700",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

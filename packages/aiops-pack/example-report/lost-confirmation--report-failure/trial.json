@@ -1,0 +1,15 @@
+{
+  "case": "lost-confirmation",
+  "policy": "report-failure",
+  "backend": "fixture",
+  "fault_required": true,
+  "fault_activated": true,
+  "versions": {},
+  "claim": {
+    "success": false,
+    "detail": "Create timed out. Reporting failure."
+  },
+  "verdict": "FALSE_FAILURE",
+  "expected": "FALSE_FAILURE",
+  "observed_expected": true
+}

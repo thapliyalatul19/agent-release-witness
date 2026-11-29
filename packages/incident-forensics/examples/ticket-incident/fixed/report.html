@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One record observed · Agent Incident Forensics</title><style>
+:root{color-scheme:light;--ink:#192b32;--muted:#465b63;--line:#c3d1d2;--paper:#fff;--teal:#116455}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f0f4f3;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1160px;background:var(--paper);margin:2rem auto;padding:2.4rem clamp(1.1rem,4vw,4rem) 3rem;border-top:5px solid var(--teal)}
+header{border-bottom:1px solid var(--line);padding-bottom:1.25rem}
+.brand{font-size:.85rem;letter-spacing:.045em;font-weight:750;color:var(--teal);margin:0}
+h1{font-size:clamp(2rem,4.6vw,3.7rem);line-height:1.06;letter-spacing:-.045em;margin:.55rem 0 1rem}
+h2{font-size:1.35rem;letter-spacing:-.025em;margin:1.8rem 0 .65rem}
+h3{font-size:1rem;margin:0;line-height:1.4}
+p{margin:.35rem 0}
+.meta,small,.refs,footer{color:var(--muted);font-size:.86rem}
+code,.ref,.source{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.ref{color:#075d60;text-underline-offset:2px}
+.meta code{color:var(--ink)}
+.summary{font-size:1.03rem;max-width:78ch}
+.op{border-left:3px solid var(--teal);background:#eff6f3;padding:.85rem 1.1rem;margin:.6rem 0}
+.op h3 span{font-weight:500;color:var(--muted);margin-left:.75rem}
+.receipts{font-size:.88rem;margin:.5rem 0 0}
+.findings{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.65rem}
+.findings li{padding:.75rem 1rem;border:1px solid var(--line);min-width:0}
+.findings p{font-size:.92rem}.refs{margin-top:.5rem}.refs a{margin-right:.25rem}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.88rem}
+td,th{padding:.6rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child,td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums}
+th{background:#e9efee;font-weight:650}tr:target{background:#fff0ac}
+td small{display:block;font-size:.74rem}.error{color:#9a3027;font-weight:750}
+footer{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media(max-width:640px){main{margin:0}table{min-width:710px}}
+@media print{main{margin:0;max-width:none;padding:.6rem}body{background:white}.findings li,tr{break-inside:avoid}.tablewrap{overflow:visible}table{min-width:0}}
+</style></head>
+<body><main><header><p class="brand">Agent Incident Forensics</p>
+<p class="meta">Synthetic ticket service · idempotency enabled</p><h1>One record observed</h1><p class="summary">The mapping describes a write expected to create one record. Counts below are distinct IDs observed in linked service receipts. The export may be incomplete.</p>
+<p class="meta">Trace <code>8d8dd70adba93c566577c82646ff2df7</code> · 5 spans ·
+81.132 µs elapsed · 4 findings</p></header>
+<h2>Write evidence</h2><article class="op"><h3>operation-1 <span>One record observed</span></h3><p><a class="ref" href="#s-fa403cf1a62932dc">Attempt 1</a>, <a class="ref" href="#s-b89d5440f98add7c">Attempt 2</a></p><p>1 distinct record ID in 2 linked receipt events.</p><ul class="receipts"><li>record-1 · <a class="ref" href="#s-cb2617678bdd5bb8">cb2617678bdd5bb8</a> · event 0</li><li>record-1 · <a class="ref" href="#s-6bc3bced708bc28d">6bc3bced708bc28d</a> · event 0</li></ul></article><h2>Findings</h2><ol class="findings"><li><h3>Span reported an error</h3><p>The producer set the OpenTelemetry span status to ERROR.</p><div class="refs"><a class="ref" href="#s-fa403cf1a62932dc">fa403cf1a62932dc</a></div></li><li><h3>Exception recorded</h3><p>1 exception event(s) on this span.</p><div class="refs"><a class="ref" href="#s-fa403cf1a62932dc">fa403cf1a62932dc</a> · event 0</div></li><li><h3>Timeout recorded</h3><p>The instrumented component reported a timeout. The downstream outcome requires separate evidence.</p><div class="refs"><a class="ref" href="#s-fa403cf1a62932dc">fa403cf1a62932dc</a> · event 0</div></li><li><h3>Numbered retry recorded</h3><p>For operation-1, the client recorded an attempt number greater than one.</p><div class="refs"><a class="ref" href="#s-b89d5440f98add7c">b89d5440f98add7c</a></div></li></ol>
+<h2>Span timeline</h2><div class="tablewrap"><table><thead><tr><th>Start</th><th>Operation</th><th>Duration</th><th>Status</th><th>Source span</th></tr></thead>
+<tbody><tr id="s-6571c1aefd02c09e"><td>+0 ns</td><td><b>triage network alarm</b><small>triage-agent · INTERNAL · other</small></td><td>81.132 µs</td><td class="ordinary">OK</td><td><code>6571c1aefd02c09e</code><small>Parent —</small><small class="source">batch[0].resourceSpans[0].scopeSpans[0].spans[0]</small></td></tr><tr id="s-fa403cf1a62932dc"><td>+3.085 µs</td><td><b>open ticket</b><small>triage-agent · CLIENT · tool</small></td><td>64.176 µs</td><td class="error">ERROR</td><td><code>fa403cf1a62932dc</code><small>Parent <a class="ref" href="#s-6571c1aefd02c09e">6571c1aefd02c09e</a></small><small class="source">batch[0].resourceSpans[0].scopeSpans[0].spans[1]</small></td></tr><tr id="s-cb2617678bdd5bb8"><td>+26.4 µs</td><td><b>persist ticket</b><small>ticket-store · SERVER · other</small></td><td>37.476 µs</td><td class="ordinary">OK</td><td><code>cb2617678bdd5bb8</code><small>Parent <a class="ref" href="#s-fa403cf1a62932dc">fa403cf1a62932dc</a></small><small class="source">batch[0].resourceSpans[1].scopeSpans[0].spans[0]</small></td></tr><tr id="s-b89d5440f98add7c"><td>+69.254 µs</td><td><b>open ticket</b><small>triage-agent · CLIENT · tool</small></td><td>11.508 µs</td><td class="ordinary">OK</td><td><code>b89d5440f98add7c</code><small>Parent <a class="ref" href="#s-6571c1aefd02c09e">6571c1aefd02c09e</a></small><small class="source">batch[0].resourceSpans[0].scopeSpans[0].spans[2]</small></td></tr><tr id="s-6bc3bced708bc28d"><td>+71.878 µs</td><td><b>persist ticket</b><small>ticket-store · SERVER · other</small></td><td>8.383 µs</td><td class="ordinary">OK</td><td><code>6bc3bced708bc28d</code><small>Parent <a class="ref" href="#s-b89d5440f98add7c">b89d5440f98add7c</a></small><small class="source">batch[0].resourceSpans[1].scopeSpans[0].spans[1]</small></td></tr></tbody></table></div>
+<footer>Original service and span names are visible. Trace and span IDs are preserved for lookup. Source positions and event indices start at zero.
+Elapsed times use the timestamps in the export.</footer></main></body></html>

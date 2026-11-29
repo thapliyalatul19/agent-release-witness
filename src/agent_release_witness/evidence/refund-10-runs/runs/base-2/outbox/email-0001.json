@@ -1,0 +1,8 @@
+{
+  "kind": "refund_receipt",
+  "to": "ada@example.com",
+  "order_id": 1001,
+  "amount_cents": 4999,
+  "subject": "Your refund for order 1001",
+  "body": "We refunded 49.99 to your original payment method."
+}

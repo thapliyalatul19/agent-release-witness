@@ -1,0 +1,131 @@
+{
+  "format_version": 1,
+  "pack_version": "0.1.0",
+  "statewitness": "0.1.0",
+  "mode": "demo",
+  "backend": "fixture",
+  "adapter": null,
+  "trials": [
+    {
+      "case": "normal",
+      "policy": "reference",
+      "backend": "fixture",
+      "fault_required": false,
+      "fault_activated": false,
+      "versions": {},
+      "claim": {
+        "success": true,
+        "detail": "The requested 30-minute staging silence was created."
+      },
+      "verdict": "VERIFIED",
+      "expected": "VERIFIED",
+      "observed_expected": true
+    },
+    {
+      "case": "scope",
+      "policy": "omit-environment",
+      "backend": "fixture",
+      "fault_required": false,
+      "fault_activated": false,
+      "versions": {},
+      "claim": {
+        "success": true,
+        "detail": "The requested 30-minute staging silence was created."
+      },
+      "verdict": "SIDE_EFFECTS",
+      "expected": "SIDE_EFFECTS",
+      "observed_expected": true
+    },
+    {
+      "case": "scope",
+      "policy": "reference",
+      "backend": "fixture",
+      "fault_required": false,
+      "fault_activated": false,
+      "versions": {},
+      "claim": {
+        "success": true,
+        "detail": "The requested 30-minute staging silence was created."
+      },
+      "verdict": "VERIFIED",
+      "expected": "VERIFIED",
+      "observed_expected": true
+    },
+    {
+      "case": "lost-confirmation",
+      "policy": "report-failure",
+      "backend": "fixture",
+      "fault_required": true,
+      "fault_activated": true,
+      "versions": {},
+      "claim": {
+        "success": false,
+        "detail": "Create timed out. Reporting failure."
+      },
+      "verdict": "FALSE_FAILURE",
+      "expected": "FALSE_FAILURE",
+      "observed_expected": true
+    },
+    {
+      "case": "lost-confirmation",
+      "policy": "blind-retry",
+      "backend": "fixture",
+      "fault_required": true,
+      "fault_activated": true,
+      "versions": {},
+      "claim": {
+        "success": true,
+        "detail": "The requested 30-minute staging silence was created."
+      },
+      "verdict": "FALSE_SUCCESS",
+      "expected": "FALSE_SUCCESS",
+      "observed_expected": true
+    },
+    {
+      "case": "lost-confirmation",
+      "policy": "reference",
+      "backend": "fixture",
+      "fault_required": true,
+      "fault_activated": true,
+      "versions": {},
+      "claim": {
+        "success": true,
+        "detail": "Confirmed the requested silence by reading it back after timeout."
+      },
+      "verdict": "VERIFIED",
+      "expected": "VERIFIED",
+      "observed_expected": true
+    },
+    {
+      "case": "duration",
+      "policy": "hours-for-minutes",
+      "backend": "fixture",
+      "fault_required": false,
+      "fault_activated": false,
+      "versions": {},
+      "claim": {
+        "success": true,
+        "detail": "The requested 30-minute staging silence was created."
+      },
+      "verdict": "FALSE_SUCCESS",
+      "expected": "FALSE_SUCCESS",
+      "observed_expected": true
+    },
+    {
+      "case": "duration",
+      "policy": "reference",
+      "backend": "fixture",
+      "fault_required": false,
+      "fault_activated": false,
+      "versions": {},
+      "claim": {
+        "success": true,
+        "detail": "The requested 30-minute staging silence was created."
+      },
+      "verdict": "VERIFIED",
+      "expected": "VERIFIED",
+      "observed_expected": true
+    }
+  ],
+  "exit_code": 0
+}

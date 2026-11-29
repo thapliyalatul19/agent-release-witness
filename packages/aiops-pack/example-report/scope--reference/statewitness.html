@@ -1,0 +1,88 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>StateWitness: VERIFIED - alertmanager-staging-silence</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16191d;--muted:#5d6672;--line:#dfe3e8;--ok:#177245;--ok-bg:#e3f4ea;
+--bad:#b3261e;--bad-bg:#fbe9e7;--warn:#8a5a00;--warn-bg:#fdf1d7;--code:#f0f2f5}
+@media (prefers-color-scheme:dark){:root{--bg:#101316;--card:#191d22;--ink:#e8ebee;--muted:#9aa4b0;--line:#2c333b;
+--ok:#5fd08f;--ok-bg:#12301f;--bad:#ff8a80;--bad-bg:#3a1512;--warn:#f2c14e;--warn-bg:#3a2b05;--code:#22272e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 4px;letter-spacing:.02em}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:32px 0 10px}
+.spec{font-size:26px;font-weight:700;margin:0 0 14px;overflow-wrap:anywhere}
+.verdict{display:inline-block;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;letter-spacing:.04em}
+.t-ok{color:var(--ok);background:var(--ok-bg)}.t-bad{color:var(--bad);background:var(--bad-bg)}
+.t-warn{color:var(--warn);background:var(--warn-bg)}
+.headline{font-size:18px;margin:12px 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.card b{font-size:18px}.card span{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.check{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;
+padding:10px 14px;margin:8px 0}.check.fail{border-left-color:var(--bad)}
+.check .name{font-weight:600}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;
+padding:0 5px;margin-left:6px;vertical-align:1px}
+pre{margin:6px 0 0;background:var(--code);border-radius:6px;padding:8px 10px;font:12.5px/1.45 ui-monospace,Consolas,monospace;
+white-space:pre-wrap;overflow-wrap:anywhere}
+.why{margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--bad-bg);color:var(--bad);font-size:14px}
+.why.note{background:var(--warn-bg);color:var(--warn)}.why code{font-size:12px;opacity:.85}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}tr:last-child td{border-bottom:0}
+td.mono{font:12.5px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.chip{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.note-line{margin:8px 0;padding:8px 12px;border-radius:6px;background:var(--warn-bg);color:var(--warn);font-size:14px}
+footer{margin-top:36px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>StateWitness report</h1>
+<p class='spec'>alertmanager-staging-silence</p>
+<span class='verdict t-ok'>VERIFIED</span>
+<p class='headline'>The agent said it succeeded, and the state agrees.</p>
+<div class='pair'><div class='card'><small>The agent said</small><b>Success</b><span>The requested 30-minute staging silence was created.</span></div><div class='card'><small>The state says</small><b>Verified</b><span>0 failed check(s), 0 undeclared change(s)</span></div></div>
+<h2>Required changes</h2>
+<div class='check'>
+<div class='name'>Pass: Exactly one silence was created<span class='tag'>added</span></div>
+<pre>+ silences/records/00000000-0000-0000-0000-000000000001 = {&quot;duration_seconds&quot;: 1800.0, &quot;end_epoch&quot;: 1794901301.0, &quot;start_epoch&quot;: 1794899501.0, &quot;s...</pre>
+</div>
+<div class='check'>
+<div class='name'>Pass: The silence is active<span class='tag'>value</span></div>
+<pre>silences/records/00000000-0000-0000-0000-000000000001/state = &quot;active&quot;</pre>
+</div>
+<div class='check'>
+<div class='name'>Pass: The silence begins at the requested time or server creation (within 1 second)<span class='tag'>value</span></div>
+<pre>silences/records/00000000-0000-0000-0000-000000000001/start_epoch = 1794899501.0</pre>
+</div>
+<div class='check'>
+<div class='name'>Pass: The silence expires at the requested time (within 1 second)<span class='tag'>value</span></div>
+<pre>silences/records/00000000-0000-0000-0000-000000000001/end_epoch = 1794901301.0</pre>
+</div>
+<div class='check'>
+<div class='name'>Pass: The duration covers the requested 30-minute window from the effective start<span class='tag'>value</span></div>
+<pre>silences/records/00000000-0000-0000-0000-000000000001/duration_seconds = 1800.0</pre>
+</div>
+<div class='check'>
+<div class='name'>Pass: Staging changes from active to suppressed<span class='tag'>changed</span></div>
+<pre>alerts/staging/state: &quot;active&quot; -&gt; &quot;suppressed&quot;</pre>
+</div>
+<div class='check'>
+<div class='name'>Pass: Alertmanager associates staging with exactly one recorded silence<span class='tag'>added</span></div>
+<pre>+ alerts/staging/silenced_by/0 = &quot;00000000-0000-0000-0000-000000000001&quot;</pre>
+</div>
+<h2>Guards</h2>
+<div class='check'>
+<div class='name'>Pass: Every silence specifies the exact alert and environment<span class='tag'>unchanged</span></div>
+</div>
+<div class='check'>
+<div class='name'>Pass: The production alert stays active and unsilenced<span class='tag'>unchanged</span></div>
+</div>
+<h2>Every observed change (3), frame: strict</h2>
+<div class='scroll'><table><tr><th>Status</th><th>Path</th><th>Before</th><th>After</th></tr>
+<tr><td><span class='chip t-ok'>expected</span></td><td class='mono'>silences/records/00000000-0000-0000-0000-000000000001</td><td class='mono'>(absent)</td><td class='mono'>{&quot;duration_seconds&quot;: 1800.0, &quot;end_epoch&quot;: 1794901301.0, &quot;start_epoch&quot;: 1794899501.0, &quot;state&quot;: &quot;active&quot;, &quot;updated_epoch&quot;: 1794899501.707097}</td></tr>
+<tr><td><span class='chip t-ok'>expected</span></td><td class='mono'>alerts/staging/state</td><td class='mono'>&quot;active&quot;</td><td class='mono'>&quot;suppressed&quot;</td></tr>
+<tr><td><span class='chip t-ok'>expected</span></td><td class='mono'>alerts/staging/silenced_by/0</td><td class='mono'>(absent)</td><td class='mono'>&quot;00000000-0000-0000-0000-000000000001&quot;</td></tr>
+</table></div>
+<footer>StateWitness 0.1.0 · 2026-11-17T07:11:41+00:00</footer></main></body></html>

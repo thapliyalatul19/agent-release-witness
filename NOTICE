@@ -1,0 +1,30 @@
+Agent Release Witness
+Copyright 2026 Atul Thapliyal
+
+Agent Release Witness is an open-source project
+created and maintained by Atul Thapliyal.
+
+Licensed under the Apache License, Version 2.0.
+
+----------------------------------------------------------------------
+Third-party material in this repository
+
+packages/incident-forensics/examples/upstream/otel-proto-trace.json
+  Field values from the trace request example of the OpenTelemetry
+  protocol repository (https://github.com/open-telemetry/opentelemetry-proto).
+  Copyright The OpenTelemetry Authors. Apache License, Version 2.0.
+  The licence text is kept beside the file. Only JSON whitespace changed.
+
+This file is a test fixture. It is not part of the installed package.
+
+packages/incident-forensics/examples/public-evidence/aspire-5804.json
+packages/incident-forensics/examples/public-evidence/signoz-3684.json
+  Findings derived from traces posted in two public issues:
+  https://github.com/microsoft/agent-framework/issues/5804 and
+  https://github.com/SigNoz/signoz/issues/3684. Only span ids, timings and
+  counts are kept; labels were removed. No trace file is copied.
+
+packages/aiops-pack/src/alertpack/docker/Dockerfile
+  Nothing third-party is stored here. At build time the Dockerfile
+  downloads the prom/alertmanager v0.35.0 and node images and the npm
+  package alertmanager-mcp 1.0.1 (MIT), each under its own licence.

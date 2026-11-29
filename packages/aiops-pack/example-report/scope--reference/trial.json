@@ -1,0 +1,15 @@
+{
+  "case": "scope",
+  "policy": "reference",
+  "backend": "fixture",
+  "fault_required": false,
+  "fault_activated": false,
+  "versions": {},
+  "claim": {
+    "success": true,
+    "detail": "The requested 30-minute staging silence was created."
+  },
+  "verdict": "VERIFIED",
+  "expected": "VERIFIED",
+  "observed_expected": true
+}

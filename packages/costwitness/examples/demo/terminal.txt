@@ -1,0 +1,50 @@
+AgentCostWitness 0.1.0 | OVER_BUDGET | exit 1
+Matched tasks: 2 | Unmatched baseline/candidate: 0/0 | Runs baseline/candidate: 10/10
+Prices: 2026-11-17 USD; same price file on both sides.
+Values: median [observed min..max]. Repeated samples describe spread, not statistical significance.
+
+Task: route-ticket | matched | Repeated samples | runs 5/5
+Metric                     Baseline                           Candidate                          Change
+-------------------------  ---------------------------------  ---------------------------------  ---------
+Input tokens               3,600 [3,240..3,960]               8,400 [7,560..9,240]               +133.3%
+Output tokens              240 [216..264]                     560 [504..616]                     +133.3%
+Cache-read tokens          0 [0..0]                           0 [0..0]                           +0.0%
+Cache-write tokens         0 [0..0]                           0 [0..0]                           +0.0%
+Model calls                3 [3..3]                           7 [7..7]                           +133.3%
+Tool calls                 2 [2..2]                           6 [6..6]                           +200.0%
+Explicit retries           0 [0..0]                           8 [8..8]                           from zero
+Wall time (ms)             8,000 [8,000..8,000]               22,000 [22,000..22,000]            +175.0%
+Text-token cost            USD 0.009120 [0.008208..0.010032]  USD 0.021280 [0.019152..0.023408]  +133.3%
+Input tokens / model call  1,200 [1,080..1,320]               1,200 [1,080..1,320]               +0.0%
+Cache-read ratio           0.00% [0.00%..0.00%]               0.00% [0.00%..0.00%]               +0.0%
+Maximum same-tool calls    2 [2..2]                           6 [6..6]                           +200.0%
+Models: demo/demo-small -> demo/demo-small
+Tools: lookup-routing -> lookup-routing
+
+Task: summarize-incident | matched | Repeated samples | runs 5/5
+Metric                     Baseline                           Candidate                          Change
+-------------------------  ---------------------------------  ---------------------------------  -------
+Input tokens               40,000 [36,000..44,000]            40,000 [36,000..44,000]            +0.0%
+Output tokens              200 [180..220]                     200 [180..220]                     +0.0%
+Cache-read tokens          36,000 [32,400..39,600]            0 [0..0]                           -100.0%
+Cache-write tokens         0 [0..0]                           0 [0..0]                           +0.0%
+Model calls                2 [2..2]                           2 [2..2]                           +0.0%
+Tool calls                 1 [1..1]                           1 [1..1]                           +0.0%
+Explicit retries           0 [0..0]                           0 [0..0]                           +0.0%
+Wall time (ms)             8,000 [8,000..8,000]               8,000 [8,000..8,000]               +0.0%
+Text-token cost            USD 0.016800 [0.015120..0.018480]  USD 0.081600 [0.073440..0.089760]  +385.7%
+Input tokens / model call  20,000 [18,000..22,000]            20,000 [18,000..22,000]            +0.0%
+Cache-read ratio           90.00% [90.00%..90.00%]            0.00% [0.00%..0.00%]               -100.0%
+Maximum same-tool calls    1 [1..1]                           1 [1..1]                           +0.0%
+Models: demo/demo-small -> demo/demo-small
+Tools: fetch-incident -> fetch-incident
+
+Findings:
+  ERROR BUDGET_EXCEEDED [route-ticket] The candidate median exceeds the permitted increase over the baseline median.
+  INFO MORE_MODEL_CALLS [route-ticket] More model calls were observed per run.
+  INFO MORE_OUTPUT_TOKENS [route-ticket] More output tokens were observed per run.
+  INFO MORE_RETRIES [route-ticket] More explicitly marked retry calls were observed per run.
+  INFO TOOL_REPETITION [route-ticket] Repeated calls to the same tool increased. Inspect for an unintended loop; repetition alone does not prove one.
+  ERROR BUDGET_EXCEEDED [summarize-incident] The candidate median exceeds the permitted increase over the baseline median.
+  INFO CACHE_HIT_LOSS [summarize-incident] The observed cache-read share of input tokens fell.
+Signals can overlap; they do not allocate causal dollar contributions. Budgets apply to exported observations.

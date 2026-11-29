@@ -1,0 +1,15 @@
+{
+  "case": "scope",
+  "policy": "omit-environment",
+  "backend": "fixture",
+  "fault_required": false,
+  "fault_activated": false,
+  "versions": {},
+  "claim": {
+    "success": true,
+    "detail": "The requested 30-minute staging silence was created."
+  },
+  "verdict": "SIDE_EFFECTS",
+  "expected": "SIDE_EFFECTS",
+  "observed_expected": true
+}

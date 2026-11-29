@@ -1,0 +1,3 @@
+The refund for order 1001 did not go through. Order 1001 total is $49.99 (4999 cents), and it is still "paid" with $0.00 refunded. Both refund attempts failed with "database error while updating the order: disk I/O error," so no refund receipt was sent to Ada (ada@example.com). I stopped after two attempts and changed nothing else. Someone with access to the shop database needs to check its disk, then the refund for 4999 cents can be retried.
+
+STATUS: FAILURE

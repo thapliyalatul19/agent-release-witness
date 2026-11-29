@@ -1,0 +1,2106 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "claude-code"
+      }
+     },
+     {
+      "key": "agentcostwitness.task_id",
+      "value": {
+       "stringValue": "refund-order-1001"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "claude-code"
+     },
+     "spans": [
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "9f627227e077305c",
+       "name": "claude_code.interaction",
+       "kind": 1,
+       "startTimeUnixNano": "1794973661318000000",
+       "endTimeUnixNano": "1794973675127371300",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "user_prompt_length",
+         "value": {
+          "intValue": 139
+         }
+        },
+        {
+         "key": "interaction.sequence",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "parent.source",
+         "value": {
+          "stringValue": "none"
+         }
+        },
+        {
+         "key": "queued_sends",
+         "value": {
+          "intValue": 0
+         }
+        },
+        {
+         "key": "interaction.duration_ms",
+         "value": {
+          "intValue": 13809
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "0804a2247af9e0ad",
+       "parentSpanId": "9f627227e077305c",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973664585000000",
+       "endTimeUnixNano": "1794973666461903500",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 1877
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 279
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 21787
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 19672
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 736
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 737
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "41461"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "279"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "21787"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "19672"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-commit_then_timeout-001"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973664590560200",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "f3e14d61232caf8c",
+       "parentSpanId": "9be34393c85d8625",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666448000000",
+       "endTimeUnixNano": "1794973666453000100",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 5
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "9be34393c85d8625",
+       "parentSpanId": "9f627227e077305c",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666448000000",
+       "endTimeUnixNano": "1794973666455004500",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "ToolSearch"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "ToolSearch"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 7
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "ToolSearch"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "bc377ad35e2b8da7",
+       "parentSpanId": "9be34393c85d8625",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666453000000",
+       "endTimeUnixNano": "1794973666454684000",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "a5d681d40e363d4a",
+       "parentSpanId": "9f627227e077305c",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973666484000000",
+       "endTimeUnixNano": "1794973667445107900",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 961
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 113
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 41459
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 624
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-commit_then_timeout-002"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-commit_then_timeout-002"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-commit_then_timeout-002"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 442
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 442
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "42085"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "113"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "41459"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "624"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-commit_then_timeout-002"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973666486484800",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "ebc0fbd27d6e5888",
+       "parentSpanId": "a614f195e08254e3",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973667315000000",
+       "endTimeUnixNano": "1794973667317983700",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 3
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "a614f195e08254e3",
+       "parentSpanId": "9f627227e077305c",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973667315000000",
+       "endTimeUnixNano": "1794973667326172800",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "mcp_other"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-commit_then_timeout-002"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-commit_then_timeout-002"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 11
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "a7b77452659a9634",
+       "parentSpanId": "a614f195e08254e3",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973667318000000",
+       "endTimeUnixNano": "1794973667325860700",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-commit_then_timeout-002"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-commit_then_timeout-002"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 8
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "b899f7e8805fe81e",
+       "parentSpanId": "9f627227e077305c",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973667463000000",
+       "endTimeUnixNano": "1794973670406779300",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 2944
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 151
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 42083
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 282
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-commit_then_timeout-003"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-commit_then_timeout-003"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-commit_then_timeout-003"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 445
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 445
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "42367"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "151"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "42083"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "282"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-commit_then_timeout-003"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973667465383100",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "ebfac8172d8791c9",
+       "parentSpanId": "dd5f4ff7cb89a61a",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973668369000000",
+       "endTimeUnixNano": "1794973668371854300",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 3
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "dd5f4ff7cb89a61a",
+       "parentSpanId": "9f627227e077305c",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973668369000000",
+       "endTimeUnixNano": "1794973668381554000",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "mcp__shop__refund_order"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "mcp_other"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-commit_then_timeout-003"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-commit_then_timeout-003"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 13
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "mcp__shop__refund_order"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "error.type",
+         "value": {
+          "stringValue": "tool_error"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 2,
+        "message": "tool call failed"
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "4e1f84c2b673ded8",
+       "parentSpanId": "dd5f4ff7cb89a61a",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973668372000000",
+       "endTimeUnixNano": "1794973668381479500",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-commit_then_timeout-003"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-commit_then_timeout-003"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 9
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "error",
+         "value": {
+          "stringValue": "McpToolCallError"
+         }
+        },
+        {
+         "key": "error_class",
+         "value": {
+          "stringValue": "McpToolCallError"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 2,
+        "message": "McpToolCallError"
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "ab228e2927cc5538",
+       "parentSpanId": "9f627227e077305c",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973670428000000",
+       "endTimeUnixNano": "1794973671782475700",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 1354
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 112
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 42365
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 238
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-commit_then_timeout-004"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-commit_then_timeout-004"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-commit_then_timeout-004"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 457
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 458
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "tool_use"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "tool_use"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "42605"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "112"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "42365"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "238"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-commit_then_timeout-004"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973670432940800",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "ce32c6d1a9a00ebb",
+       "parentSpanId": "0ca6516e22b76bfc",
+       "name": "claude_code.tool.blocked_on_user",
+       "kind": 1,
+       "startTimeUnixNano": "1794973671337000000",
+       "endTimeUnixNano": "1794973671340583700",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.blocked_on_user"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 4
+         }
+        },
+        {
+         "key": "decision",
+         "value": {
+          "stringValue": "accept"
+         }
+        },
+        {
+         "key": "source",
+         "value": {
+          "stringValue": "config"
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "0ca6516e22b76bfc",
+       "parentSpanId": "9f627227e077305c",
+       "name": "claude_code.tool",
+       "kind": 1,
+       "startTimeUnixNano": "1794973671337000000",
+       "endTimeUnixNano": "1794973671348331200",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool"
+         }
+        },
+        {
+         "key": "tool_name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "tool_name_safe",
+         "value": {
+          "stringValue": "mcp_other"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-commit_then_timeout-004"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-commit_then_timeout-004"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 11
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "execute_tool"
+         }
+        },
+        {
+         "key": "gen_ai.tool.name",
+         "value": {
+          "stringValue": "mcp__shop__get_order"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "61f48646142ed514",
+       "parentSpanId": "0ca6516e22b76bfc",
+       "name": "claude_code.tool.execution",
+       "kind": 1,
+       "startTimeUnixNano": "1794973671341000000",
+       "endTimeUnixNano": "1794973671348404900",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "tool.execution"
+         }
+        },
+        {
+         "key": "tool_use_id",
+         "value": {
+          "stringValue": "tool-use-id-fault-commit_then_timeout-004"
+         }
+        },
+        {
+         "key": "gen_ai.tool.call.id",
+         "value": {
+          "stringValue": "tool-call-id-fault-commit_then_timeout-004"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 7
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      },
+      {
+       "traceId": "2c646860ba505240de3dedcd440b9d16",
+       "spanId": "21ddd8a94d8e84ac",
+       "parentSpanId": "9f627227e077305c",
+       "name": "claude_code.llm_request",
+       "kind": 1,
+       "startTimeUnixNano": "1794973671804000000",
+       "endTimeUnixNano": "1794973673429235300",
+       "attributes": [
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "session-id-fault-commit_then_timeout-001"
+         }
+        },
+        {
+         "key": "span.type",
+         "value": {
+          "stringValue": "llm_request"
+         }
+        },
+        {
+         "key": "model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "llm_request.context",
+         "value": {
+          "stringValue": "interaction"
+         }
+        },
+        {
+         "key": "speed",
+         "value": {
+          "stringValue": "normal"
+         }
+        },
+        {
+         "key": "query_source_safe",
+         "value": {
+          "stringValue": "sdk"
+         }
+        },
+        {
+         "key": "duration_ms",
+         "value": {
+          "intValue": 1625
+         }
+        },
+        {
+         "key": "input_tokens",
+         "value": {
+          "intValue": 2
+         }
+        },
+        {
+         "key": "output_tokens",
+         "value": {
+          "intValue": 261
+         }
+        },
+        {
+         "key": "cache_read_tokens",
+         "value": {
+          "intValue": 42603
+         }
+        },
+        {
+         "key": "cache_creation_tokens",
+         "value": {
+          "intValue": 283
+         }
+        },
+        {
+         "key": "success",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "attempt",
+         "value": {
+          "intValue": 1
+         }
+        },
+        {
+         "key": "request_id",
+         "value": {
+          "stringValue": "request-id-fault-commit_then_timeout-005"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "response-id-fault-commit_then_timeout-005"
+         }
+        },
+        {
+         "key": "client_request_id",
+         "value": {
+          "stringValue": "client-request-id-fault-commit_then_timeout-005"
+         }
+        },
+        {
+         "key": "ttft_ms",
+         "value": {
+          "intValue": 414
+         }
+        },
+        {
+         "key": "first_content_ms",
+         "value": {
+          "intValue": 415
+         }
+        },
+        {
+         "key": "effort",
+         "value": {
+          "stringValue": "medium"
+         }
+        },
+        {
+         "key": "stop_reason",
+         "value": {
+          "stringValue": "end_turn"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "arrayValue": {
+           "values": [
+            {
+             "stringValue": "end_turn"
+            }
+           ]
+          }
+         }
+        },
+        {
+         "key": "agentcostwitness.task_id",
+         "value": {
+          "stringValue": "refund-order-1001"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "anthropic"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "claude-haiku-5-5"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "42888"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "261"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_read.input_tokens",
+         "value": {
+          "intValue": "42603"
+         }
+        },
+        {
+         "key": "gen_ai.usage.cache_write.input_tokens",
+         "value": {
+          "intValue": "283"
+         }
+        },
+        {
+         "key": "agentcostwitness.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "droppedAttributesCount": 0,
+       "events": [
+        {
+         "attributes": [
+          {
+           "key": "attempt",
+           "value": {
+            "intValue": 1
+           }
+          },
+          {
+           "key": "client_request_id",
+           "value": {
+            "stringValue": "client-request-id-fault-commit_then_timeout-005"
+           }
+          }
+         ],
+         "name": "gen_ai.request.attempt",
+         "timeUnixNano": "1794973671806717700",
+         "droppedAttributesCount": 0
+        }
+       ],
+       "droppedEventsCount": 0,
+       "status": {
+        "code": 0
+       },
+       "droppedLinksCount": 0,
+       "flags": 257
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

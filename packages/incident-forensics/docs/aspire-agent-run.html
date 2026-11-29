@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Trace timeline · Agent Incident Forensics</title><style>
+:root{color-scheme:light;--ink:#192b32;--muted:#465b63;--line:#c3d1d2;--paper:#fff;--teal:#116455}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f0f4f3;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1160px;background:var(--paper);margin:2rem auto;padding:2.4rem clamp(1.1rem,4vw,4rem) 3rem;border-top:5px solid var(--teal)}
+header{border-bottom:1px solid var(--line);padding-bottom:1.25rem}
+.brand{font-size:.85rem;letter-spacing:.045em;font-weight:750;color:var(--teal);margin:0}
+h1{font-size:clamp(2rem,4.6vw,3.7rem);line-height:1.06;letter-spacing:-.045em;margin:.55rem 0 1rem}
+h2{font-size:1.35rem;letter-spacing:-.025em;margin:1.8rem 0 .65rem}
+h3{font-size:1rem;margin:0;line-height:1.4}
+p{margin:.35rem 0}
+.meta,small,.refs,footer{color:var(--muted);font-size:.86rem}
+code,.ref,.source{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.ref{color:#075d60;text-underline-offset:2px}
+.meta code{color:var(--ink)}
+.summary{font-size:1.03rem;max-width:78ch}
+.op{border-left:3px solid var(--teal);background:#eff6f3;padding:.85rem 1.1rem;margin:.6rem 0}
+.op h3 span{font-weight:500;color:var(--muted);margin-left:.75rem}
+.receipts{font-size:.88rem;margin:.5rem 0 0}
+.findings{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.65rem}
+.findings li{padding:.75rem 1rem;border:1px solid var(--line);min-width:0}
+.findings p{font-size:.92rem}.refs{margin-top:.5rem}.refs a{margin-right:.25rem}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.88rem}
+td,th{padding:.6rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child,td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums}
+th{background:#e9efee;font-weight:650}tr:target{background:#fff0ac}
+td small{display:block;font-size:.74rem}.error{color:#9a3027;font-weight:750}
+footer{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media(max-width:640px){main{margin:0}table{min-width:710px}}
+@media print{main{margin:0;max-width:none;padding:.6rem}body{background:white}.findings li,tr{break-inside:avoid}.tablewrap{overflow:visible}table{min-width:0}}
+</style></head>
+<body><main><header><p class="brand">Agent Incident Forensics</p>
+<h1>Trace timeline</h1><p class="summary">The export includes 3 model spans, 1 tool span, 4 HTTP spans. Business outcomes require a mapping to the writer&#x27;s receipts.</p>
+<p class="meta">Trace <code>6be57f480e4f4538cb3726f305950638</code> · 10 spans ·
+73.547 s elapsed · 0 findings</p></header>
+<h2>Findings</h2><p>No supported finding was identified in the supplied spans.</p>
+<h2>Span timeline</h2><div class="tablewrap"><table><thead><tr><th>Start</th><th>Operation</th><th>Duration</th><th>Status</th><th>Source span</th></tr></thead>
+<tbody><tr id="s-8dd53400c067b312"><td>+0 ns</td><td><b>span-name-1</b><small>service-1 · SERVER · http</small></td><td>73.547 s</td><td class="ordinary">UNSET</td><td><code>8dd53400c067b312</code><small>Parent —</small><small class="source">batch[0].resourceSpans[0].scopeSpans[0].spans[0]</small></td></tr><tr id="s-02272dc32aada4af"><td>+1.818 ms</td><td><b>span-name-2</b><small>service-1 · INTERNAL · other</small></td><td>30.102 s</td><td class="ordinary">UNSET</td><td><code>02272dc32aada4af</code><small>Parent <a class="ref" href="#s-8dd53400c067b312">8dd53400c067b312</a></small><small class="source">batch[0].resourceSpans[0].scopeSpans[1].spans[0]</small></td></tr><tr id="s-369db56ce8239c46"><td>+1.843 ms</td><td><b>span-name-3</b><small>service-1 · CLIENT · model</small></td><td>30.101 s</td><td class="ordinary">UNSET</td><td><code>369db56ce8239c46</code><small>Parent <a class="ref" href="#s-02272dc32aada4af">02272dc32aada4af</a></small><small class="source">batch[0].resourceSpans[0].scopeSpans[1].spans[1]</small></td></tr><tr id="s-400af98fb09a6147"><td>+2.278 ms</td><td><b>span-name-4</b><small>service-1 · CLIENT · http</small></td><td>25.172 s</td><td class="ordinary">UNSET</td><td><code>400af98fb09a6147</code><small>Parent <a class="ref" href="#s-369db56ce8239c46">369db56ce8239c46</a></small><small class="source">batch[0].resourceSpans[0].scopeSpans[2].spans[0]</small></td></tr><tr id="s-457e2c269f12daae"><td>+30.107 s</td><td><b>span-name-2</b><small>service-1 · INTERNAL · other</small></td><td>43.434 s</td><td class="ordinary">UNSET</td><td><code>457e2c269f12daae</code><small>Parent <a class="ref" href="#s-8dd53400c067b312">8dd53400c067b312</a></small><small class="source">batch[0].resourceSpans[0].scopeSpans[1].spans[2]</small></td></tr><tr id="s-9257fed0d615bf9f"><td>+30.107 s</td><td><b>span-name-3</b><small>service-1 · CLIENT · model</small></td><td>10.033 s</td><td class="ordinary">UNSET</td><td><code>9257fed0d615bf9f</code><small>Parent <a class="ref" href="#s-457e2c269f12daae">457e2c269f12daae</a></small><small class="source">batch[0].resourceSpans[0].scopeSpans[1].spans[3]</small></td></tr><tr id="s-bfe69846cd3fea78"><td>+30.108 s</td><td><b>span-name-4</b><small>service-1 · CLIENT · http</small></td><td>9.567 s</td><td class="ordinary">UNSET</td><td><code>bfe69846cd3fea78</code><small>Parent <a class="ref" href="#s-9257fed0d615bf9f">9257fed0d615bf9f</a></small><small class="source">batch[0].resourceSpans[0].scopeSpans[2].spans[1]</small></td></tr><tr id="s-1ff16399041d7c4a"><td>+40.147 s</td><td><b>span-name-5</b><small>service-1 · INTERNAL · tool</small></td><td>10.331 ms</td><td class="ordinary">UNSET</td><td><code>1ff16399041d7c4a</code><small>Parent <a class="ref" href="#s-457e2c269f12daae">457e2c269f12daae</a></small><small class="source">batch[0].resourceSpans[0].scopeSpans[1].spans[4]</small></td></tr><tr id="s-dcdd5f6a3481f2ad"><td>+40.159 s</td><td><b>span-name-3</b><small>service-1 · CLIENT · model</small></td><td>33.383 s</td><td class="ordinary">UNSET</td><td><code>dcdd5f6a3481f2ad</code><small>Parent <a class="ref" href="#s-457e2c269f12daae">457e2c269f12daae</a></small><small class="source">batch[0].resourceSpans[0].scopeSpans[1].spans[5]</small></td></tr><tr id="s-161dada409dd1087"><td>+40.165 s</td><td><b>span-name-4</b><small>service-1 · CLIENT · http</small></td><td>22.67 s</td><td class="ordinary">UNSET</td><td><code>161dada409dd1087</code><small>Parent <a class="ref" href="#s-dcdd5f6a3481f2ad">dcdd5f6a3481f2ad</a></small><small class="source">batch[0].resourceSpans[0].scopeSpans[2].spans[2]</small></td></tr></tbody></table></div>
+<footer>Service and span names use aliases. Trace and span IDs are preserved for lookup. Source positions and event indices start at zero.
+Elapsed times use the timestamps in the export.</footer></main></body></html>

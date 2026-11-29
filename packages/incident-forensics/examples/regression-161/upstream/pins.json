@@ -1,0 +1,16 @@
+{
+  "source": {
+    "repository": "https://github.com/pydantic/pydantic-ai.git",
+    "subdirectory": "pydantic_ai_slim"
+  },
+  "before": {
+    "commit": "e993c2d8d5eaf358a01bad4094ec010c4d7cd176",
+    "archive_sha256": "f51f165a83855739f4b2dd78e572a4fdbb51c997f02ad52aaa63a7fc6822a368",
+    "verified_payload_files": 21
+  },
+  "after": {
+    "commit": "70105cbfff3733e04574c2af51ed6a9d9883c994",
+    "archive_sha256": "5987b51caf81ab7c7f01cbc97c728c573b5f0482a50b7f8293bfdcfafb22ee09",
+    "verified_payload_files": 21
+  }
+}

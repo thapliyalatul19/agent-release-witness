@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "trace_id": "8c38f65c81874f99916b33d0d7bd041c",
+  "span_count": 3,
+  "duration_ns": 119740,
+  "labels_included": true,
+  "mapping_state": "matched",
+  "timeline": [
+    {
+      "span_id": "4280f77ecf86da09",
+      "parent_id": null,
+      "source": "batch[0].resourceSpans[0].scopeSpans[0].spans[0]",
+      "start_offset_ns": 0,
+      "duration_ns": 119740,
+      "kind": "INTERNAL",
+      "status": "OK",
+      "category": "other",
+      "operation": "triage network alarm",
+      "service": "triage-agent"
+    },
+    {
+      "span_id": "fdd36b33ab6733b5",
+      "parent_id": "4280f77ecf86da09",
+      "source": "batch[0].resourceSpans[0].scopeSpans[0].spans[1]",
+      "start_offset_ns": 6630,
+      "duration_ns": 70686,
+      "kind": "CLIENT",
+      "status": "ERROR",
+      "category": "tool",
+      "operation": "open ticket",
+      "service": "triage-agent"
+    },
+    {
+      "span_id": "ced465e3a659d076",
+      "parent_id": "4280f77ecf86da09",
+      "source": "batch[0].resourceSpans[0].scopeSpans[0].spans[2]",
+      "start_offset_ns": 80080,
+      "duration_ns": 39289,
+      "kind": "CLIENT",
+      "status": "OK",
+      "category": "tool",
+      "operation": "open ticket",
+      "service": "triage-agent"
+    }
+  ],
+  "findings": [
+    {
+      "code": "span_error",
+      "title": "Span reported an error",
+      "detail": "The producer set the OpenTelemetry span status to ERROR.",
+      "span_ids": [
+        "fdd36b33ab6733b5"
+      ]
+    },
+    {
+      "code": "exception_recorded",
+      "title": "Exception recorded",
+      "detail": "1 exception event(s) on this span.",
+      "span_ids": [
+        "fdd36b33ab6733b5"
+      ],
+      "event_indices": [
+        0
+      ]
+    },
+    {
+      "code": "timeout_recorded",
+      "title": "Timeout recorded",
+      "detail": "The instrumented component reported a timeout. The downstream outcome requires separate evidence.",
+      "span_ids": [
+        "fdd36b33ab6733b5"
+      ],
+      "event_indices": [
+        0
+      ]
+    },
+    {
+      "code": "retry_recorded",
+      "title": "Numbered retry recorded",
+      "detail": "For operation-1, the client recorded an attempt number greater than one.",
+      "span_ids": [
+        "ced465e3a659d076"
+      ]
+    },
+    {
+      "code": "operation_unconfirmed",
+      "title": "Operation outcome unconfirmed",
+      "detail": "For operation-1: No qualifying committed-record receipt is linked to the observed attempts.",
+      "span_ids": [
+        "fdd36b33ab6733b5",
+        "ced465e3a659d076"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "operation-1",
+      "attempts": 2,
+      "observed_attempt_numbers": [
+        1,
+        2
+      ],
+      "attempt_spans": [
+        {
+          "number": 1,
+          "span_id": "fdd36b33ab6733b5"
+        },
+        {
+          "number": 2,
+          "span_id": "ced465e3a659d076"
+        }
+      ],
+      "receipt_count": 0,
+      "outcome": "unconfirmed",
+      "span_ids": [
+        "fdd36b33ab6733b5",
+        "ced465e3a659d076"
+      ],
+      "receipts": []
+    }
+  ],
+  "example_case": "client-only"
+}

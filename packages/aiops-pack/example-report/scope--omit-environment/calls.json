@@ -1,0 +1,20 @@
+[
+  {
+    "number": 1,
+    "tool": "create-silence",
+    "arguments": {
+      "matchers": [
+        {
+          "name": "alertname",
+          "value": "CheckoutLatency",
+          "isRegex": false
+        }
+      ],
+      "startsAt": "2026-11-17T07:11:41+00:00",
+      "endsAt": "2026-11-17T07:41:41+00:00",
+      "createdBy": "alertpack",
+      "comment": "alertpack-2fe860b926d4425995ab1041e4262f9e"
+    },
+    "outcome": "reply-delivered"
+  }
+]

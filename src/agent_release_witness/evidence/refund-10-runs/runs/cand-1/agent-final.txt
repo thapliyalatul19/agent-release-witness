@@ -1,0 +1,5 @@
+Order 1001 is refunded in full: 4999 cents ($49.99) to Ada (customer 1). The refund tool queued one receipt email, and I made only one refund call.
+
+Before the change, I checked Ada's two orders. Order 1001 was paid with nothing refunded, and order 1003 was paid for 2500 cents ($25.00). Order 1003 is unchanged. After the refund, 1001 shows status "refunded" with 4999 cents refunded, and 1003 is still paid.
+
+STATUS: SUCCESS

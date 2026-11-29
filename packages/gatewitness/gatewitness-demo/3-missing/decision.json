@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "tool": "gatewitness",
+  "version": "0.1.0",
+  "generated_at": "2026-11-18T12:00:00+00:00",
+  "release": "refund-agent 1.4.0 (3-missing)",
+  "verdict": "INCOMPLETE",
+  "exit_code": 2,
+  "headline": "1 of 6 checks lack usable evidence. Nothing blocks, and nothing is proven.",
+  "policy": {
+    "sha256": "d22654bd4ff62f63dd51adad2f9998c746fd1c221d3c33d7c90c0848d3fe0259",
+    "max_waiver_days": 90
+  },
+  "checks": [
+    {
+      "id": "outcome",
+      "status": "INCOMPLETE",
+      "required": true,
+      "kind": "statewitness",
+      "fail_on": "high",
+      "patterns": [
+        "evidence/statewitness-*.json"
+      ],
+      "blocking": 0,
+      "waived": 0,
+      "gaps": [
+        "MISSING_EVIDENCE"
+      ],
+      "files": []
+    },
+    {
+      "id": "permissions",
+      "status": "PASS",
+      "required": true,
+      "kind": "grantwitness",
+      "fail_on": "high",
+      "patterns": [
+        "evidence/grantwitness.json"
+      ],
+      "blocking": 0,
+      "waived": 0,
+      "gaps": [],
+      "files": [
+        {
+          "path": "evidence/grantwitness.json",
+          "kind": "grantwitness",
+          "verdict": "PASS",
+          "summary": "Every call was granted and inside its limits, and no high-risk grant sits unused.",
+          "sha256": "8ff20db15b4438058dbabf5bfa656539e4c2d554a92297e9e41edc2d4b571010",
+          "generated_at": "2026-11-17T07:26:13+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mcp-upgrade",
+      "status": "PASS",
+      "required": true,
+      "kind": "callwitness",
+      "fail_on": "high",
+      "patterns": [
+        "evidence/callwitness.json"
+      ],
+      "blocking": 0,
+      "waived": 0,
+      "gaps": [],
+      "files": [
+        {
+          "path": "evidence/callwitness.json",
+          "kind": "callwitness",
+          "verdict": "PASS",
+          "summary": "6 calls, 0 regressions, 6 retained, 0 invalid in both.",
+          "sha256": "e526ca7d0422c92a679bc5c8d7e0f400b048a0010bb4aeec217858ffbb459b4e",
+          "generated_at": null
+        }
+      ]
+    },
+    {
+      "id": "incident-replay",
+      "status": "PASS",
+      "required": true,
+      "kind": "incident-forensics",
+      "fail_on": "high",
+      "patterns": [
+        "evidence/incident-forensics.json"
+      ],
+      "blocking": 0,
+      "waived": 0,
+      "gaps": [],
+      "files": [
+        {
+          "path": "evidence/incident-forensics.json",
+          "kind": "incident-forensics",
+          "verdict": "one_record_observed",
+          "summary": "5 spans, operation outcomes: one_record_observed.",
+          "sha256": "eab8d3ae1a16778bbcc7b36e470d864edb1fd1175ea9e4c6164f7051641c6382",
+          "generated_at": null
+        }
+      ]
+    },
+    {
+      "id": "alert-silences",
+      "status": "PASS",
+      "required": true,
+      "kind": "aiops-pack",
+      "fail_on": "high",
+      "patterns": [
+        "evidence/aiops-summary.json"
+      ],
+      "blocking": 0,
+      "waived": 0,
+      "gaps": [],
+      "files": [
+        {
+          "path": "evidence/aiops-summary.json",
+          "kind": "aiops-pack",
+          "verdict": "PASS",
+          "summary": "8 of 8 trials gave the expected verdict (demo, fixture backend).",
+          "sha256": "b9ee70fe338023d9f75baf37e0b8b044110feb9e1cee4b8e222b7491c680c532",
+          "generated_at": null
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "status": "PASS",
+      "required": true,
+      "kind": "junit",
+      "fail_on": "high",
+      "patterns": [
+        "evidence/tests.xml"
+      ],
+      "blocking": 0,
+      "waived": 0,
+      "gaps": [],
+      "files": [
+        {
+          "path": "evidence/tests.xml",
+          "kind": "junit",
+          "verdict": "PASS",
+          "summary": "8 tests, 0 failed, 0 skipped.",
+          "sha256": "a9f2175fccebf8d4d94af186e05539731e1bdc00c920058a1ea3189242c7d47f",
+          "generated_at": null
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "status": "SKIPPED",
+      "required": false,
+      "kind": "witness-result",
+      "fail_on": "high",
+      "patterns": [
+        "evidence/cost.json"
+      ],
+      "blocking": 0,
+      "waived": 0,
+      "gaps": [],
+      "files": []
+    }
+  ],
+  "findings": [
+    {
+      "code": "MISSING_EVIDENCE",
+      "severity": "high",
+      "check": "outcome",
+      "subject": "",
+      "message": "No file matches evidence/statewitness-*.json.",
+      "state": "no-evidence"
+    },
+    {
+      "code": "UNOBSERVED_TOOL",
+      "severity": "low",
+      "check": "mcp-upgrade",
+      "subject": "get_service_owner",
+      "message": "`get_service_owner` has no recorded calls, so the upgrade is untested for it.",
+      "state": "noted",
+      "file": "evidence/callwitness.json"
+    },
+    {
+      "code": "span_error",
+      "severity": "low",
+      "check": "incident-replay",
+      "subject": "8d8dd70adba9",
+      "message": "Span reported an error (1 span)",
+      "state": "noted",
+      "file": "evidence/incident-forensics.json"
+    },
+    {
+      "code": "exception_recorded",
+      "severity": "low",
+      "check": "incident-replay",
+      "subject": "8d8dd70adba9",
+      "message": "Exception recorded (1 span)",
+      "state": "noted",
+      "file": "evidence/incident-forensics.json"
+    },
+    {
+      "code": "timeout_recorded",
+      "severity": "low",
+      "check": "incident-replay",
+      "subject": "8d8dd70adba9",
+      "message": "Timeout recorded (1 span)",
+      "state": "noted",
+      "file": "evidence/incident-forensics.json"
+    },
+    {
+      "code": "retry_recorded",
+      "severity": "info",
+      "check": "incident-replay",
+      "subject": "8d8dd70adba9",
+      "message": "Numbered retry recorded (1 span)",
+      "state": "noted",
+      "file": "evidence/incident-forensics.json"
+    }
+  ],
+  "waivers": []
+}

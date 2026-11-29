@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Agent Release Witness in a paper or a technical publication, please cite it."
+title: "Agent Release Witness"
+abstract: "Checks an AI agent's work against real system state: what it changed, which recorded tool calls a schema change breaks, which tools it holds and never uses, what a change costs in calls and tokens, and one release decision from all of it."
+type: software
+authors:
+  - family-names: Thapliyal
+    given-names: Atul
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/thapliyalatul19/agent-release-witness"
+keywords:
+  - AI agents
+  - agent reliability
+  - Model Context Protocol
+  - release gate
+  - verification

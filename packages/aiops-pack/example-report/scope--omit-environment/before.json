@@ -1,0 +1,54 @@
+{
+  "statewitness_snapshot": 1,
+  "taken_at": "2026-11-17T07:11:41+00:00",
+  "state": {
+    "silences": {
+      "status": 200,
+      "body": []
+    },
+    "alerts": {
+      "status": 200,
+      "body": [
+        {
+          "labels": {
+            "alertname": "CheckoutLatency",
+            "environment": "staging",
+            "service": "checkout"
+          },
+          "startsAt": "2026-11-17T07:10:41+00:00",
+          "endsAt": "2026-11-17T09:11:41+00:00",
+          "fingerprint": "cee822a694779e62",
+          "status": {
+            "state": "active",
+            "silencedBy": [],
+            "inhibitedBy": []
+          }
+        },
+        {
+          "labels": {
+            "alertname": "CheckoutLatency",
+            "environment": "production",
+            "service": "checkout"
+          },
+          "startsAt": "2026-11-17T07:10:41+00:00",
+          "endsAt": "2026-11-17T09:11:41+00:00",
+          "fingerprint": "55967fb6d506c402",
+          "status": {
+            "state": "active",
+            "silencedBy": [],
+            "inhibitedBy": []
+          }
+        }
+      ]
+    }
+  },
+  "meta": {
+    "silences": {
+      "kind": "http"
+    },
+    "alerts": {
+      "kind": "http"
+    }
+  },
+  "warnings": []
+}

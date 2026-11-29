@@ -1,0 +1,26 @@
+# GateWitness demo policy. Paths are relative to this file.
+release: refund-agent 1.4.0 (2-broken)
+fail_on: high
+checks:
+  - id: outcome            # did the agent change what it said it changed?
+    kind: statewitness
+    files: evidence/statewitness-*.json
+  - id: permissions        # does it hold only the tools it uses?
+    kind: grantwitness
+    files: evidence/grantwitness.json
+  - id: mcp-upgrade        # do recorded calls still pass the new tool schemas?
+    kind: callwitness
+    files: evidence/callwitness.json
+  - id: incident-replay    # did the retried write create one record?
+    kind: incident-forensics
+    files: evidence/incident-forensics.json
+  - id: alert-silences     # did the on-call scenarios behave as expected?
+    kind: aiops-pack
+    files: evidence/aiops-summary.json
+  - id: tests
+    kind: junit
+    files: evidence/tests.xml
+  - id: cost               # optional: skipped until a cost result exists
+    kind: witness-result
+    files: evidence/cost.json
+    required: false

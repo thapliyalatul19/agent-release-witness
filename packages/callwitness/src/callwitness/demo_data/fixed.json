@@ -1,0 +1,79 @@
+{
+  "tools": [
+    {
+      "name": "lookup_incident",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "region": {
+            "enum": [
+              "west",
+              "east"
+            ]
+          },
+          "include_history": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "incident_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_runbook",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "service"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_alerts",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "enum": [
+              "critical",
+              "warning"
+            ]
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_service_owner",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "service"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

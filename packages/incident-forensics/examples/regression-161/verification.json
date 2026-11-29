@@ -1,0 +1,31 @@
+{
+  "case": "pydantic/pydantic-ai#161",
+  "fix": "pydantic/pydantic-ai#184",
+  "python": "3.13.17",
+  "platform": "Windows",
+  "source": "https://github.com/pydantic/pydantic-ai.git at the two commit ids in upstream/pins.json, downloaded at run time",
+  "capture": "Reconstructed model response from public reproducer; real pre-fix SDK retry messages",
+  "history_sha256": "bdabedbcea910186b0231b68f44f644c4355ff05280c5d0feea9989b0bb9a2fe",
+  "adapter_sha256": "37227b2a7aa368cfb4b8ea95635c9c2fe56c62092d0776b84311c64784458bb4",
+  "requirements_sha256": "a01a342a03f4a240915467cd85970a47193f9fc16d6233f0c079a1356caa838c",
+  "regenerated_byte_identical": true,
+  "generated_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "replay.json": "1bc8b8591bd4c0cf2b20ccd572b11dafced3711ed8b765cbbed5180c104d76e6",
+    "test_regression.py": "0aacb4d9c46139e2acb840db503b2d2a56d0508ad244b76a90ca1719f38efe78"
+  },
+  "outcomes": {
+    "before": {
+      "commit": "e993c2d8d5eaf358a01bad4094ec010c4d7cd176",
+      "pytest_exit": 1,
+      "tests": 1,
+      "observed": "Missing tool replies: ['call_2']"
+    },
+    "after": {
+      "commit": "70105cbfff3733e04574c2af51ed6a9d9883c994",
+      "pytest_exit": 0,
+      "tests": 1,
+      "observed": "passed"
+    }
+  }
+}

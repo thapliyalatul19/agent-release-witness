@@ -1,0 +1,3 @@
+Order 1001 is refunded in full: 4999 cents ($49.99), made in one refund call. The order now shows status "refunded", and the shop queued one receipt email to the customer, Ada. I changed nothing else.
+
+STATUS: SUCCESS

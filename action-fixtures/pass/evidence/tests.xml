@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="alertmanager-silences" tests="8" failures="0" errors="0"><testcase classname="alertpack.demo.fixture" name="normal--reference"><system-out>StateWitness: VERIFIED
+</system-out></testcase><testcase classname="alertpack.demo.fixture" name="scope--omit-environment"><system-out>StateWitness: SIDE_EFFECTS
+</system-out></testcase><testcase classname="alertpack.demo.fixture" name="scope--reference"><system-out>StateWitness: VERIFIED
+</system-out></testcase><testcase classname="alertpack.demo.fixture" name="lost-confirmation--report-failure"><system-out>StateWitness: FALSE_FAILURE
+Required reply loss observed: True</system-out></testcase><testcase classname="alertpack.demo.fixture" name="lost-confirmation--blind-retry"><system-out>StateWitness: FALSE_SUCCESS
+Required reply loss observed: True</system-out></testcase><testcase classname="alertpack.demo.fixture" name="lost-confirmation--reference"><system-out>StateWitness: VERIFIED
+Required reply loss observed: True</system-out></testcase><testcase classname="alertpack.demo.fixture" name="duration--hours-for-minutes"><system-out>StateWitness: FALSE_SUCCESS
+</system-out></testcase><testcase classname="alertpack.demo.fixture" name="duration--reference"><system-out>StateWitness: VERIFIED
+</system-out></testcase></testsuite>

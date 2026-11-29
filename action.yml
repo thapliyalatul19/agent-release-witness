@@ -1,0 +1,85 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
+name: Agent Release Witness gate
+description: >-
+  Run the release gate on the evidence files your agent checks already write.
+  BLOCKED or INCOMPLETE fails the step; missing evidence never passes.
+author: Atul Thapliyal
+
+inputs:
+  policy:
+    description: Path to the gate policy (.yaml or .json) that names the evidence files.
+    required: true
+  root:
+    description: Base folder for relative paths in the policy (default is the policy's folder).
+    required: false
+    default: ""
+  wheel:
+    description: >-
+      Path or glob of a built agent-release-witness wheel to install. When empty,
+      the latest agent-release-witness is installed from PyPI.
+    required: false
+    default: ""
+  today:
+    description: Decide as of this date (YYYY-MM-DD) instead of the current date.
+    required: false
+    default: ""
+  report-dir:
+    description: Folder that receives decision.json, decision.md, decision.html and junit.xml.
+    required: false
+    default: release-gate-report
+
+outputs:
+  decision:
+    description: The verdict word the gate printed (for example PASS, BLOCKED or INCOMPLETE). It can be empty when the step fails; decision.json in the report folder always has it.
+    value: ${{ steps.gate.outputs.decision }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install Agent Release Witness
+      shell: bash
+      env:
+        ARW_WHEEL: ${{ inputs.wheel }}
+      run: |
+        set -euo pipefail
+        python3 -m venv "$RUNNER_TEMP/arw-venv"
+        PY="$RUNNER_TEMP/arw-venv/bin/python"
+        if [ -n "$ARW_WHEEL" ]; then
+          # shellcheck disable=SC2086
+          set -- $ARW_WHEEL
+          [ -e "$1" ] || { echo "::error::no wheel matches '$ARW_WHEEL'"; exit 2; }
+          "$PY" -m pip install --quiet --disable-pip-version-check "$1"
+        else
+          "$PY" -m pip install --quiet --disable-pip-version-check agent-release-witness
+        fi
+        "$RUNNER_TEMP/arw-venv/bin/arw" --version
+
+    - name: Run the release gate
+      id: gate
+      shell: bash
+      env:
+        ARW_POLICY: ${{ inputs.policy }}
+        ARW_ROOT: ${{ inputs.root }}
+        ARW_TODAY: ${{ inputs.today }}
+        ARW_REPORT_DIR: ${{ inputs.report-dir }}
+      run: |
+        set -uo pipefail
+        mkdir -p "$ARW_REPORT_DIR"
+        args=("$ARW_POLICY" --no-color
+          --json "$ARW_REPORT_DIR/decision.json"
+          --md "$ARW_REPORT_DIR/decision.md"
+          --html "$ARW_REPORT_DIR/decision.html"
+          --junit "$ARW_REPORT_DIR/junit.xml")
+        [ -n "$ARW_ROOT" ] && args+=(--root "$ARW_ROOT")
+        [ -n "$ARW_TODAY" ] && args+=(--today "$ARW_TODAY")
+        "$RUNNER_TEMP/arw-venv/bin/arw" gate check "${args[@]}"
+        rc=$?
+        verdict=""
+        if [ -f "$ARW_REPORT_DIR/decision.json" ]; then
+          verdict=$("$RUNNER_TEMP/arw-venv/bin/python" -c "import json,sys; print(json.load(open(sys.argv[1]))['verdict'])" "$ARW_REPORT_DIR/decision.json")
+        fi
+        [ -n "$verdict" ] || verdict=ERROR
+        echo "decision=$verdict" >> "$GITHUB_OUTPUT"
+        # The gate's exit code is the step result.
+        exit "$rc"

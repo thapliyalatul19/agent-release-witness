@@ -1,0 +1,202 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "triage-agent"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "example.ticketing"
+          },
+          "spans": [
+            {
+              "traceId": "8d8dd70adba93c566577c82646ff2df7",
+              "spanId": "6571c1aefd02c09e",
+              "startTimeUnixNano": "1794895333899526567",
+              "name": "triage network alarm",
+              "kind": 1,
+              "attributes": [],
+              "endTimeUnixNano": "1794895333899607699",
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "8d8dd70adba93c566577c82646ff2df7",
+              "spanId": "fa403cf1a62932dc",
+              "startTimeUnixNano": "1794895333899529652",
+              "name": "open ticket",
+              "kind": 3,
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "open_ticket"
+                  }
+                },
+                {
+                  "key": "ticket.request.id",
+                  "value": {
+                    "stringValue": "network-alarm-041"
+                  }
+                },
+                {
+                  "key": "ticket.request.attempt",
+                  "value": {
+                    "intValue": "1"
+                  }
+                }
+              ],
+              "parentSpanId": "6571c1aefd02c09e",
+              "events": [
+                {
+                  "name": "exception",
+                  "timeUnixNano": "1794895333899592436",
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "TimeoutError"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "endTimeUnixNano": "1794895333899593828",
+              "status": {
+                "code": 2
+              }
+            },
+            {
+              "traceId": "8d8dd70adba93c566577c82646ff2df7",
+              "spanId": "b89d5440f98add7c",
+              "startTimeUnixNano": "1794895333899595821",
+              "name": "open ticket",
+              "kind": 3,
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "open_ticket"
+                  }
+                },
+                {
+                  "key": "ticket.request.id",
+                  "value": {
+                    "stringValue": "network-alarm-041"
+                  }
+                },
+                {
+                  "key": "ticket.request.attempt",
+                  "value": {
+                    "intValue": "2"
+                  }
+                }
+              ],
+              "parentSpanId": "6571c1aefd02c09e",
+              "endTimeUnixNano": "1794895333899607329",
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "ticket-store"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "example.ticketing"
+          },
+          "spans": [
+            {
+              "traceId": "8d8dd70adba93c566577c82646ff2df7",
+              "spanId": "cb2617678bdd5bb8",
+              "startTimeUnixNano": "1794895333899552967",
+              "name": "persist ticket",
+              "kind": 2,
+              "attributes": [],
+              "parentSpanId": "fa403cf1a62932dc",
+              "events": [
+                {
+                  "name": "ticket.persisted",
+                  "timeUnixNano": "1794895333899588971",
+                  "attributes": [
+                    {
+                      "key": "ticket.row.id",
+                      "value": {
+                        "stringValue": "TKT-0001"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "endTimeUnixNano": "1794895333899590443",
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "8d8dd70adba93c566577c82646ff2df7",
+              "spanId": "6bc3bced708bc28d",
+              "startTimeUnixNano": "1794895333899598445",
+              "name": "persist ticket",
+              "kind": 2,
+              "attributes": [],
+              "parentSpanId": "b89d5440f98add7c",
+              "events": [
+                {
+                  "name": "ticket.persisted",
+                  "timeUnixNano": "1794895333899605656",
+                  "attributes": [
+                    {
+                      "key": "ticket.row.id",
+                      "value": {
+                        "stringValue": "TKT-0001"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "endTimeUnixNano": "1794895333899606828",
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

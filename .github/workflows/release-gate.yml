@@ -1,0 +1,28 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
+name: release-gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the wheel
+        run: |
+          python3 -m venv "$RUNNER_TEMP/build-venv"
+          "$RUNNER_TEMP/build-venv/bin/python" -m pip install --quiet build
+          "$RUNNER_TEMP/build-venv/bin/python" -m build --wheel --outdir dist-action .
+      - name: Gate the release evidence
+        id: gate
+        uses: ./
+        with:
+          policy: action-fixtures/pass/gatewitness.yaml
+          wheel: dist-action/*.whl
+          today: "2026-11-18"
+      - run: echo "decision=${{ steps.gate.outputs.decision }}"

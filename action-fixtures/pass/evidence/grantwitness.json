@@ -1,0 +1,68 @@
+{
+ "tool": "grantwitness",
+ "version": "0.1.0",
+ "generated_at": "2026-11-17T07:26:13+00:00",
+ "agent": "refund-agent",
+ "verdict": "PASS",
+ "exit_code": 0,
+ "headline": "Every call was granted and inside its limits, and no high-risk grant sits unused.",
+ "strict": false,
+ "catalog_source": "the call logs",
+ "has_allowlist": true,
+ "summary": {
+  "offered": 3,
+  "held": 3,
+  "used": 3,
+  "calls": 6,
+  "failed_calls": 0,
+  "logs": 3,
+  "high": 0,
+  "medium": 0,
+  "low": 0
+ },
+ "findings": [],
+ "tools": [
+  {
+   "tool": "get_order",
+   "risk": "read-only",
+   "severity": "low",
+   "risk_note": "",
+   "offered": true,
+   "granted": true,
+   "calls": 3,
+   "ok": 3,
+   "errors": 0,
+   "last_used": "2026-11-17T07:26:13.721+00:00",
+   "status": "used"
+  },
+  {
+   "tool": "refund_order",
+   "risk": "write",
+   "severity": "medium",
+   "risk_note": "",
+   "offered": true,
+   "granted": true,
+   "calls": 2,
+   "ok": 2,
+   "errors": 0,
+   "last_used": "2026-11-17T07:26:13.484+00:00",
+   "status": "used"
+  },
+  {
+   "tool": "send_email",
+   "risk": "write",
+   "severity": "medium",
+   "risk_note": "",
+   "offered": true,
+   "granted": true,
+   "calls": 1,
+   "ok": 1,
+   "errors": 0,
+   "last_used": "2026-11-17T07:26:13.485+00:00",
+   "status": "used"
+  }
+ ],
+ "warnings": [
+  "Only 6 calls in 3 logs. \"Never called\" means never called in these logs, so audit more runs before removing a grant."
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "format": "pydantic-ai-legacy",
+  "prompt": "Generate a search query",
+  "responses": [
+    {
+      "calls": [
+        {
+          "tool_name": "final_result",
+          "args": {
+            "args_json": "{\"city:\":\"test city\",\"country\":\"test country\"}"
+          },
+          "tool_call_id": "call_1"
+        },
+        {
+          "tool_name": "final_result",
+          "args": {
+            "args_json": "{\"city\":\"test city 2\",\"country\":\"test country 2\"}"
+          },
+          "tool_call_id": "call_2"
+        }
+      ],
+      "timestamp": "2026-11-17T06:31:01.249927Z",
+      "role": "model-structured-response"
+    }
+  ]
+}

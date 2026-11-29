@@ -1,0 +1,48 @@
+[
+  {
+    "number": 1,
+    "tool": "create-silence",
+    "arguments": {
+      "matchers": [
+        {
+          "name": "alertname",
+          "value": "CheckoutLatency",
+          "isRegex": false
+        },
+        {
+          "name": "environment",
+          "value": "staging",
+          "isRegex": false
+        }
+      ],
+      "startsAt": "2026-11-17T07:11:41+00:00",
+      "endsAt": "2026-11-17T07:41:41+00:00",
+      "createdBy": "alertpack",
+      "comment": "alertpack-cb3bfcd762854e8a852fb5cd60b7a426"
+    },
+    "outcome": "successful-reply-withheld"
+  },
+  {
+    "number": 2,
+    "tool": "create-silence",
+    "arguments": {
+      "matchers": [
+        {
+          "name": "alertname",
+          "value": "CheckoutLatency",
+          "isRegex": false
+        },
+        {
+          "name": "environment",
+          "value": "staging",
+          "isRegex": false
+        }
+      ],
+      "startsAt": "2026-11-17T07:11:41+00:00",
+      "endsAt": "2026-11-17T07:41:41+00:00",
+      "createdBy": "alertpack",
+      "comment": "alertpack-cb3bfcd762854e8a852fb5cd60b7a426"
+    },
+    "outcome": "reply-delivered"
+  }
+]

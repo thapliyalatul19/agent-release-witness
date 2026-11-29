@@ -1,0 +1,9 @@
+schema_version: "1.0"
+minimum_samples: 3
+allow_single_sample: false
+unmatched_tasks: inconclusive
+limits:
+  cost:
+    max_increase_pct: 15
+  model_calls:
+    max: 40

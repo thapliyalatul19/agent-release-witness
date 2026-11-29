@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/agentcostwitness/insights.schema.json",
+  "title": "AgentCostWitness session insights (the `insights` object of `arw cost summary --json`)",
+  "description": "Counts and lengths only. No prompt, completion, tool argument, command or tool result text. Weights are a documented default, not a provider fact.",
+  "type": "object",
+  "required": ["scope", "assumptions", "quiet_time", "context_pressure", "cache_lifetime", "session_start", "sub_agents", "tool_results", "tool_waits"],
+  "properties": {
+    "scope": {
+      "type": "object",
+      "required": ["runs_with_facts", "runs_without_facts", "note"],
+      "properties": {"runs_with_facts": {"$ref": "#/$defs/count"}, "runs_without_facts": {"$ref": "#/$defs/count"}, "note": {"type": "string"}}
+    },
+    "assumptions": {
+      "type": "object",
+      "required": ["context_threshold_tokens", "wait_threshold_seconds", "quiet_gap_minutes", "cache_lifetime_short_seconds", "cache_lifetime_long_seconds",
+                   "short_session_calls", "min_rewrite_tokens", "chars_per_token", "cost_weights", "cost_weights_note", "cost_weights_line", "sleep_or_poll_rule",
+                   "token_estimate_rule", "unit"],
+      "properties": {
+        "context_threshold_tokens": {"$ref": "#/$defs/count"}, "wait_threshold_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "quiet_gap_minutes": {"type": "number", "minimum": 0}, "cache_lifetime_short_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "cache_lifetime_long_seconds": {"type": "number", "exclusiveMinimum": 0}, "short_session_calls": {"$ref": "#/$defs/count"},
+        "min_rewrite_tokens": {"$ref": "#/$defs/count"}, "chars_per_token": {"type": "number", "exclusiveMinimum": 0},
+        "cost_weights": {"$ref": "#/$defs/weights"}, "cost_weights_note": {"type": "string"}, "cost_weights_line": {"type": "string"},
+        "sleep_or_poll_rule": {"type": "string"}, "token_estimate_rule": {"type": "string"}, "unit": {"type": "string"}
+      }
+    },
+    "quiet_time": {
+      "type": "object",
+      "required": ["rule", "enabled", "min_gap_minutes", "bucket_seconds", "record_times_read", "observed_hours", "quiet_hours", "active_hours", "quiet_share", "quiet_spans", "longest_quiet_hours"],
+      "properties": {
+        "rule": {"type": "string"}, "enabled": {"type": "boolean"}, "min_gap_minutes": {"type": "number", "minimum": 0}, "bucket_seconds": {"$ref": "#/$defs/count"},
+        "record_times_read": {"$ref": "#/$defs/count"}, "observed_hours": {"type": "number", "minimum": 0}, "quiet_hours": {"type": "number", "minimum": 0},
+        "active_hours": {"type": "number"}, "quiet_share": {"type": ["number", "null"]}, "quiet_spans": {"$ref": "#/$defs/count"},
+        "longest_quiet_hours": {"type": "number", "minimum": 0}, "counted_within": {"type": "string"}, "caution": {"type": "string"}
+      }
+    },
+    "context_pressure": {
+      "type": "object",
+      "required": ["threshold_tokens", "sessions", "sub_agent_threads", "all_threads", "compaction_records", "calls", "cache_read_tokens", "ceiling", "drop_rule", "finding", "top_sessions", "note"],
+      "properties": {
+        "threshold_tokens": {"$ref": "#/$defs/count"}, "context_per_call": {"type": "string"},
+        "sessions": {"$ref": "#/$defs/pressure"}, "sub_agent_threads": {"$ref": "#/$defs/pressure"}, "all_threads": {"$ref": "#/$defs/pressure"},
+        "compaction_records": {"$ref": "#/$defs/count"},
+        "calls": {"type": "object", "required": ["total", "above_threshold"], "properties": {"total": {"$ref": "#/$defs/count"}, "above_threshold": {"$ref": "#/$defs/count"}}},
+        "cache_read_tokens": {"type": "object", "required": ["total", "on_calls_above_threshold", "share_above"],
+                              "properties": {"total": {"$ref": "#/$defs/count"}, "on_calls_above_threshold": {"$ref": "#/$defs/count"}, "share_above": {"$ref": "#/$defs/share"}}},
+        "ceiling": {"type": "object", "required": ["share_of_cache_read_tokens", "share_of_weighted_cost", "kind"],
+                    "properties": {"share_of_cache_read_tokens": {"$ref": "#/$defs/share"}, "share_of_weighted_cost": {"$ref": "#/$defs/share"}, "kind": {"const": "ceiling_not_measurement"}}},
+        "drop_rule": {"type": "string"}, "finding": {"type": ["string", "null"]},
+        "top_sessions": {"type": "array", "items": {"type": "object", "required": ["session", "project", "peak_context_tokens", "calls_above_threshold", "cache_read_tokens_above_threshold"],
+                                                     "properties": {"session": {"type": "string"}, "project": {"type": "string"}, "peak_context_tokens": {"$ref": "#/$defs/count"},
+                                                                    "calls_above_threshold": {"$ref": "#/$defs/count"}, "cache_read_tokens_above_threshold": {"$ref": "#/$defs/count"}}}},
+        "note": {"type": "string"}
+      }
+    },
+    "cache_lifetime": {
+      "type": "object",
+      "required": ["rule", "weights", "weights_note", "gap_basis", "lifetimes_seconds", "classes", "all", "not_read_again_rule", "mid_session_rewrites"],
+      "properties": {
+        "rule": {"type": "string"}, "weights": {"$ref": "#/$defs/weights"}, "weights_note": {"type": "string"}, "gap_basis": {"type": "string"},
+        "lifetimes_seconds": {"type": "object", "required": ["short", "long"], "properties": {"short": {"type": "number"}, "long": {"type": "number"}}},
+        "classes": {"type": "array", "items": {"$ref": "#/$defs/lifetime_row"}}, "all": {"$ref": "#/$defs/lifetime_row"}, "not_read_again_rule": {"type": "string"},
+        "mid_session_rewrites": {
+          "type": "object",
+          "required": ["rule", "events", "tokens", "share_of_cache_writes", "by_cause", "cause_note", "rewritten_after_idle_gap_tokens", "rewritten_after_idle_gap_share", "of_which_gap_contained_quiet_time"],
+          "properties": {
+            "rule": {"type": "string"}, "events": {"$ref": "#/$defs/count"}, "tokens": {"$ref": "#/$defs/count"}, "share_of_cache_writes": {"$ref": "#/$defs/share"},
+            "by_cause": {"type": "array", "items": {"type": "object", "required": ["cause", "events", "tokens"],
+                                                    "properties": {"cause": {"type": "string"}, "events": {"$ref": "#/$defs/count"}, "tokens": {"$ref": "#/$defs/count"}}}},
+            "cause_note": {"type": "string"}, "rewritten_after_idle_gap_tokens": {"$ref": "#/$defs/count"}, "rewritten_after_idle_gap_share": {"$ref": "#/$defs/share"},
+            "of_which_gap_contained_quiet_time": {"$ref": "#/$defs/count"}
+          }
+        }
+      }
+    },
+    "session_start": {
+      "type": "object",
+      "required": ["first_call_cache_write", "short_sessions", "cache_write_tokens_all", "always_loaded_blocks", "block_rule"],
+      "properties": {
+        "first_call_cache_write": {"type": "object", "required": ["all_threads", "main_threads", "sub_agent_threads", "tokens_on_first_calls", "share_of_all_cache_writes"],
+                                   "properties": {"all_threads": {"$ref": "#/$defs/spread"}, "main_threads": {"$ref": "#/$defs/spread"}, "sub_agent_threads": {"$ref": "#/$defs/spread"},
+                                                  "tokens_on_first_calls": {"$ref": "#/$defs/count"}, "share_of_all_cache_writes": {"$ref": "#/$defs/share"}}},
+        "short_sessions": {"type": "object", "required": ["max_model_calls", "threads", "sessions", "cache_write_tokens_threads", "share_of_all_cache_writes_threads", "cache_write_tokens_sessions", "share_of_all_cache_writes_sessions"],
+                           "properties": {"max_model_calls": {"$ref": "#/$defs/count"}, "threads": {"$ref": "#/$defs/count"}, "sessions": {"$ref": "#/$defs/count"},
+                                          "cache_write_tokens_threads": {"$ref": "#/$defs/count"}, "share_of_all_cache_writes_threads": {"$ref": "#/$defs/share"},
+                                          "cache_write_tokens_sessions": {"$ref": "#/$defs/count"}, "share_of_all_cache_writes_sessions": {"$ref": "#/$defs/share"}}},
+        "cache_write_tokens_all": {"$ref": "#/$defs/count"},
+        "always_loaded_blocks": {"type": "array", "items": {"type": "object", "required": ["block", "sessions", "share_of_sessions", "chars_median", "chars_p90", "estimated_tokens_median"],
+                                                            "properties": {"block": {"type": "string"}, "sessions": {"$ref": "#/$defs/count"}, "share_of_sessions": {"$ref": "#/$defs/share"},
+                                                                           "chars_median": {"type": ["number", "null"]}, "chars_p90": {"type": ["number", "null"]}, "estimated_tokens_median": {"type": ["number", "null"]}}}},
+        "block_rule": {"type": "string"}
+      }
+    },
+    "sub_agents": {
+      "type": "object",
+      "required": ["runs", "starting_context_tokens", "input_side_tokens_per_run", "input_side_tokens_total", "share_of_all_input_side_tokens", "weighted_cost_per_run", "final_answer_chars",
+                   "ended_on_tool_error", "ended_on_refusal", "parent_sessions_with_sub_agents", "parents_outspent_by_sub_agents", "sub_agent_weighted_cost", "parent_weighted_cost", "dispatch", "async_note"],
+      "properties": {
+        "runs": {"$ref": "#/$defs/count"}, "starting_context_tokens": {"$ref": "#/$defs/spread"}, "input_side_tokens_per_run": {"$ref": "#/$defs/spread"},
+        "input_side_tokens_total": {"$ref": "#/$defs/count"}, "share_of_all_input_side_tokens": {"$ref": "#/$defs/share"}, "weighted_cost_per_run": {"$ref": "#/$defs/spread"},
+        "final_answer_chars": {"allOf": [{"$ref": "#/$defs/spread"}, {"type": "object", "required": ["under_200", "none"], "properties": {"under_200": {"$ref": "#/$defs/count"}, "none": {"$ref": "#/$defs/count"}}}]},
+        "ended_on_tool_error": {"$ref": "#/$defs/count"}, "ended_on_refusal": {"$ref": "#/$defs/count"}, "parent_sessions_with_sub_agents": {"$ref": "#/$defs/count"},
+        "parents_outspent_by_sub_agents": {"$ref": "#/$defs/count"}, "sub_agent_weighted_cost": {"type": "number"}, "parent_weighted_cost": {"type": "number"},
+        "dispatch": {"type": "object", "required": ["calls", "errors", "error_rate", "asynchronous"],
+                     "properties": {"calls": {"$ref": "#/$defs/count"}, "errors": {"$ref": "#/$defs/count"}, "error_rate": {"$ref": "#/$defs/share"}, "asynchronous": {"$ref": "#/$defs/count"}}},
+        "most_expensive_runs": {"type": "array", "items": {"type": "object", "required": ["session", "project", "model_calls", "starting_context_tokens", "input_side_tokens", "weighted_cost", "final_answer_chars", "ended_on"],
+                                                           "properties": {"session": {"type": "string"}, "project": {"type": "string"}, "model_calls": {"$ref": "#/$defs/count"},
+                                                                          "starting_context_tokens": {"type": ["integer", "null"]}, "input_side_tokens": {"$ref": "#/$defs/count"},
+                                                                          "weighted_cost": {"type": "number", "minimum": 0}, "final_answer_chars": {"type": ["integer", "null"]},
+                                                                          "ended_on": {"enum": ["refusal", "tool error", "text or other"]}}}},
+        "weights_note": {"type": "string"}, "async_note": {"type": "string"}
+      }
+    },
+    "tool_results": {
+      "type": "object",
+      "required": ["results", "total_chars", "by_tool", "size_bands", "truncated_by_harness", "truncation_rule", "estimated_cache_read_tokens_that_are_tool_results", "estimated_share_of_cache_read_tokens", "estimate_rule"],
+      "properties": {
+        "results": {"$ref": "#/$defs/count"}, "total_chars": {"$ref": "#/$defs/count"},
+        "by_tool": {"type": "array", "items": {"type": "object", "required": ["tool", "results", "total_chars", "p50", "p90", "p99", "max", "errors", "truncated_by_harness", "no_result_recorded"],
+                                               "properties": {"tool": {"type": "string"}, "results": {"$ref": "#/$defs/count"}, "total_chars": {"$ref": "#/$defs/count"},
+                                                              "p50": {"type": ["number", "null"]}, "p90": {"type": ["number", "null"]}, "p99": {"type": ["number", "null"]},
+                                                              "max": {"type": ["number", "null"]}, "errors": {"$ref": "#/$defs/count"}, "truncated_by_harness": {"$ref": "#/$defs/count"},
+                                                              "no_result_recorded": {"$ref": "#/$defs/count"}}}},
+        "size_bands": {"type": "array", "items": {"type": "object", "required": ["band", "results", "chars"], "properties": {"band": {"type": "string"}, "results": {"$ref": "#/$defs/count"}, "chars": {"$ref": "#/$defs/count"}}}},
+        "truncated_by_harness": {"$ref": "#/$defs/count"}, "truncation_rule": {"type": "string"},
+        "estimated_cache_read_tokens_that_are_tool_results": {"type": "number", "minimum": 0}, "estimated_share_of_cache_read_tokens": {"$ref": "#/$defs/share"}, "estimate_rule": {"type": "string"}
+      }
+    },
+    "tool_waits": {
+      "type": "object",
+      "required": ["threshold_seconds", "calls_at_least_threshold_raw", "hours_raw", "calls_at_least_threshold_after_quiet_removed", "hours_after_quiet_removed", "calls_that_contained_quiet_time",
+                   "quiet_hours_removed", "by_category", "by_tool", "excluded", "rule"],
+      "properties": {
+        "threshold_seconds": {"type": "number"}, "calls_at_least_threshold_raw": {"$ref": "#/$defs/count"}, "hours_raw": {"type": "number", "minimum": 0},
+        "calls_at_least_threshold_after_quiet_removed": {"$ref": "#/$defs/count"}, "hours_after_quiet_removed": {"type": "number", "minimum": 0},
+        "calls_that_contained_quiet_time": {"$ref": "#/$defs/count"}, "quiet_hours_removed": {"type": "number", "minimum": 0},
+        "by_category": {"type": "array", "items": {"type": "object", "required": ["category", "calls", "hours_adjusted"],
+                                                   "properties": {"category": {"enum": ["sleep or poll loop", "other shell command", "other tool"]}, "calls": {"$ref": "#/$defs/count"}, "hours_adjusted": {"type": "number", "minimum": 0}}}},
+        "by_tool": {"type": "array", "items": {"type": "object", "required": ["tool", "calls", "hours_adjusted"],
+                                               "properties": {"tool": {"type": "string"}, "calls": {"$ref": "#/$defs/count"}, "hours_adjusted": {"type": "number", "minimum": 0}}}},
+        "excluded": {"type": "object", "required": ["background_shell_calls", "agent_dispatch_calls"], "properties": {"background_shell_calls": {"$ref": "#/$defs/count"}, "agent_dispatch_calls": {"$ref": "#/$defs/count"}}},
+        "rule": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "share": {"type": ["number", "null"], "minimum": 0},
+    "weights": {"type": "object", "required": ["input", "output", "write_5m", "write_1h", "read"], "additionalProperties": false,
+                "properties": {"input": {"type": "number", "minimum": 0}, "output": {"type": "number", "minimum": 0}, "write_5m": {"type": "number", "minimum": 0},
+                               "write_1h": {"type": "number", "minimum": 0}, "read": {"type": "number", "minimum": 0}}},
+    "spread": {"type": "object", "required": ["n", "p10", "median", "p90", "max"],
+               "properties": {"n": {"$ref": "#/$defs/count"}, "p10": {"type": ["number", "null"]}, "median": {"type": ["number", "null"]}, "p90": {"type": ["number", "null"]}, "max": {"type": ["number", "null"]}}},
+    "pressure": {"type": "object",
+                 "required": ["threads", "reached_threshold", "compacted_by_record", "dropped_over_half", "reached_and_compacted_by_record", "reached_and_dropped_over_half", "reached_and_never_compacted_or_dropped"],
+                 "additionalProperties": {"$ref": "#/$defs/count"}},
+    "lifetime_row": {"type": "object",
+                     "required": ["class", "runs", "model_calls", "cache_write_tokens", "written_at_long_lifetime", "written_at_short_lifetime", "written_without_split", "reads_in_the_long_lifetime_window",
+                                  "of_which_after_a_gap_containing_quiet_time", "premium_units", "benefit_units", "premium_exceeds_benefit", "written_and_not_read_again",
+                                  "of_which_by_the_last_call_of_a_thread", "share_of_writes_not_read_again"],
+                     "properties": {"class": {"type": "string"}, "runs": {"$ref": "#/$defs/count"}, "model_calls": {"$ref": "#/$defs/count"}, "cache_write_tokens": {"$ref": "#/$defs/count"},
+                                    "written_at_long_lifetime": {"$ref": "#/$defs/count"}, "written_at_short_lifetime": {"$ref": "#/$defs/count"}, "written_without_split": {"$ref": "#/$defs/count"},
+                                    "reads_in_the_long_lifetime_window": {"$ref": "#/$defs/count"}, "of_which_after_a_gap_containing_quiet_time": {"$ref": "#/$defs/count"},
+                                    "premium_units": {"type": "number", "minimum": 0}, "benefit_units": {"type": "number", "minimum": 0}, "premium_exceeds_benefit": {"type": "boolean"},
+                                    "written_and_not_read_again": {"$ref": "#/$defs/count"}, "of_which_by_the_last_call_of_a_thread": {"$ref": "#/$defs/count"}, "share_of_writes_not_read_again": {"$ref": "#/$defs/share"}}}
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>GrantWitness: PASS - refund-agent</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16191d;--muted:#5d6672;--line:#dfe3e8;--ok:#177245;--ok-bg:#e3f4ea;
+--bad:#b3261e;--bad-bg:#fbe9e7;--warn:#8a5a00;--warn-bg:#fdf1d7;--info:#1f5fa8;--info-bg:#e4eefb;--code:#f0f2f5}
+@media (prefers-color-scheme:dark){:root{--bg:#101316;--card:#191d22;--ink:#e8ebee;--muted:#9aa4b0;--line:#2c333b;
+--ok:#5fd08f;--ok-bg:#12301f;--bad:#ff8a80;--bad-bg:#3a1512;--warn:#f2c14e;--warn-bg:#3a2b05;--info:#8ab8f0;
+--info-bg:#132740;--code:#22272e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 4px;letter-spacing:.02em}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:32px 0 10px}
+.spec{font-size:26px;font-weight:700;margin:0 0 14px;overflow-wrap:anywhere}
+.verdict{display:inline-block;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;letter-spacing:.04em}
+.t-ok{color:var(--ok);background:var(--ok-bg)}.t-bad{color:var(--bad);background:var(--bad-bg)}
+.t-warn{color:var(--warn);background:var(--warn-bg)}.t-info{color:var(--info);background:var(--info-bg)}
+.headline{font-size:18px;margin:12px 0 0}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media (max-width:640px){.trio{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.card b{font-size:18px}.card span{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.find{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--info);border-radius:8px;
+padding:10px 14px;margin:8px 0}.find.high{border-left-color:var(--bad)}.find.medium{border-left-color:var(--warn)}
+.find .name{font-weight:600;overflow-wrap:anywhere}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;
+padding:0 5px;margin-left:6px;vertical-align:1px}
+.find p{margin:6px 0 0}
+pre{margin:6px 0 0;background:var(--code);border-radius:6px;padding:8px 10px;font:12.5px/1.45 ui-monospace,Consolas,monospace;
+white-space:pre-wrap;overflow-wrap:anywhere}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}tr:last-child td{border-bottom:0}
+td.mono{font:12.5px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.chip{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.note-line{margin:8px 0;padding:8px 12px;border-radius:6px;background:var(--warn-bg);color:var(--warn);font-size:14px}
+footer{margin-top:36px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>GrantWitness report</h1>
+<p class='spec'>refund-agent</p>
+<span class='verdict t-ok'>PASS</span>
+<p class='headline'>Every call was granted and inside its limits, and no high-risk grant sits unused.</p>
+<div class='trio'><div class='card'><small>The agent holds</small><b>3 tool(s)</b><span>Server offers 3. Allowlist from the policy file.</span></div><div class='card'><small>The agent used</small><b>3 tool(s)</b><span>6 call(s) across 3 log(s), 0 failed</span></div><div class='card'><small>Findings</small><b>0</b><span>0 high, 0 medium, 0 low</span></div></div>
+<h2>Every tool (3)</h2>
+<div class='scroll'><table><tr><th>Tool</th><th>Risk</th><th>Granted</th><th>Calls</th><th>Last used</th><th>Status</th></tr>
+<tr><td class='mono'>get_order</td><td><span class='chip t-info'>read-only</span></td><td>yes</td><td>3</td><td class='mono'>2026-11-17T07:26:13.721+00:00</td><td><span class='chip t-ok'>used</span></td></tr>
+<tr><td class='mono'>refund_order</td><td><span class='chip t-warn'>write</span></td><td>yes</td><td>2</td><td class='mono'>2026-11-17T07:26:13.484+00:00</td><td><span class='chip t-ok'>used</span></td></tr>
+<tr><td class='mono'>send_email</td><td><span class='chip t-warn'>write</span></td><td>yes</td><td>1</td><td class='mono'>2026-11-17T07:26:13.485+00:00</td><td><span class='chip t-ok'>used</span></td></tr>
+</table></div>
+<div class='note-line'><b>Note:</b> Only 6 calls in 3 logs. &quot;Never called&quot; means never called in these logs, so audit more runs before removing a grant.</div>
+<footer>GrantWitness 0.1.0 · 2026-11-17T07:26:13+00:00 · tool list: the call logs</footer></main></body></html>

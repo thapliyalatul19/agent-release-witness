@@ -1,0 +1,12 @@
+# Fictional demonstration rates, not any provider's advertised prices.
+schema_version: "1.0"
+as_of: "2026-11-17"
+currency: USD
+missing_cache: unknown
+description: Synthetic fixed text-token prices for the offline demo only.
+models:
+  demo/demo-small:
+    input_per_million: 2.00
+    output_per_million: 8.00
+    cache_read_per_million: 0.20
+    cache_write_per_million: 2.50

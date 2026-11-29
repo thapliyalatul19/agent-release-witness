@@ -1,0 +1,13 @@
+{
+  "name": "agent-release-witness",
+  "owner": {
+    "name": "Atul Thapliyal"
+  },
+  "plugins": [
+    {
+      "name": "release-witness",
+      "source": "./plugins/release-witness",
+      "description": "Check the current Claude Code session's final claims and failed tool calls against its own recorded evidence."
+    }
+  ]
+}

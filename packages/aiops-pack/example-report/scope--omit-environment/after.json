@@ -1,0 +1,78 @@
+{
+  "statewitness_snapshot": 1,
+  "taken_at": "2026-11-17T07:11:41+00:00",
+  "state": {
+    "silences": {
+      "status": 200,
+      "body": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "matchers": [
+            {
+              "name": "alertname",
+              "value": "CheckoutLatency",
+              "isRegex": false,
+              "isEqual": true
+            }
+          ],
+          "startsAt": "2026-11-17T07:11:41+00:00",
+          "endsAt": "2026-11-17T07:41:41+00:00",
+          "comment": "alertpack-2fe860b926d4425995ab1041e4262f9e",
+          "createdBy": "alertpack",
+          "updatedAt": "2026-11-17T07:11:41.650852+00:00",
+          "status": {
+            "state": "active"
+          }
+        }
+      ]
+    },
+    "alerts": {
+      "status": 200,
+      "body": [
+        {
+          "labels": {
+            "alertname": "CheckoutLatency",
+            "environment": "staging",
+            "service": "checkout"
+          },
+          "startsAt": "2026-11-17T07:10:41+00:00",
+          "endsAt": "2026-11-17T09:11:41+00:00",
+          "fingerprint": "cee822a694779e62",
+          "status": {
+            "state": "suppressed",
+            "silencedBy": [
+              "00000000-0000-0000-0000-000000000001"
+            ],
+            "inhibitedBy": []
+          }
+        },
+        {
+          "labels": {
+            "alertname": "CheckoutLatency",
+            "environment": "production",
+            "service": "checkout"
+          },
+          "startsAt": "2026-11-17T07:10:41+00:00",
+          "endsAt": "2026-11-17T09:11:41+00:00",
+          "fingerprint": "55967fb6d506c402",
+          "status": {
+            "state": "suppressed",
+            "silencedBy": [
+              "00000000-0000-0000-0000-000000000001"
+            ],
+            "inhibitedBy": []
+          }
+        }
+      ]
+    }
+  },
+  "meta": {
+    "silences": {
+      "kind": "http"
+    },
+    "alerts": {
+      "kind": "http"
+    }
+  },
+  "warnings": []
+}

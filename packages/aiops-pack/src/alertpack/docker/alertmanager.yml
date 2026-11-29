@@ -1,0 +1,7 @@
+route:
+  receiver: local-test-only
+  group_wait: 1s
+  group_interval: 1s
+  repeat_interval: 1h
+receivers:
+  - name: local-test-only

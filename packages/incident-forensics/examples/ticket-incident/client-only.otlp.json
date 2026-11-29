@@ -1,0 +1,127 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "triage-agent"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "example.ticketing"
+          },
+          "spans": [
+            {
+              "traceId": "8c38f65c81874f99916b33d0d7bd041c",
+              "spanId": "4280f77ecf86da09",
+              "startTimeUnixNano": "1794895333899298175",
+              "name": "triage network alarm",
+              "kind": 1,
+              "attributes": [],
+              "endTimeUnixNano": "1794895333899417915",
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "8c38f65c81874f99916b33d0d7bd041c",
+              "spanId": "fdd36b33ab6733b5",
+              "startTimeUnixNano": "1794895333899304805",
+              "name": "open ticket",
+              "kind": 3,
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "open_ticket"
+                  }
+                },
+                {
+                  "key": "ticket.request.id",
+                  "value": {
+                    "stringValue": "network-alarm-041"
+                  }
+                },
+                {
+                  "key": "ticket.request.attempt",
+                  "value": {
+                    "intValue": "1"
+                  }
+                }
+              ],
+              "parentSpanId": "4280f77ecf86da09",
+              "events": [
+                {
+                  "name": "exception",
+                  "timeUnixNano": "1794895333899373739",
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "TimeoutError"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "endTimeUnixNano": "1794895333899375491",
+              "status": {
+                "code": 2
+              }
+            },
+            {
+              "traceId": "8c38f65c81874f99916b33d0d7bd041c",
+              "spanId": "ced465e3a659d076",
+              "startTimeUnixNano": "1794895333899378255",
+              "name": "open ticket",
+              "kind": 3,
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "open_ticket"
+                  }
+                },
+                {
+                  "key": "ticket.request.id",
+                  "value": {
+                    "stringValue": "network-alarm-041"
+                  }
+                },
+                {
+                  "key": "ticket.request.attempt",
+                  "value": {
+                    "intValue": "2"
+                  }
+                }
+              ],
+              "parentSpanId": "4280f77ecf86da09",
+              "endTimeUnixNano": "1794895333899417544",
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

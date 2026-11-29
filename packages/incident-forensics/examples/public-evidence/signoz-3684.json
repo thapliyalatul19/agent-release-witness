@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "trace_id": "de31b6a9e113dfc71bce0fb7b128f9b7",
+  "span_count": 1,
+  "duration_ns": 2363800000,
+  "labels_included": false,
+  "mapping_state": "not_supplied",
+  "timeline": [
+    {
+      "span_id": "45bcba57999d5d39",
+      "parent_id": null,
+      "source": "batch[0].resourceSpans[0].instrumentationLibrarySpans[0].spans[0]",
+      "start_offset_ns": 0,
+      "duration_ns": 2363800000,
+      "kind": "CLIENT",
+      "status": "ERROR",
+      "category": "http",
+      "operation": "span-name-1",
+      "service": "service-1"
+    }
+  ],
+  "findings": [
+    {
+      "code": "span_error",
+      "title": "Span reported an error",
+      "detail": "The producer set the OpenTelemetry span status to ERROR.",
+      "span_ids": [
+        "45bcba57999d5d39"
+      ]
+    },
+    {
+      "code": "exception_recorded",
+      "title": "Exception recorded",
+      "detail": "1 exception event(s) on this span.",
+      "span_ids": [
+        "45bcba57999d5d39"
+      ],
+      "event_indices": [
+        0
+      ]
+    }
+  ],
+  "operations": []
+}

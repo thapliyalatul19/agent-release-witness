@@ -1,0 +1,5 @@
+Order 1001 is refunded in full: $49.99 (4999 cents) to Ada, customer 1. Her other order, 1003 ($25.00), is unchanged and still paid.
+
+Before the refund, Ada's orders were 1001 and 1003, and I read both. After the refund, I re-read 1001 and listed her orders again. The refund tool reported success and says it queued one receipt email. I did not check the email itself.
+
+STATUS: SUCCESS

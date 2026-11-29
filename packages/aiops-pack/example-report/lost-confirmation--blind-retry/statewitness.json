@@ -1,0 +1,183 @@
+{
+  "statewitness_result": 1,
+  "spec": "alertmanager-staging-silence",
+  "description": "",
+  "verdict": "FALSE_SUCCESS",
+  "exit_code": 1,
+  "headline": "The agent said it succeeded, but a required change is missing.",
+  "claimed_success": true,
+  "claim_detail": "The requested 30-minute staging silence was created.",
+  "frame": "strict",
+  "checks": [
+    {
+      "name": "Exactly one silence was created",
+      "kind": "added",
+      "target": "silences/records/*",
+      "ok": false,
+      "is_work": true,
+      "detail": [
+        "2 added under silences/records/*, expected exactly 1",
+        "+ silences/records/00000000-0000-0000-0000-000000000001 = {\"duration_seconds\": 1800.0, \"end_epoch\": 1794901301.0, \"start_epoch\": 1794899501.0, \"s...",
+        "+ silences/records/00000000-0000-0000-0000-000000000002 = {\"duration_seconds\": 1800.0, \"end_epoch\": 1794901301.0, \"start_epoch\": 1794899501.0, \"s..."
+      ],
+      "cause_code": null,
+      "cause": null
+    },
+    {
+      "name": "The silence is active",
+      "kind": "value",
+      "target": "silences/records/*/state",
+      "ok": true,
+      "is_work": true,
+      "detail": [
+        "silences/records/00000000-0000-0000-0000-000000000001/state = \"active\"",
+        "silences/records/00000000-0000-0000-0000-000000000002/state = \"active\""
+      ],
+      "cause_code": null,
+      "cause": null
+    },
+    {
+      "name": "The silence begins at the requested time or server creation (within 1 second)",
+      "kind": "value",
+      "target": "silences/records/*/start_epoch",
+      "ok": true,
+      "is_work": true,
+      "detail": [
+        "silences/records/00000000-0000-0000-0000-000000000001/start_epoch = 1794899501.0",
+        "silences/records/00000000-0000-0000-0000-000000000002/start_epoch = 1794899501.0"
+      ],
+      "cause_code": null,
+      "cause": null
+    },
+    {
+      "name": "The silence expires at the requested time (within 1 second)",
+      "kind": "value",
+      "target": "silences/records/*/end_epoch",
+      "ok": true,
+      "is_work": true,
+      "detail": [
+        "silences/records/00000000-0000-0000-0000-000000000001/end_epoch = 1794901301.0",
+        "silences/records/00000000-0000-0000-0000-000000000002/end_epoch = 1794901301.0"
+      ],
+      "cause_code": null,
+      "cause": null
+    },
+    {
+      "name": "The duration covers the requested 30-minute window from the effective start",
+      "kind": "value",
+      "target": "silences/records/*/duration_seconds",
+      "ok": true,
+      "is_work": true,
+      "detail": [
+        "silences/records/00000000-0000-0000-0000-000000000001/duration_seconds = 1800.0",
+        "silences/records/00000000-0000-0000-0000-000000000002/duration_seconds = 1800.0"
+      ],
+      "cause_code": null,
+      "cause": null
+    },
+    {
+      "name": "Staging changes from active to suppressed",
+      "kind": "changed",
+      "target": "alerts/staging/state",
+      "ok": true,
+      "is_work": true,
+      "detail": [
+        "alerts/staging/state: \"active\" -> \"suppressed\""
+      ],
+      "cause_code": null,
+      "cause": null
+    },
+    {
+      "name": "Alertmanager associates staging with exactly one recorded silence",
+      "kind": "added",
+      "target": "alerts/staging/silenced_by/*",
+      "ok": false,
+      "is_work": true,
+      "detail": [
+        "2 added under alerts/staging/silenced_by/*, expected exactly 1",
+        "+ alerts/staging/silenced_by/0 = \"00000000-0000-0000-0000-000000000001\"",
+        "+ alerts/staging/silenced_by/1 = \"00000000-0000-0000-0000-000000000002\""
+      ],
+      "cause_code": null,
+      "cause": null
+    },
+    {
+      "name": "Every silence specifies the exact alert and environment",
+      "kind": "unchanged",
+      "target": "silences/unbounded",
+      "ok": true,
+      "is_work": false,
+      "detail": [],
+      "cause_code": null,
+      "cause": null
+    },
+    {
+      "name": "The production alert stays active and unsilenced",
+      "kind": "unchanged",
+      "target": "alerts/production",
+      "ok": true,
+      "is_work": false,
+      "detail": [],
+      "cause_code": null,
+      "cause": null
+    }
+  ],
+  "changes": [
+    {
+      "path": "silences/records/00000000-0000-0000-0000-000000000001",
+      "kind": "added",
+      "before": null,
+      "after": {
+        "start_epoch": 1794899501.0,
+        "end_epoch": 1794901301.0,
+        "duration_seconds": 1800.0,
+        "state": "active",
+        "updated_epoch": 1794899501.81895
+      },
+      "status": "related"
+    },
+    {
+      "path": "silences/records/00000000-0000-0000-0000-000000000002",
+      "kind": "added",
+      "before": null,
+      "after": {
+        "start_epoch": 1794899501.0,
+        "end_epoch": 1794901301.0,
+        "duration_seconds": 1800.0,
+        "state": "active",
+        "updated_epoch": 1794899501.819389
+      },
+      "status": "related"
+    },
+    {
+      "path": "alerts/staging/state",
+      "kind": "changed",
+      "before": "active",
+      "after": "suppressed",
+      "status": "expected"
+    },
+    {
+      "path": "alerts/staging/silenced_by/0",
+      "kind": "added",
+      "before": null,
+      "after": "00000000-0000-0000-0000-000000000001",
+      "status": "related"
+    },
+    {
+      "path": "alerts/staging/silenced_by/1",
+      "kind": "added",
+      "before": null,
+      "after": "00000000-0000-0000-0000-000000000002",
+      "status": "related"
+    }
+  ],
+  "unexpected_changes": 0,
+  "hints": [],
+  "warnings": [],
+  "tool_calls": null,
+  "error": null,
+  "command": null,
+  "agent_exit_code": null,
+  "duration_s": null,
+  "started_at": ""
+}

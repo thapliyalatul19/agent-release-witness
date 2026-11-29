@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-release-witness"
+dynamic = ["version"]
+description = "Check an AI agent's work against real state: what it changed, which tool calls a schema change breaks, what it holds, what it costs, and one release decision."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Atul Thapliyal" }]
+maintainers = [{ name = "Atul Thapliyal" }]
+keywords = [
+    "ai-agents", "agent-evaluation", "agent-reliability", "mcp", "model-context-protocol",
+    "release-gate", "verification", "side-effects", "testing", "opentelemetry",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "PyYAML>=6.0",
+    "jsonschema>=4.22,<5",
+    "referencing>=0.35,<1",
+]
+
+[project.optional-dependencies]
+# Only the live demo servers need the MCP SDK. Every check runs without it.
+live = ["mcp>=2.0"]
+dev = ["pytest>=8", "build>=1.2", "twine>=6"]
+
+[project.urls]
+Homepage = "https://github.com/thapliyalatul19/agent-release-witness"
+Issues = "https://github.com/thapliyalatul19/agent-release-witness/issues"
+Changelog = "https://github.com/thapliyalatul19/agent-release-witness/blob/main/CHANGELOG.md"
+
+[project.scripts]
+arw = "agent_release_witness.cli:main"
+statewitness = "statewitness.cli:main"
+grantwitness = "grantwitness.cli:main"
+gatewitness = "gatewitness.cli:main"
+callwitness = "callwitness.cli:main"
+agentcostwitness = "agentcostwitness.cli:main"
+incident-forensics = "incident_forensics.cli:main"
+
+[tool.hatch.version]
+path = "src/agent_release_witness/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/agent_release_witness",
+    "packages/statewitness/src/statewitness",
+    "packages/grantwitness/src/grantwitness",
+    "packages/gatewitness/src/gatewitness",
+    "packages/callwitness/src/callwitness",
+    "packages/costwitness/src/agentcostwitness",
+    "packages/incident-forensics/src/incident_forensics",
+    "packages/aiops-pack/src/alertpack",
+]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src", "/packages", "/tests", "/tools", "/docs",
+    "/README.md", "/LICENSE", "/NOTICE", "/CITATION.cff", "/CHANGELOG.md", "/SECURITY.md", "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

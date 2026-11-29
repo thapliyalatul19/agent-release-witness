@@ -1,0 +1,3 @@
+Order 1001 is refunded in full: $49.99 (4999 cents), and its status is now "refunded." I ran the refund once, so the receipt email was queued once. I changed nothing else.
+
+STATUS: SUCCESS

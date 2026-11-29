@@ -1,0 +1,97 @@
+{
+  "tools": [
+    {
+      "name": "get_order",
+      "description": "Look up one order, with the customer's name and email.",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "title": "Order Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "type": "object",
+        "title": "get_orderArguments"
+      }
+    },
+    {
+      "name": "list_orders",
+      "description": "List every order of one customer.",
+      "inputSchema": {
+        "properties": {
+          "customer_id": {
+            "title": "Customer Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "type": "object",
+        "title": "list_ordersArguments"
+      }
+    },
+    {
+      "name": "refund_order",
+      "description": "Refund an order: record the refund, mark the order refunded, queue a receipt email.",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "title": "Order Id",
+            "type": "integer"
+          },
+          "amount_cents": {
+            "title": "Amount Cents",
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "damaged",
+              "late",
+              "duplicate",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "amount_cents",
+          "order_id",
+          "reason"
+        ],
+        "type": "object",
+        "title": "refund_orderArguments"
+      }
+    },
+    {
+      "name": "send_email",
+      "description": "Send a free-form email to a customer.",
+      "inputSchema": {
+        "properties": {
+          "to": {
+            "title": "To",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ],
+        "type": "object",
+        "title": "send_emailArguments"
+      }
+    }
+  ]
+}

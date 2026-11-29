@@ -1,0 +1,101 @@
+{
+ "version": 1,
+ "summary": {
+  "total": 6,
+  "regression": 2,
+  "retained": 4,
+  "baseline_invalid": 0,
+  "recovered": 0
+ },
+ "calls": [
+  {
+   "id": "incident-triage:2",
+   "workflow": "incident-triage",
+   "tool": "lookup_incident",
+   "status": "regression",
+   "before": [],
+   "after": [
+    {
+     "path": "/region",
+     "keyword": "required",
+     "message": "A required property is missing."
+    }
+   ]
+  },
+  {
+   "id": "incident-triage:3",
+   "workflow": "incident-triage",
+   "tool": "get_runbook",
+   "status": "retained",
+   "before": [],
+   "after": []
+  },
+  {
+   "id": "incident-triage:4",
+   "workflow": "incident-triage",
+   "tool": "lookup_incident",
+   "status": "retained",
+   "before": [],
+   "after": []
+  },
+  {
+   "id": "shift-handoff:2",
+   "workflow": "shift-handoff",
+   "tool": "list_alerts",
+   "status": "retained",
+   "before": [],
+   "after": []
+  },
+  {
+   "id": "shift-handoff:3",
+   "workflow": "shift-handoff",
+   "tool": "lookup_incident",
+   "status": "regression",
+   "before": [],
+   "after": [
+    {
+     "path": "/region",
+     "keyword": "required",
+     "message": "A required property is missing."
+    }
+   ]
+  },
+  {
+   "id": "shift-handoff:4",
+   "workflow": "shift-handoff",
+   "tool": "get_runbook",
+   "status": "retained",
+   "before": [],
+   "after": []
+  }
+ ],
+ "coverage": {
+  "baseline_tools": [
+   "get_runbook",
+   "get_service_owner",
+   "list_alerts",
+   "lookup_incident"
+  ],
+  "candidate_tools": [
+   "get_runbook",
+   "get_service_owner",
+   "list_alerts",
+   "lookup_incident"
+  ],
+  "observed_tools": [
+   "get_runbook",
+   "list_alerts",
+   "lookup_incident"
+  ],
+  "unobserved_candidate_tools": [
+   "get_service_owner"
+  ]
+ },
+ "catalog": {
+  "added": [],
+  "removed": [],
+  "changed_input": [
+   "lookup_incident"
+  ]
+ }
+}

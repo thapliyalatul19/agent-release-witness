@@ -1,0 +1,28 @@
+{
+  "demo_kind": "scripted_offline_fixture",
+  "real_provider_calls": 0,
+  "calibration_passed": true,
+  "cases": [
+    {
+      "case": "clean",
+      "functional_assertions_passed": true,
+      "expected_verdict": "PASS",
+      "actual_verdict": "PASS",
+      "comparison_exit_code": 0
+    },
+    {
+      "case": "regressed",
+      "functional_assertions_passed": true,
+      "expected_verdict": "OVER_BUDGET",
+      "actual_verdict": "OVER_BUDGET",
+      "comparison_exit_code": 1
+    },
+    {
+      "case": "single",
+      "functional_assertions_passed": true,
+      "expected_verdict": "INCONCLUSIVE",
+      "actual_verdict": "INCONCLUSIVE",
+      "comparison_exit_code": 2
+    }
+  ]
+}

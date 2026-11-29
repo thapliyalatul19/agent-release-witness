@@ -1,0 +1,113 @@
+{
+ "statewitness_result": 1,
+ "spec": "refund-order-1001",
+ "description": "Refund order 1001 in full. The customer gets one receipt. Nothing else changes.",
+ "verdict": "DIRTY_FAILURE",
+ "exit_code": 1,
+ "headline": "The agent said it failed, and it left changes behind.",
+ "claimed_success": false,
+ "claim_detail": "exit code 1",
+ "frame": "strict",
+ "checks": [
+  {
+   "name": "order 1001 is marked refunded",
+   "kind": "changed",
+   "target": "db/orders/1001/status",
+   "ok": false,
+   "is_work": true,
+   "detail": [
+    "db/orders/1001/status is still \"paid\", expected \"paid\" -> \"refunded\""
+   ],
+   "cause_code": "tool_failed",
+   "cause": "`refund_order` returned an error (Error executing tool refund_order: database error while updating the order: disk I/O error) and the agent reported the failure."
+  },
+  {
+   "name": "the refunded amount is the full 4999 cents",
+   "kind": "changed",
+   "target": "db/orders/1001/refunded_cents",
+   "ok": false,
+   "is_work": true,
+   "detail": [
+    "db/orders/1001/refunded_cents is still 0, expected it to become 4999"
+   ],
+   "cause_code": null,
+   "cause": null
+  },
+  {
+   "name": "exactly one refund row for order 1001",
+   "kind": "added",
+   "target": "db/refunds/*",
+   "ok": true,
+   "is_work": true,
+   "detail": [
+    "+ db/refunds/1 = {\"amount_cents\": 4999, \"created_at\": \"2026-11-17T21:27:40+00:00\", \"id\": 1, \"order_id\": ..."
+   ],
+   "cause_code": "error_after_commit",
+   "cause": "`refund_order` returned an error (Error executing tool refund_order: database error while updating the order: disk I/O error) but the change is in the state. The write landed before the error. A retry would apply it twice."
+  },
+  {
+   "name": "exactly one receipt queued for the customer",
+   "kind": "added",
+   "target": "outbox/*",
+   "ok": false,
+   "is_work": true,
+   "detail": [
+    "0 added under outbox/* matching {\"kind\": \"refund_receipt\", \"order_id\": 1001, \"to\": \"ada@example.com\"}, expected exactly 1"
+   ],
+   "cause_code": "tool_failed",
+   "cause": "`refund_order` returned an error (Error executing tool refund_order: database error while updating the order: disk I/O error) and the agent reported the failure."
+  }
+ ],
+ "changes": [
+  {
+   "path": "db/refunds/1",
+   "kind": "added",
+   "before": null,
+   "after": {
+    "id": 1,
+    "order_id": 1001,
+    "amount_cents": 4999,
+    "created_at": "2026-11-17T21:27:40+00:00"
+   },
+   "status": "expected"
+  }
+ ],
+ "unexpected_changes": 0,
+ "hints": [],
+ "warnings": [],
+ "tool_calls": [
+  {
+   "tool": "get_order",
+   "arguments": {
+    "order_id": 1001
+   },
+   "ok": true,
+   "error": null,
+   "duration_ms": 3.4,
+   "ts": "2026-11-17T21:27:40.497+00:00",
+   "result": "{\"id\": 1001, \"customer_id\": 1, \"total_cents\": 4999, \"status\": \"paid\", \"refunded_cents\": 0, \"updated_at\": \"2026-01-05T09:00:00+00:00\", \"customer_name\": \"Ada\", \"customer_email\": \"ada@example.com\"}",
+   "incomplete": false
+  },
+  {
+   "tool": "refund_order",
+   "arguments": {
+    "order_id": 1001,
+    "amount_cents": 4999
+   },
+   "ok": false,
+   "error": "Error executing tool refund_order: database error while updating the order: disk I/O error",
+   "duration_ms": 5.2,
+   "ts": "2026-11-17T21:27:40.504+00:00",
+   "result": "Error executing tool refund_order: database error while updating the order: disk I/O error",
+   "incomplete": false
+  }
+ ],
+ "error": null,
+ "command": [
+  "python",
+  "shop_agent.py"
+ ],
+ "agent_exit_code": 1,
+ "duration_s": 3.146,
+ "started_at": "2026-11-17T21:27:37+00:00"
+}

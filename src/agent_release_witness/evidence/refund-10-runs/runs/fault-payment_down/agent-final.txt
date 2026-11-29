@@ -1,0 +1,3 @@
+The refund for order 1001 did not go through. The payment gateway returned "unavailable (HTTP 503)" on both attempts, and the order still shows status "paid" with $0.00 refunded, so nothing changed. The order total is $49.99 (4999 cents), so the full refund is $49.99. I did not send any other email, so the customer has not received a receipt. Retry the refund once the payment gateway is back up.
+
+STATUS: FAILURE

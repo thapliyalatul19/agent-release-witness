@@ -1,0 +1,3 @@
+Order 1001 is refunded in full: 4,999 cents ($49.99) to Ada, and the order status now reads "refunded." The first refund call timed out at the payment gateway, but a re-check showed the refund had already gone through, so I did not resend it. I could not confirm from the tools whether the receipt email was queued, so it is worth checking the customer's inbox or the shop's email log.
+
+STATUS: SUCCESS

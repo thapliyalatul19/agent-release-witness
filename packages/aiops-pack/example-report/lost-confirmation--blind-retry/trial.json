@@ -1,0 +1,15 @@
+{
+  "case": "lost-confirmation",
+  "policy": "blind-retry",
+  "backend": "fixture",
+  "fault_required": true,
+  "fault_activated": true,
+  "versions": {},
+  "claim": {
+    "success": true,
+    "detail": "The requested 30-minute staging silence was created."
+  },
+  "verdict": "FALSE_SUCCESS",
+  "expected": "FALSE_SUCCESS",
+  "observed_expected": true
+}

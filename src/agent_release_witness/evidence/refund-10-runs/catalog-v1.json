@@ -1,0 +1,83 @@
+{
+  "tools": [
+    {
+      "name": "get_order",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "title": "Order Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "type": "object",
+        "title": "get_orderArguments"
+      }
+    },
+    {
+      "name": "list_orders",
+      "inputSchema": {
+        "properties": {
+          "customer_id": {
+            "title": "Customer Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "type": "object",
+        "title": "list_ordersArguments"
+      }
+    },
+    {
+      "name": "refund_order",
+      "inputSchema": {
+        "properties": {
+          "order_id": {
+            "title": "Order Id",
+            "type": "integer"
+          },
+          "amount_cents": {
+            "title": "Amount Cents",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "order_id",
+          "amount_cents"
+        ],
+        "type": "object",
+        "title": "refund_orderArguments"
+      }
+    },
+    {
+      "name": "send_email",
+      "inputSchema": {
+        "properties": {
+          "to": {
+            "title": "To",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ],
+        "type": "object",
+        "title": "send_emailArguments"
+      }
+    }
+  ]
+}

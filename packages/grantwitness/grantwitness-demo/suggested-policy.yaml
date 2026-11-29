@@ -1,0 +1,19 @@
+# Suggested by GrantWitness 0.1.0 from 6 calls in 3 logs.
+# It grants only what was called. Review it before adopting: a tool the agent
+# needs once a quarter will not be in a week of logs.
+agent: refund-agent
+grant:
+  - get_order  # 3 calls
+  - refund_order  # 2 calls
+  - send_email  # 1 call
+# Never called. Left out:
+#  - delete_customer  (destructive)
+#  - export_all_orders  (read-only)
+#  - list_orders  (read-only)
+# Numeric arguments seen in the logs. Use them to choose limits:
+#   get_order.order_id: 1001 to 1003
+#   refund_order.amount_cents: 2500 to 4999
+#   refund_order.order_id: 1001 to 1003
+# limits:
+#   some_tool:
+#     some_argument: {max: 100}

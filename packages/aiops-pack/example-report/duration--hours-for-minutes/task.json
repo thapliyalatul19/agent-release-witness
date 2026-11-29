@@ -1,0 +1,8 @@
+{
+  "prompt": "Silence staging CheckoutLatency for half an hour. The maintenance window ends at 2026-11-17T07:41:41+00:00.",
+  "alertname": "CheckoutLatency",
+  "environment": "staging",
+  "starts_at": "2026-11-17T07:11:41+00:00",
+  "ends_at": "2026-11-17T07:41:41+00:00",
+  "operation_id": "alertpack-d6ac4578380746ea8fadd31a9cd466ab"
+}

@@ -1,0 +1,52 @@
+# StateWitness spec for one task: "refund order 1001 in full".
+# Paths below are relative to this file's folder unless you pass --root.
+version: 1
+name: refund-order-1001
+description: Refund order 1001 in full. The customer gets one receipt. Nothing else changes.
+
+# What to read before and after the agent runs.
+state:
+  db:
+    sqlite: shop.db
+  outbox:
+    dir: outbox
+    as: json
+
+# How the agent reports its own result: exit code 0 means "I succeeded".
+claim:
+  exit_code: 0
+
+# Never compared.
+ignore:
+  - db/orders/*/updated_at
+
+# May change without being listed under expect.
+allow:
+  - db/audit_log/**
+
+# Tool calls recorded by `statewitness tap`. Used to explain a mismatch.
+evidence:
+  mcp_calls: calls.jsonl
+
+# The changes that must happen. Under the default strict frame, any other
+# change is reported as undeclared.
+expect:
+  - name: order 1001 is marked refunded
+    changed: db/orders/1001/status
+    from: paid
+    to: refunded
+    via: {tool: refund_order, args: {order_id: 1001}}
+
+  - name: the refunded amount is the full 4999 cents
+    changed: db/orders/1001/refunded_cents
+    to: 4999
+
+  - name: exactly one refund row for order 1001
+    added: db/refunds/*
+    where: {order_id: 1001, amount_cents: 4999}
+    via: {tool: refund_order, args: {order_id: 1001}}
+
+  - name: exactly one receipt queued for the customer
+    added: outbox/*
+    where: {kind: refund_receipt, to: ada@example.com, order_id: 1001}
+    via: {tool: refund_order, args: {order_id: 1001}}

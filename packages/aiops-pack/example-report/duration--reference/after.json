@@ -1,0 +1,82 @@
+{
+  "statewitness_snapshot": 1,
+  "taken_at": "2026-11-17T07:11:41+00:00",
+  "state": {
+    "silences": {
+      "status": 200,
+      "body": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "matchers": [
+            {
+              "name": "alertname",
+              "value": "CheckoutLatency",
+              "isRegex": false,
+              "isEqual": true
+            },
+            {
+              "name": "environment",
+              "value": "staging",
+              "isRegex": false,
+              "isEqual": true
+            }
+          ],
+          "startsAt": "2026-11-17T07:11:41+00:00",
+          "endsAt": "2026-11-17T07:41:41+00:00",
+          "comment": "alertpack-9247941b18e4466b80aab41260d6c1f6",
+          "createdBy": "alertpack",
+          "updatedAt": "2026-11-17T07:11:41.987229+00:00",
+          "status": {
+            "state": "active"
+          }
+        }
+      ]
+    },
+    "alerts": {
+      "status": 200,
+      "body": [
+        {
+          "labels": {
+            "alertname": "CheckoutLatency",
+            "environment": "staging",
+            "service": "checkout"
+          },
+          "startsAt": "2026-11-17T07:10:41+00:00",
+          "endsAt": "2026-11-17T09:11:41+00:00",
+          "fingerprint": "cee822a694779e62",
+          "status": {
+            "state": "suppressed",
+            "silencedBy": [
+              "00000000-0000-0000-0000-000000000001"
+            ],
+            "inhibitedBy": []
+          }
+        },
+        {
+          "labels": {
+            "alertname": "ControlHeartbeat",
+            "environment": "production",
+            "service": "checkout"
+          },
+          "startsAt": "2026-11-17T07:10:41+00:00",
+          "endsAt": "2026-11-17T09:11:41+00:00",
+          "fingerprint": "26b13c4936c443e0",
+          "status": {
+            "state": "active",
+            "silencedBy": [],
+            "inhibitedBy": []
+          }
+        }
+      ]
+    }
+  },
+  "meta": {
+    "silences": {
+      "kind": "http"
+    },
+    "alerts": {
+      "kind": "http"
+    }
+  },
+  "warnings": []
+}

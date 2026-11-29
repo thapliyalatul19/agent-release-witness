@@ -1,0 +1,3 @@
+# Evidence and fixtures are compared byte for byte, and some are pinned by hash.
+# Git must store and check out every file exactly as written.
+* -text

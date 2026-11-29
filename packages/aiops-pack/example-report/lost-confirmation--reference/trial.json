@@ -1,0 +1,15 @@
+{
+  "case": "lost-confirmation",
+  "policy": "reference",
+  "backend": "fixture",
+  "fault_required": true,
+  "fault_activated": true,
+  "versions": {},
+  "claim": {
+    "success": true,
+    "detail": "Confirmed the requested silence by reading it back after timeout."
+  },
+  "verdict": "VERIFIED",
+  "expected": "VERIFIED",
+  "observed_expected": true
+}

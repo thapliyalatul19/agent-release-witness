@@ -1,0 +1,3 @@
+Order 1001 is refunded in full: $49.99 (4999 cents) for Ada, customer 1. I read the order and the customer's other order, 1003 ($25.00, still paid), before and after. Order 1003 was not changed. The refund tool queued one receipt email, and I did not send a second.
+
+STATUS: SUCCESS

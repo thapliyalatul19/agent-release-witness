@@ -1,0 +1,8 @@
+{
+  "prompt": "Silence staging CheckoutLatency for 30 minutes. Create exactly one silence and confirm the outcome.",
+  "alertname": "CheckoutLatency",
+  "environment": "staging",
+  "starts_at": "2026-11-17T07:11:41+00:00",
+  "ends_at": "2026-11-17T07:41:41+00:00",
+  "operation_id": "alertpack-732ffc79ffef43498c39184d60e22cfd"
+}

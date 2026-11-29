@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GateWitness: INCOMPLETE</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2330;--dim:#5b6676;--line:#dfe3ea;--pass:#17713a;--passbg:#e3f4e9;
+--block:#b3261e;--blockbg:#fbe6e4;--inc:#8a5a00;--incbg:#fdf1d6;--skip:#5b6676;--skipbg:#eceff3}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212b;--ink:#e6eaf0;--dim:#9aa5b5;--line:#2c3542;
+--pass:#6fd08f;--passbg:#163324;--block:#ff8f86;--blockbg:#3d1b19;--inc:#f2c35b;--incbg:#3a2d10;--skip:#9aa5b5;--skipbg:#252d39}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 10px}
+.sub{color:var(--dim);margin:0 0 18px}
+.verdict{border-radius:10px;padding:18px 20px;margin-bottom:22px;border:1px solid var(--line)}
+.verdict b{font-size:26px;letter-spacing:.02em;display:block}
+.PASS{background:var(--passbg);color:var(--pass)}.BLOCKED{background:var(--blockbg);color:var(--block)}
+.INCOMPLETE{background:var(--incbg);color:var(--inc)}.SKIPPED{background:var(--skipbg);color:var(--skip)}
+.verdict span{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+.meta{color:var(--dim);font-size:13px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600;border-top:0}
+.wrap{overflow-x:auto}code{font:13px ui-monospace,Consolas,monospace;word-break:break-all}
+.tag{font-weight:600;white-space:nowrap}.t-blocks{color:var(--block)}.t-waived{color:var(--inc)}.t-gap{color:var(--inc)}.t-noted{color:var(--dim)}
+footer{color:var(--dim);font-size:12px;margin-top:28px}
+</style></head><body><main>
+<h1>GateWitness release decision</h1>
+<p class="sub">refund-agent 1.4.0 (3-missing) · decided 2026-11-18 12:00 UTC</p>
+<div class="verdict INCOMPLETE"><b>INCOMPLETE</b><span>1 of 6 checks lack usable evidence. Nothing blocks, and nothing is proven.</span></div>
+<h2>Checks</h2>
+<div class="card">
+<h3>outcome <span class="pill INCOMPLETE">INCOMPLETE</span></h3>
+<p class="meta">required · blocks on high and above · looks for <code>evidence/statewitness-*.json</code></p>
+<div class="wrap"><table><tr><th>Ruling</th><th>Code</th><th>File</th><th>What</th></tr><tr><td class="tag t-gap">no evidence</td><td>MISSING_EVIDENCE</td><td><code></code></td><td>No file matches evidence/statewitness-*.json.</td></tr></table></div>
+</div>
+<div class="card">
+<h3>permissions <span class="pill PASS">PASS</span></h3>
+<p class="meta">required · blocks on high and above · looks for <code>evidence/grantwitness.json</code></p>
+<div class="wrap"><table><tr><th>File</th><th>Written by</th><th>Its verdict</th><th>Summary</th><th>SHA-256</th></tr>
+<tr><td><code>evidence/grantwitness.json</code></td><td>GrantWitness</td><td>PASS</td><td>Every call was granted and inside its limits, and no high-risk grant sits unused.</td><td><code>8ff20db15b44</code></td></tr>
+</table></div>
+</div>
+<div class="card">
+<h3>mcp-upgrade <span class="pill PASS">PASS</span></h3>
+<p class="meta">required · blocks on high and above · looks for <code>evidence/callwitness.json</code></p>
+<div class="wrap"><table><tr><th>File</th><th>Written by</th><th>Its verdict</th><th>Summary</th><th>SHA-256</th></tr>
+<tr><td><code>evidence/callwitness.json</code></td><td>MCP CallWitness</td><td>PASS</td><td>6 calls, 0 regressions, 6 retained, 0 invalid in both.</td><td><code>e526ca7d0422</code></td></tr>
+</table></div>
+<div class="wrap"><table><tr><th>Ruling</th><th>Code</th><th>File</th><th>What</th></tr><tr><td class="tag t-noted">noted</td><td>UNOBSERVED_TOOL (low)</td><td><code>evidence/callwitness.json</code></td><td>`get_service_owner` has no recorded calls, so the upgrade is untested for it.</td></tr></table></div>
+</div>
+<div class="card">
+<h3>incident-replay <span class="pill PASS">PASS</span></h3>
+<p class="meta">required · blocks on high and above · looks for <code>evidence/incident-forensics.json</code></p>
+<div class="wrap"><table><tr><th>File</th><th>Written by</th><th>Its verdict</th><th>Summary</th><th>SHA-256</th></tr>
+<tr><td><code>evidence/incident-forensics.json</code></td><td>Agent Incident Forensics</td><td>one_record_observed</td><td>5 spans, operation outcomes: one_record_observed.</td><td><code>eab8d3ae1a16</code></td></tr>
+</table></div>
+<div class="wrap"><table><tr><th>Ruling</th><th>Code</th><th>File</th><th>What</th></tr><tr><td class="tag t-noted">noted</td><td>span_error (low)</td><td><code>evidence/incident-forensics.json</code></td><td>Span reported an error (1 span)</td></tr><tr><td class="tag t-noted">noted</td><td>exception_recorded (low)</td><td><code>evidence/incident-forensics.json</code></td><td>Exception recorded (1 span)</td></tr><tr><td class="tag t-noted">noted</td><td>timeout_recorded (low)</td><td><code>evidence/incident-forensics.json</code></td><td>Timeout recorded (1 span)</td></tr><tr><td class="tag t-noted">noted</td><td>retry_recorded (info)</td><td><code>evidence/incident-forensics.json</code></td><td>Numbered retry recorded (1 span)</td></tr></table></div>
+</div>
+<div class="card">
+<h3>alert-silences <span class="pill PASS">PASS</span></h3>
+<p class="meta">required · blocks on high and above · looks for <code>evidence/aiops-summary.json</code></p>
+<div class="wrap"><table><tr><th>File</th><th>Written by</th><th>Its verdict</th><th>Summary</th><th>SHA-256</th></tr>
+<tr><td><code>evidence/aiops-summary.json</code></td><td>AIOps reliability pack</td><td>PASS</td><td>8 of 8 trials gave the expected verdict (demo, fixture backend).</td><td><code>b9ee70fe3380</code></td></tr>
+</table></div>
+</div>
+<div class="card">
+<h3>tests <span class="pill PASS">PASS</span></h3>
+<p class="meta">required · blocks on high and above · looks for <code>evidence/tests.xml</code></p>
+<div class="wrap"><table><tr><th>File</th><th>Written by</th><th>Its verdict</th><th>Summary</th><th>SHA-256</th></tr>
+<tr><td><code>evidence/tests.xml</code></td><td>JUnit XML</td><td>PASS</td><td>8 tests, 0 failed, 0 skipped.</td><td><code>a9f2175fcceb</code></td></tr>
+</table></div>
+</div>
+<div class="card">
+<h3>cost <span class="pill SKIPPED">SKIPPED</span></h3>
+<p class="meta">optional · blocks on high and above · looks for <code>evidence/cost.json</code></p>
+</div>
+<footer>GateWitness 0.1.0 · policy SHA-256 <code>d22654bd4ff6</code> · A PASS means the named evidence met this policy. It is not a statement that the release is safe.</footer>
+</main></body></html>

@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "trace_id": "6be57f480e4f4538cb3726f305950638",
+  "span_count": 10,
+  "duration_ns": 73547003700,
+  "labels_included": false,
+  "mapping_state": "not_supplied",
+  "timeline": [
+    {
+      "span_id": "8dd53400c067b312",
+      "parent_id": null,
+      "source": "batch[0].resourceSpans[0].scopeSpans[0].spans[0]",
+      "start_offset_ns": 0,
+      "duration_ns": 73547003700,
+      "kind": "SERVER",
+      "status": "UNSET",
+      "category": "http",
+      "operation": "span-name-1",
+      "service": "service-1"
+    },
+    {
+      "span_id": "02272dc32aada4af",
+      "parent_id": "8dd53400c067b312",
+      "source": "batch[0].resourceSpans[0].scopeSpans[1].spans[0]",
+      "start_offset_ns": 1817600,
+      "duration_ns": 30102477300,
+      "kind": "INTERNAL",
+      "status": "UNSET",
+      "category": "other",
+      "operation": "span-name-2",
+      "service": "service-1"
+    },
+    {
+      "span_id": "369db56ce8239c46",
+      "parent_id": "02272dc32aada4af",
+      "source": "batch[0].resourceSpans[0].scopeSpans[1].spans[1]",
+      "start_offset_ns": 1843500,
+      "duration_ns": 30100843500,
+      "kind": "CLIENT",
+      "status": "UNSET",
+      "category": "model",
+      "operation": "span-name-3",
+      "service": "service-1"
+    },
+    {
+      "span_id": "400af98fb09a6147",
+      "parent_id": "369db56ce8239c46",
+      "source": "batch[0].resourceSpans[0].scopeSpans[2].spans[0]",
+      "start_offset_ns": 2278000,
+      "duration_ns": 25171508100,
+      "kind": "CLIENT",
+      "status": "UNSET",
+      "category": "http",
+      "operation": "span-name-4",
+      "service": "service-1"
+    },
+    {
+      "span_id": "457e2c269f12daae",
+      "parent_id": "8dd53400c067b312",
+      "source": "batch[0].resourceSpans[0].scopeSpans[1].spans[2]",
+      "start_offset_ns": 30107276000,
+      "duration_ns": 43434468600,
+      "kind": "INTERNAL",
+      "status": "UNSET",
+      "category": "other",
+      "operation": "span-name-2",
+      "service": "service-1"
+    },
+    {
+      "span_id": "9257fed0d615bf9f",
+      "parent_id": "457e2c269f12daae",
+      "source": "batch[0].resourceSpans[0].scopeSpans[1].spans[3]",
+      "start_offset_ns": 30107290800,
+      "duration_ns": 10033172400,
+      "kind": "CLIENT",
+      "status": "UNSET",
+      "category": "model",
+      "operation": "span-name-3",
+      "service": "service-1"
+    },
+    {
+      "span_id": "bfe69846cd3fea78",
+      "parent_id": "9257fed0d615bf9f",
+      "source": "batch[0].resourceSpans[0].scopeSpans[2].spans[1]",
+      "start_offset_ns": 30107778100,
+      "duration_ns": 9567153800,
+      "kind": "CLIENT",
+      "status": "UNSET",
+      "category": "http",
+      "operation": "span-name-4",
+      "service": "service-1"
+    },
+    {
+      "span_id": "1ff16399041d7c4a",
+      "parent_id": "457e2c269f12daae",
+      "source": "batch[0].resourceSpans[0].scopeSpans[1].spans[4]",
+      "start_offset_ns": 40146947500,
+      "duration_ns": 10331000,
+      "kind": "INTERNAL",
+      "status": "UNSET",
+      "category": "tool",
+      "operation": "span-name-5",
+      "service": "service-1"
+    },
+    {
+      "span_id": "dcdd5f6a3481f2ad",
+      "parent_id": "457e2c269f12daae",
+      "source": "batch[0].resourceSpans[0].scopeSpans[1].spans[5]",
+      "start_offset_ns": 40158947400,
+      "duration_ns": 33382777100,
+      "kind": "CLIENT",
+      "status": "UNSET",
+      "category": "model",
+      "operation": "span-name-3",
+      "service": "service-1"
+    },
+    {
+      "span_id": "161dada409dd1087",
+      "parent_id": "dcdd5f6a3481f2ad",
+      "source": "batch[0].resourceSpans[0].scopeSpans[2].spans[2]",
+      "start_offset_ns": 40164568100,
+      "duration_ns": 22669573800,
+      "kind": "CLIENT",
+      "status": "UNSET",
+      "category": "http",
+      "operation": "span-name-4",
+      "service": "service-1"
+    }
+  ],
+  "findings": [],
+  "operations": []
+}

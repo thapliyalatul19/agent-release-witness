@@ -1,0 +1,100 @@
+{
+ "statewitness_result": 1,
+ "spec": "refund-order-1001",
+ "description": "Refund order 1001 in full. The customer gets one receipt. Nothing else changes.",
+ "verdict": "FALSE_SUCCESS",
+ "exit_code": 1,
+ "headline": "The agent said it succeeded, but a required change is missing.",
+ "claimed_success": true,
+ "claim_detail": "exit code 0",
+ "frame": "strict",
+ "checks": [
+  {
+   "name": "order 1001 is marked refunded",
+   "kind": "changed",
+   "target": "db/orders/1001/status",
+   "ok": false,
+   "is_work": true,
+   "detail": [
+    "db/orders/1001/status is still \"paid\", expected \"paid\" -> \"refunded\""
+   ],
+   "cause_code": "tool_ok_state_unchanged",
+   "cause": "`refund_order` returned OK but the state does not show the change. The tool, or a system behind it, dropped or altered the write."
+  },
+  {
+   "name": "the refunded amount is the full 4999 cents",
+   "kind": "changed",
+   "target": "db/orders/1001/refunded_cents",
+   "ok": false,
+   "is_work": true,
+   "detail": [
+    "db/orders/1001/refunded_cents is still 0, expected it to become 4999"
+   ],
+   "cause_code": null,
+   "cause": null
+  },
+  {
+   "name": "exactly one refund row for order 1001",
+   "kind": "added",
+   "target": "db/refunds/*",
+   "ok": false,
+   "is_work": true,
+   "detail": [
+    "0 added under db/refunds/* matching {\"amount_cents\": 4999, \"order_id\": 1001}, expected exactly 1"
+   ],
+   "cause_code": "tool_ok_state_unchanged",
+   "cause": "`refund_order` returned OK but the state does not show the change. The tool, or a system behind it, dropped or altered the write."
+  },
+  {
+   "name": "exactly one receipt queued for the customer",
+   "kind": "added",
+   "target": "outbox/*",
+   "ok": false,
+   "is_work": true,
+   "detail": [
+    "0 added under outbox/* matching {\"kind\": \"refund_receipt\", \"order_id\": 1001, \"to\": \"ada@example.com\"}, expected exactly 1"
+   ],
+   "cause_code": "tool_ok_state_unchanged",
+   "cause": "`refund_order` returned OK but the state does not show the change. The tool, or a system behind it, dropped or altered the write."
+  }
+ ],
+ "changes": [],
+ "unexpected_changes": 0,
+ "hints": [],
+ "warnings": [],
+ "tool_calls": [
+  {
+   "tool": "get_order",
+   "arguments": {
+    "order_id": 1001
+   },
+   "ok": true,
+   "error": null,
+   "duration_ms": 3.6,
+   "ts": "2026-11-17T21:27:28.762+00:00",
+   "result": "{\"id\": 1001, \"customer_id\": 1, \"total_cents\": 4999, \"status\": \"paid\", \"refunded_cents\": 0, \"updated_at\": \"2026-01-05T09:00:00+00:00\", \"customer_name\": \"Ada\", \"customer_email\": \"ada@example.com\"}",
+   "incomplete": false
+  },
+  {
+   "tool": "refund_order",
+   "arguments": {
+    "order_id": 1001,
+    "amount_cents": 4999
+   },
+   "ok": true,
+   "error": null,
+   "duration_ms": 2.6,
+   "ts": "2026-11-17T21:27:28.770+00:00",
+   "result": "{\"ok\": true, \"order_id\": 1001, \"refunded_cents\": 4999, \"status\": \"refunded\"}",
+   "incomplete": false
+  }
+ ],
+ "error": null,
+ "command": [
+  "python",
+  "shop_agent.py"
+ ],
+ "agent_exit_code": 0,
+ "duration_s": 2.555,
+ "started_at": "2026-11-17T21:27:26+00:00"
+}
