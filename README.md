@@ -1,6 +1,6 @@
 # Agent Release Witness
 
-![An agent window reports done while the database shows a mismatch: agent said done, evidence says otherwise](docs/images/hero.png)
+![An agent window reports done while the database shows a mismatch: agent said done, evidence says otherwise](https://raw.githubusercontent.com/thapliyalatul19/agent-release-witness/main/docs/images/hero.png)
 
 **Your AI agent says the job is done. Check the evidence before you ship.**
 
@@ -98,24 +98,24 @@ One install gives you all of them. `arw <name> --help` shows each one.
 
 | Command | Question it answers | Folder |
 |---|---|---|
-| `arw state` | Did the agent change what it said it changed? | [statewitness](packages/statewitness) |
-| `arw mcp` | Which recorded tool calls does a schema change reject? | [callwitness](packages/callwitness) |
-| `arw grant` | Which tools does the agent hold and never use? | [grantwitness](packages/grantwitness) |
-| `arw cost` | Did a change raise calls, tokens or time per task? | [costwitness](packages/costwitness) |
-| `arw gate` | One release decision from all the result files. | [gatewitness](packages/gatewitness) |
-| `arw forensics` | A timeline and report from one failed trace. | [incident-forensics](packages/incident-forensics) |
-| `arw aiops` | Alert-silencing scenarios judged against Alertmanager state. | [aiops-pack](packages/aiops-pack) |
+| `arw state` | Did the agent change what it said it changed? | [statewitness](https://github.com/thapliyalatul19/agent-release-witness/tree/main/packages/statewitness) |
+| `arw mcp` | Which recorded tool calls does a schema change reject? | [callwitness](https://github.com/thapliyalatul19/agent-release-witness/tree/main/packages/callwitness) |
+| `arw grant` | Which tools does the agent hold and never use? | [grantwitness](https://github.com/thapliyalatul19/agent-release-witness/tree/main/packages/grantwitness) |
+| `arw cost` | Did a change raise calls, tokens or time per task? | [costwitness](https://github.com/thapliyalatul19/agent-release-witness/tree/main/packages/costwitness) |
+| `arw gate` | One release decision from all the result files. | [gatewitness](https://github.com/thapliyalatul19/agent-release-witness/tree/main/packages/gatewitness) |
+| `arw forensics` | A timeline and report from one failed trace. | [incident-forensics](https://github.com/thapliyalatul19/agent-release-witness/tree/main/packages/incident-forensics) |
+| `arw aiops` | Alert-silencing scenarios judged against Alertmanager state. | [aiops-pack](https://github.com/thapliyalatul19/agent-release-witness/tree/main/packages/aiops-pack) |
 
 ## Check your own agent
 
-1. Write down what the task must change. This is a short YAML file; [the one the demo uses](src/agent_release_witness/evidence/refund-10-runs/refund.yaml) is 50 lines.
+1. Write down what the task must change. This is a short YAML file; [the one the demo uses](https://github.com/thapliyalatul19/agent-release-witness/blob/main/src/agent_release_witness/evidence/refund-10-runs/refund.yaml) is 50 lines.
 2. Run your agent under the check:
 
    ```console
    arw state run refund.yaml -- python my_agent.py "refund order 1001"
    ```
 
-3. Exit code 0 means the agent said success and the state agrees. Exit code 1 means its report and the state disagree, or it left changes behind. Exit code 4 (`NO_CLAIM`) means the run gave no answer, so there is no claim to check; see [StateWitness](packages/statewitness).
+3. Exit code 0 means the agent said success and the state agrees. Exit code 1 means its report and the state disagree, or it left changes behind. Exit code 4 (`NO_CLAIM`) means the run gave no answer, so there is no claim to check; see [StateWitness](https://github.com/thapliyalatul19/agent-release-witness/tree/main/packages/statewitness).
 
 ### Record one session, check it three ways
 
@@ -158,8 +158,8 @@ Each tool's folder has its own README with the full reference.
 
 ## In CI and in Claude Code
 
-- **GitHub Action:** runs the release gate on a pull request and fails the check on BLOCKED or INCOMPLETE. See [docs/ACTION.md](docs/ACTION.md) (tested locally with `act` and on GitHub-hosted runners, a pass case and a blocked case).
-- **Claude Code plugin:** `/release-witness` checks the current session's claims and failed tool calls. See [docs/PLUGIN.md](docs/PLUGIN.md).
+- **GitHub Action:** runs the release gate on a pull request and fails the check on BLOCKED or INCOMPLETE. See [docs/ACTION.md](https://github.com/thapliyalatul19/agent-release-witness/blob/main/docs/ACTION.md) (tested locally with `act` and on GitHub-hosted runners, a pass case and a blocked case).
+- **Claude Code plugin:** `/release-witness` checks the current session's claims and failed tool calls. See [docs/PLUGIN.md](https://github.com/thapliyalatul19/agent-release-witness/blob/main/docs/PLUGIN.md).
 
 ## Limits
 
@@ -192,4 +192,4 @@ python tools/run_tests.py
 
 Created and maintained by [Atul Thapliyal](https://github.com/thapliyalatul19).
 
-Licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE). To cite the project, use [CITATION.cff](CITATION.cff).
+Licensed under the [Apache License 2.0](https://github.com/thapliyalatul19/agent-release-witness/blob/main/LICENSE). See [NOTICE](https://github.com/thapliyalatul19/agent-release-witness/blob/main/NOTICE). To cite the project, use [CITATION.cff](https://github.com/thapliyalatul19/agent-release-witness/blob/main/CITATION.cff).
