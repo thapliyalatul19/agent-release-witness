@@ -15,6 +15,10 @@ No change to what the tools do: the code under `src/` differs from 0.1.0 only in
 
 - `packages/incident-forensics/examples/regression-161/requirements.txt` raises the pins that GitHub flagged, to the first patched release: `anyio` 4.6.2.post1 to 4.14.2, `certifi` 2024.8.30 to 2026.10.18, `h11` 0.14.0 to 0.16.0, `idna` 3.10 to 3.15 and `pytest` 8.3.3 to 9.0.3. `httpcore` goes from 1.0.7 to 1.0.9 because `h11` 0.16.0 needs it, and `pygments` 2.21.0 is added because `pytest` 9 needs it. The old Pydantic AI source that the example tests is downloaded by commit id and is unchanged. The example gives the same result as before: the parent commit fails with `Missing tool replies: ['call_2']` and the fix commit passes. `verification.json` was recorded again from that run; only `requirements_sha256` changed.
 
+### Documentation
+
+- Sample outputs in `packages/costwitness/README.md`, `packages/aiops-pack/README.md` and `packages/grantwitness/README.md`, and the version lines in `packages/costwitness/docs/`, now show 0.1.1, as the tools print it. Folders of recorded sample output (`*-demo`, `example-report`, `action-fixtures`) are unchanged and still say 0.1.0, the version that recorded them.
+
 ### Fixed
 
 - `packages/incident-forensics/examples/regression-161/verify.py` failed when run from a clone as its README says, with `No module named 'agent_release_witness'`, because it put only the incident-forensics source on the import path. It now also adds the repository's `src` folder.
