@@ -1,6 +1,6 @@
 {
   "name": "release-witness",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Check the current Claude Code session's final claims and failed tool calls against its own recorded evidence. Read-only; no hooks, no network.",
   "author": {
     "name": "Atul Thapliyal"

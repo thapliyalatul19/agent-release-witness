@@ -7,7 +7,7 @@
   "capture": "Reconstructed model response from public reproducer; real pre-fix SDK retry messages",
   "history_sha256": "bdabedbcea910186b0231b68f44f644c4355ff05280c5d0feea9989b0bb9a2fe",
   "adapter_sha256": "37227b2a7aa368cfb4b8ea95635c9c2fe56c62092d0776b84311c64784458bb4",
-  "requirements_sha256": "a01a342a03f4a240915467cd85970a47193f9fc16d6233f0c079a1356caa838c",
+  "requirements_sha256": "d88f3699559728f5be38642f7ee2c19450de4d934ff987c10a5e1a3bb5a35e99",
   "regenerated_byte_identical": true,
   "generated_sha256": {
     "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

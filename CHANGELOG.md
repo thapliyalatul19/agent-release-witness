@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.1
+
+No change to what the tools do: the code under `src/` differs from 0.1.0 only in the version number. This release changes how the project is built, tested and published, and fixes one example.
+
+### Publishing and checks
+
+- New workflow `.github/workflows/release.yml` publishes to PyPI from a GitHub release with PyPI Trusted Publishing. No PyPI password or upload token is stored. The upload job runs only in the `pypi` environment, which needs the maintainer's approval and accepts only `v*` tags. Before it uploads, the workflow checks that the tag is on `main`, builds one source archive and one wheel, runs `twine check --strict`, checks that the version inside both files equals the tag (`tools/check_dist_version.py`), installs the wheel in an empty environment and runs `arw --version` and `arw demo` offline.
+- New workflow `.github/workflows/ci.yml` runs on every push to `main` and every pull request: all eight test suites on Ubuntu with Python 3.10, 3.11, 3.12 and 3.13 and on Windows with Python 3.13, and a build with `twine check --strict`. Its first hosted run on `main` passed in all six jobs.
+- New `RELEASING.md` lists the steps of a release, how to retry a failed one and how to roll one back.
+- `SECURITY.md` now points to GitHub's private vulnerability reporting (the repository's Security tab) and explains how releases are published.
+
+### Dependencies
+
+- `packages/incident-forensics/examples/regression-161/requirements.txt` raises the pins that GitHub flagged, to the first patched release: `anyio` 4.6.2.post1 to 4.14.2, `certifi` 2024.8.30 to 2026.10.18, `h11` 0.14.0 to 0.16.0, `idna` 3.10 to 3.15 and `pytest` 8.3.3 to 9.0.3. `httpcore` goes from 1.0.7 to 1.0.9 because `h11` 0.16.0 needs it, and `pygments` 2.21.0 is added because `pytest` 9 needs it. The old Pydantic AI source that the example tests is downloaded by commit id and is unchanged. The example gives the same result as before: the parent commit fails with `Missing tool replies: ['call_2']` and the fix commit passes. `verification.json` was recorded again from that run; only `requirements_sha256` changed.
+
+### Fixed
+
+- `packages/incident-forensics/examples/regression-161/verify.py` failed when run from a clone as its README says, with `No module named 'agent_release_witness'`, because it put only the incident-forensics source on the import path. It now also adds the repository's `src` folder.
+
 ## 0.1.0 - first public release
 
 Everything below ships in 0.1.0. The first section lists the work added after the first internal build; the section

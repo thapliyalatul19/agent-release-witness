@@ -28,7 +28,7 @@ Successfully installed plugin: release-witness@agent-release-witness (scope: use
 
 ```console
 > release-witness@agent-release-witness
-  Version: 0.1.0
+  Version: 0.1.1
   Scope: user
   Status: enabled
 ```

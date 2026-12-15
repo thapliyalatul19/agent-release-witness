@@ -30,6 +30,7 @@ CASE = Path(__file__).resolve().parent
 PYTHON = sys.executable
 PINS = CASE / "upstream" / "pins.json"
 CLI_SRC = CASE.parents[1] / "src"  # the incident-forensics source folder in this repository
+PACKAGE_SRC = CASE.parents[3] / "src"  # the agent_release_witness source folder, which incident_forensics imports
 STAGES = ("before", "after")
 
 
@@ -192,7 +193,8 @@ def install_build(python, stage, pin, source, tmp):
 
 def cli_command():
     """Run the incident-forensics command line from this repository, or from the installed package."""
-    prefix = f"sys.path[:0] = [{str(CLI_SRC)!r}, {str(CASE)!r}]; " if CLI_SRC.is_dir() else f"sys.path[:0] = [{str(CASE)!r}]; "
+    folders = [str(folder) for folder in (CLI_SRC, PACKAGE_SRC) if folder.is_dir()] + [str(CASE)]
+    prefix = f"sys.path[:0] = {folders!r}; "
     return ["-c", "import sys; " + prefix + "from incident_forensics.cli import main; sys.exit(main(sys.argv[1:]))"]
 
 

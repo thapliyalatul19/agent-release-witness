@@ -18,7 +18,7 @@ arw demo
 `arw demo` needs no API key and no agent. It replays ten recorded runs of a real agent and runs every check on them again.
 
 ```text
-Agent Release Witness 0.1.0 - recorded evidence - offline
+Agent Release Witness 0.1.1 - recorded evidence - offline
 Source: 10 real runs of Claude Code 2.1.295, headless (Claude Haiku 5.5), 38 MCP calls, recorded 2026-11-17
 Task:   Refund order 1001 in full. First look the order up to get its total. The customer must get exactly one refund receipt. Change nothing else.
 

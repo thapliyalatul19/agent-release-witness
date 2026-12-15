@@ -6,7 +6,7 @@ type: software
 authors:
   - family-names: Thapliyal
     given-names: Atul
-version: 0.1.0
+version: 0.1.1
 license: Apache-2.0
 repository-code: "https://github.com/thapliyalatul19/agent-release-witness"
 keywords:
