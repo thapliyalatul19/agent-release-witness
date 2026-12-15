@@ -91,7 +91,7 @@ GrantWitness: refund-agent
 And this is the allowlist audit 1 suggested:
 
 ```yaml
-# Suggested by GrantWitness 0.1.0 from 6 calls in 3 logs.
+# Suggested by GrantWitness 0.1.1 from 6 calls in 3 logs.
 # It grants only what was called. Review it before adopting: a tool the agent
 # needs once a quarter will not be in a week of logs.
 agent: refund-agent

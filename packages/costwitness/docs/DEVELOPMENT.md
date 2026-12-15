@@ -1,6 +1,6 @@
 # Development contract
 
-AgentCostWitness is an offline file comparison CLI, version 0.1.0.
+AgentCostWitness is an offline file comparison CLI, version 0.1.1.
 The only runtime dependency is PyYAML. Python 3.10 is the minimum.
 
 ## Modules
@@ -24,7 +24,7 @@ The only runtime dependency is PyYAML. Python 3.10 is the minimum.
 
 ## Result shape (schema version 1.0)
 
-`tool` is `agentcostwitness`; `tool_version` is `0.1.0`. `verdict` is `PASS`,
+`tool` is `agentcostwitness`; `tool_version` is `0.1.1`. `verdict` is `PASS`,
 `OVER_BUDGET`, or `INCONCLUSIVE`; `exit_code` is 0, 1, or 2.
 
 Each finding has `code`, `severity` (info/warning/error), `task` (label or null),

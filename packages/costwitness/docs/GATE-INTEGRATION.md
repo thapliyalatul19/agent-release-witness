@@ -1,6 +1,6 @@
 # AgentCostWitness result contract for the release gate
 
-Tool identifier: **`agentcostwitness`**. Package version: **0.1.0**.
+Tool identifier: **`agentcostwitness`**. Package version: **0.1.1**.
 Result schema version: **`1.0`**. The name differs from the provisional
 `costwitness` name in the handoff because an unrelated software product uses it.
 

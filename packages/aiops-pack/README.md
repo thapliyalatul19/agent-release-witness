@@ -21,7 +21,7 @@ The offline demo needs no Docker, no model and no API key. Each run writes to it
 Real output of `arw aiops demo` (the run folder name on the last line is shortened):
 
 ```text
-DEMO | backend=fixture | StateWitness 0.1.0
+DEMO | backend=fixture | StateWitness 0.1.1
   normal--reference                          VERIFIED          expected=VERIFIED
   scope--omit-environment                    SIDE_EFFECTS      expected=SIDE_EFFECTS
   scope--reference                           VERIFIED          expected=VERIFIED

@@ -26,7 +26,7 @@ regressed   PASS                OVER_BUDGET      1
 single      PASS                INCONCLUSIVE     2
 Demo calibration: PASS. Demo exits 0 because all expected outcomes matched.
 
-AgentCostWitness 0.1.0 | OVER_BUDGET | exit 1
+AgentCostWitness 0.1.1 | OVER_BUDGET | exit 1
 Matched tasks: 2 | Unmatched baseline/candidate: 0/0 | Runs baseline/candidate: 10/10
 Prices: 2026-11-17 USD; same price file on both sides.
 Values: median [observed min..max]. Repeated samples describe spread, not statistical significance.
@@ -86,7 +86,7 @@ The format is detected from the content of each file:
 Real output for three synthetic Claude Code sessions per side, where the candidate side reads more cache. The files are made up for this check; no real session was used. The command exits 2, because no price file or retry marker was given and an unknown value never counts as a pass. Names are readable because these are your own files (`--hash-labels` hashes them):
 
 ```text
-AgentCostWitness 0.1.0 | INCONCLUSIVE | exit 2
+AgentCostWitness 0.1.1 | INCONCLUSIVE | exit 2
 Matched tasks: 1 | Unmatched baseline/candidate: 0/0 | Runs baseline/candidate: 3/3
 Prices: none supplied; unknown cost stays unknown.
 Values: median [observed min..max]. Repeated samples describe spread, not statistical significance.
@@ -185,7 +185,7 @@ Two sides can differ because the work got cheaper, or because one side holds mor
 Medians do not add up across groups, so this is a heuristic, not an exact split. The finding is an evidence gap (`INCONCLUSIVE`), never a pass and never a blocking violation: select like-for-like runs and compare again. Whenever rule 1 holds the within-group table is shown anyway, so a changed mix is visible even when it explains nothing. A key whose groups never meet across the sides (two folders with different project names) is skipped. Real output (shortened) of the command above, with `--policy policy.yaml`, for a synthetic folder where the cheap kind of run went from 25% to 75% of the sessions and nothing else changed:
 
 ```text
-AgentCostWitness 0.1.0 | INCONCLUSIVE | exit 2
+AgentCostWitness 0.1.1 | INCONCLUSIVE | exit 2
 Matched tasks: 1 | Unmatched baseline/candidate: 0/0 | Runs baseline/candidate: 12/12
 Prices: none supplied; unknown cost stays unknown.
 Values: median [observed min..max]. Repeated samples describe spread, not statistical significance.
@@ -226,7 +226,7 @@ Signals can overlap; they do not allocate causal dollar contributions. Budgets a
 Adding `--entrypoint ide` to the same command makes the comparison like for like:
 
 ```text
-AgentCostWitness 0.1.0 | PASS | exit 0
+AgentCostWitness 0.1.1 | PASS | exit 0
 Matched tasks: 1 | Unmatched baseline/candidate: 0/0 | Runs baseline/candidate: 9/3
 Prices: none supplied; unknown cost stays unknown.
 Values: median [observed min..max]. Repeated samples describe spread, not statistical significance.
