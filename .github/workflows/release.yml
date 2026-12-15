@@ -1,0 +1,120 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
+#
+# Publishes the package to PyPI when a GitHub release is published. No PyPI token is stored anywhere:
+# PyPI trusts this repository, this file name and the "pypi" environment (PyPI "Trusted Publishing").
+# Steps for a release are in RELEASING.md.
+name: release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: >-
+          Type the tag you are publishing, for example v0.1.1. Start this run with "Use workflow from"
+          set to that same tag, not a branch.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build and check the files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse anything that is not a tag
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          TAG: ${{ github.ref_name }}
+          EVENT: ${{ github.event_name }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          set -euo pipefail
+          [ "$REF_TYPE" = "tag" ] || { echo "::error::This run is on '$TAG', which is a $REF_TYPE. Publish only from a tag."; exit 1; }
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$CONFIRM" != "$TAG" ]; then
+            echo "::error::Confirm input '$CONFIRM' does not equal the tag this run started from, '$TAG'."
+            exit 1
+          fi
+          echo "Publishing from tag $TAG"
+
+      - name: Check out the tagged commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the tagged commit is on main
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+            || { echo "::error::Commit $GITHUB_SHA is not on main. Release from main."; exit 1; }
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Build the source archive and the wheel
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet --disable-pip-version-check "build==1.6.1" "twine==7.0.0"
+          python -m build --outdir dist .
+          ls -l dist
+
+      - name: Check the package pages render and the metadata is valid
+        run: python -m twine check --strict dist/*
+
+      - name: Check both files carry the tag's version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: python tools/check_dist_version.py dist "$TAG"
+
+      - name: Smoke-test the built wheel in a clean environment
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/smoke"
+          "$RUNNER_TEMP/smoke/bin/python" -m pip install --quiet --disable-pip-version-check dist/*.whl
+          "$RUNNER_TEMP/smoke/bin/arw" --version
+          # The demo ships inside the wheel and must reach its verdict without network access.
+          "$RUNNER_TEMP/smoke/bin/arw" demo --no-color --out "$RUNNER_TEMP/demo-out" > "$RUNNER_TEMP/demo.txt"
+          grep -q "BLOCKED" "$RUNNER_TEMP/demo.txt"
+
+      - name: Keep the files for the publish job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-package-distributions
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    # The only job that can ask GitHub for an OIDC token. The "pypi" environment holds the approval
+    # step and the tag rule; PyPI is told to accept only this environment name.
+    environment:
+      name: pypi
+      url: https://pypi.org/project/agent-release-witness/
+    permissions:
+      id-token: write
+    steps:
+      - name: Fetch the files the build job checked
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/

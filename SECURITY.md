@@ -11,6 +11,12 @@
 
 A raw trace export from an agent product can carry an account email, account ids and host details. Do not publish raw exports. The evidence in this repository was cleaned by `tools/build_demo_evidence.py`, which replaces ids and stops if a private string is left.
 
-## Reporting a problem
+## Reporting a vulnerability
 
-Open a private security advisory on the GitHub repository, or an issue if the problem holds no sensitive detail. Please include the command you ran and the version (`arw --version`).
+Use GitHub's private vulnerability reporting: open the repository's **Security** tab, choose **Report a vulnerability**, and describe the problem there. Only the maintainer can read it. Please do not open a public issue for a security problem.
+
+Include the command you ran and the version (`arw --version`). A problem that holds no sensitive detail can be a normal issue.
+
+## How releases are published
+
+Releases reach PyPI from a GitHub Actions workflow (`.github/workflows/release.yml`) that uses PyPI Trusted Publishing. No PyPI password or upload token is needed, and none is kept in the repository or in GitHub secrets. The upload job runs only in the `pypi` environment, which needs the maintainer's approval and accepts only `v*` tags. Each release's files carry a PyPI attestation that names the workflow run that built them. The steps are in `RELEASING.md`.
