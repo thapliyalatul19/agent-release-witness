@@ -4,6 +4,8 @@
 
 **Your AI agent says the job is done. Check the evidence before you ship.**
 
+More tools: [Coding Agent Devtools](https://github.com/thapliyalatul19/coding-agent-devtools) — nine developer tools that inspect the coding agent itself: hooks, permissions, skills, plugins, sign-ins and its changes.
+
 - **Catch false success.** An agent can report success while the database is unchanged, or report failure after it changed things. Agent Release Witness reads the real state, not the agent's answer.
 - **Catch release breaks.** See which recorded tool calls a schema change would reject, and which tools your agent holds and never uses.
 - **See what your agents really cost.** Sort failed calls by cause, compare token use between runs, and spot "savings" that are only a change in workload.
