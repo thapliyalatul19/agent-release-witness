@@ -1,9 +1,13 @@
-# 7. GateWitness: may version 2 go out?
+# 7. GateWitness: may the next release go out?
 
-This is the last part. Six checks are in place, and each one left a result file
-behind. It is release day for version 2 of the help-desk assistant. Somebody has
-to read six results, written by six tools and owned by several teams, and say yes
-or no. This part gives that job to a policy file.
+This is the last part. Version 2 went live in part 5, and three days later the
+team found duplicate tickets. The incident showed a gap: nobody had put the
+results of the checks side by side before the release went out.
+
+The team is now preparing the next release, 2.1. Six checks are in place, and
+each one writes a result file. Somebody has to read six results, written by six
+tools and owned by several teams, and say yes or no. This part gives that job
+to a policy file.
 
 ## Why this exists
 
@@ -30,7 +34,7 @@ which nobody mentions, and which therefore looks the same as a pass.
 
 ## The problem
 
-It is Thursday. Version 2 is due out on Friday. Around the table:
+It is Thursday. Release 2.1 is due out on Friday. Around the table:
 
 | Team | What they say |
 |---|---|
@@ -63,20 +67,24 @@ sequenceDiagram
     end
 ```
 
-## The old way and the new way
+## How this compares with existing tools
 
-| | The usual release meeting or pipeline gate | With GateWitness |
+Existing CI systems can already require checks, approvals and exceptions before
+a deployment. GateWitness adds a reader for each of the six result formats and
+judges them under one release policy that is kept in version control.
+
+| | A release meeting, or a gate built from pipeline steps | With GateWitness |
 |---|---|---|
 | Input | reports, tickets, spoken status | the result files the checks wrote |
-| A check that never ran | usually not noticed | `INCOMPLETE`, exit 2 |
-| An accepted risk | a line in the minutes, with no end | a waiver with an owner, a reason and an expiry date |
-| What counts as blocking | decided in the room | written in the policy, under version control |
+| A check that never ran | noticed only if someone wrote a rule for it | `INCOMPLETE`, exit 2 |
+| An accepted risk | an approval or an override, often with no end date | a waiver with an owner, a reason and an expiry date |
+| What counts as blocking | set per step, or decided in the room | written in one policy, under version control |
 | Record of the decision | minutes | `decision.json` with the SHA-256 of every file it read |
 | Stopping the deployment | any pipeline can do this already | gives the pipeline one exit code to act on |
 
-Be fair to the old way: Jenkins, Azure DevOps and GitHub Actions can all stop a
-deployment when a step fails. What they do not have is a reader for each kind of
-agent result, one rule for missing evidence, and waivers that expire.
+Jenkins, Azure DevOps and GitHub Actions can all stop a deployment when a step
+fails. What GateWitness supplies on top is the reader for each kind of agent
+result, one rule for missing evidence, and waivers that expire on their own.
 
 ## The example, run for real
 
@@ -85,6 +93,11 @@ Every earlier part saved its result twice under
 (`broken/`) and once for the repaired one (`fixed/`). All twelve files were
 written by the tools themselves in parts 1 to 6. Four policy files sit next to
 them.
+
+Read the two sets for what they are. They come from scripted agents and, in
+parts 4 and 5, synthetic traces. For this page, release candidate 1 of 2.1 is
+given every failure the guide has met, so that all six checks have something to
+say. A real release candidate would bring its own results.
 
 ```
 cd docs/guide/helpdesk
@@ -95,7 +108,7 @@ The policy, [`gate-rc1.yaml`](helpdesk/gate-rc1.yaml), is one check per kind of
 evidence:
 
 ```yaml
-release: help-desk assistant 2.0 rc1
+release: help-desk assistant 2.1 rc1
 fail_on: high
 checks:
   - id: outcome              # part 1: is the ticket really there?
@@ -119,10 +132,11 @@ checks:
 ```
 
 **Release candidate 1.** Every finding from the six earlier parts, on one screen
-(real output, long lines shortened):
+(real output; long lines shortened, and one finding shown per check where
+there are several):
 
 ```
-GateWitness for help-desk assistant 2.0 rc1: BLOCKED
+GateWitness for help-desk assistant 2.1 rc1: BLOCKED
 13 findings block the release in 6 of 6 checks.
 
   check              status      files  block  waived  noted  evidence
@@ -152,10 +166,12 @@ Exit code 1.
 ```
 
 **Release candidate 2**, after the repairs from each part
-(`arw gate check gate-rc2.yaml --today 2026-12-21`):
+(`arw gate check gate-rc2.yaml --today 2026-12-21`). From here on the output
+is shortened to the headline, the lines that carry the point and the exit code;
+the tool also prints the table of checks each time:
 
 ```
-GateWitness for help-desk assistant 2.0 rc2: PASS
+GateWitness for help-desk assistant 2.1 rc2: PASS
 All 6 checks pass.
 Exit code 0.
 ```
@@ -165,7 +181,7 @@ is the same policy, but the cost result it names was never written. Nothing is
 failing. The answer is still not a pass:
 
 ```
-GateWitness for help-desk assistant 2.0 rc2 (cost check did not run): INCOMPLETE
+GateWitness for help-desk assistant 2.1 rc2 (cost check did not run): INCOMPLETE
 1 of 6 checks lack usable evidence. Nothing blocks, and nothing is proven.
 
 cost: INCOMPLETE
@@ -183,7 +199,7 @@ over-budget cost result and adds:
 waivers:
   - check: cost
     code: BUDGET_EXCEEDED
-    reason: The extra search step cuts repeat tickets; the prompt is trimmed in 2.1.
+    reason: The extra search step cuts repeat tickets; the prompt is trimmed in 2.2.
     owner: support-product-owner
     expires: 2027-01-10
 ```
@@ -191,7 +207,7 @@ waivers:
 On 2026-12-21 the release passes, and the report says who accepted what:
 
 ```
-GateWitness for help-desk assistant 2.0 rc2 (cost accepted for now): PASS
+GateWitness for help-desk assistant 2.1 rc2 (cost accepted for now): PASS
 All 6 checks pass, with 3 findings waived.
 
 Waivers
@@ -201,7 +217,7 @@ Waivers
 Run the same file with `--today 2027-01-11`, and the same release is blocked:
 
 ```
-GateWitness for help-desk assistant 2.0 rc2 (cost accepted for now): BLOCKED
+GateWitness for help-desk assistant 2.1 rc2 (cost accepted for now): BLOCKED
 3 findings block the release in 1 of 6 checks.
 
 Waivers
@@ -209,6 +225,15 @@ Waivers
 
 Exit code 1.
 ```
+
+Look at the count: this one waiver matched three findings. It covers every
+`BUDGET_EXCEEDED` finding in the cost check: the extra search step, and also the
+lost cache reuse and the run that broke the model-call cap. If the owner meant
+to accept only the search step, the waiver is too wide. A `subject` on the
+waiver narrows it to one finding. Read the scope before approving.
+
+When a blocking finding and missing evidence come together, `BLOCKED` wins over
+`INCOMPLETE`.
 
 The reason and the owner in this example are made up for the story. The gate
 records the owner as text and does not check who that is.
@@ -282,6 +307,11 @@ the file's modified time, which a copy or a cache restore can change.
 gate does not check that the person exists or agreed. Keep waivers in a
 protected file so the pull request is the approval.
 
+**Could all six checks pass against different builds?** Yes. Nothing in a
+result file says which build it describes. Tie the evidence to one release
+candidate in the pipeline, and check that tie before the policy is applied. The
+file hashes in the decision do not do this.
+
 **Does it run the checks?** No. It reads what they wrote. If a check is not in
 the pipeline, the gate reports its evidence as missing, which is the point.
 
@@ -296,11 +326,17 @@ verified.
 
 ![The stack after part 7](img/stack-7.svg)
 
-The stack is complete. For one agent and one release, the team can now say:
-the tickets are really there, the upgrade breaks no call the agent makes, the
-agent stays inside its permissions, each task costs what was agreed, the known
-incident does not come back, and the operations agent survives a lost reply.
-And it can say whether all of that was shown for this release, or only assumed.
+The stack is complete. The team now has six pieces of evidence for one release
+decision. In what was tested: the ticket outcomes were right, the recorded
+calls still fit the new ticket tools, the recorded actions stayed inside the
+policy, and the measured cost met the budget. The incident example shows how
+to check for a duplicate write. The operations example shows how to test a
+lost reply before release.
+
+GateWitness puts those results side by side and says what passes, what blocks
+and what is missing. Whether the tested coverage is enough stays the team's
+decision. Three of the eight ticket tools have no recorded call, the incident
+trace is synthetic, and the alert check is about a second agent.
 
 What the whole stack still does not do is in each part's limits. The short
 version: it checks what you point it at, with the evidence you collect. It does
@@ -316,4 +352,6 @@ not find the scenario nobody thought to test.
   [policy reference](../../packages/gatewitness/docs/policy-reference.md),
   [the GitHub Action](../ACTION.md).
 
-Back to the [guide index](README.md).
+---
+
+Previous: [Part 6](06-aiops-pack.md) | [Guide index](README.md)

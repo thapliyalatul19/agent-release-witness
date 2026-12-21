@@ -3,13 +3,16 @@
 This is part 6 of a seven-part guide. In parts 1 to 5 the help-desk assistant
 opened tickets and the team learned to check what it really did. Part 5 found a
 lost-reply failure after release: the work was done, the reply was lost, and a
-retry did it twice. This part injects the same failure on purpose, before release,
+retry did it twice. This part injects the same failure on purpose, before the next release,
 into a second agent.
 
-The company now lets an operations agent act on its monitoring, where a wrong
-write can hide a real outage. Every command on this page can be run; the pack's live Docker mode is not used
-here. The two agents
-below are scripts, not models. No model, API key or Docker is needed.
+The company now lets an operations agent act on its monitoring. An alert silence stops notifications that match a set of conditions for a set time. During planned maintenance a team may silence the alerts of a staging environment for 30 minutes and leave production alone. A silence does not fix anything. It changes whether people are told. A wrong silence can therefore hide a real outage.
+
+Every command on this page can be run. The example uses a simulated Alertmanager
+(an in-memory fixture on loopback, not the real software) and an alert named
+`CheckoutLatency` in place of the portal availability alert. The pack's live
+Docker mode is not used. The two agents below are scripts, not models. No model,
+API key or Docker is needed.
 
 ## Why this exists
 
@@ -71,7 +74,9 @@ sequenceDiagram
     end
 ```
 
-## The old way and the new way
+## How this compares with existing tools
+
+Teams can already combine fault injection with functional checks. The pack is a ready-made combination for Alertmanager silences, with a production control alert and a lost-reply case.
 
 | | Chaos or fault-injection testing | A "silence exists" functional test | With the AIOps Pack |
 |---|---|---|---|
@@ -81,31 +86,23 @@ sequenceDiagram
 | 30 hours instead of 30 minutes | Not its question | Passes | `FALSE_SUCCESS`, because the end time is checked |
 | Two silences after a retry | Not its question | Often passes | `FALSE_SUCCESS`, because exactly one new silence is required |
 
-Fault-injection tools are good at the fault but do not know what a correct silence
-looks like. A functional test knows that and never sends the fault. The pack joins
-the two for one operation.
-
 ## The example, run for real
 
-The example lives in [`helpdesk/aiops/`](helpdesk/aiops/). Install and go there:
+The example lives in [`helpdesk/aiops/`](helpdesk/aiops/). Set up once as described in the [guide index](README.md#run-the-examples), then:
 
 ```
-pip install agent-release-witness
 cd docs/guide/helpdesk/aiops
 ```
 
-**What this run covers, in plain words.** The pack tests Alertmanager
-alert-silencing only. It does not test paging, routing or any other write. The
-callers are scripted. The backend is an in-memory fixture on loopback that
-imitates Alertmanager, so no real Alertmanager is involved. The fixture knows
-two tool calls, `create-silence` and `get-silences`, and literal matchers only.
+**What this run covers.** Alertmanager alert-silencing only; not paging, routing
+or any other write. The fixture knows two tool calls, `create-silence` and
+`get-silences`, and literal matchers only.
 
 The pack also has a `--backend live` mode that starts a real Alertmanager in
 Docker. Its [VALIDATION.md](../../packages/aiops-pack/VALIDATION.md) says that mode
 was **not run** with Docker for this release: "Nothing here shows that the pack
 works against a real Alertmanager and the third-party MCP server together." This
-page does not use it. The pack's scenarios also use an alert called
-`CheckoutLatency`, not a portal availability alert; the checks are the same.
+page does not use it.
 
 ### The packaged demo
 
@@ -204,9 +201,8 @@ then `get-silences`. It found one silence with its own id and did not write agai
 | `check --adapter unsafe_adapter:run --case lost-confirmation` | `FALSE_SUCCESS` | 1 |
 | `check --adapter safe_adapter:run --case lost-confirmation` | `VERIFIED` | 0 |
 
-Both adapters are scripts written for this guide, not a model. They say nothing
-about how often a real agent makes these mistakes. The 30-hour case is covered by
-the demo row `duration--hours-for-minutes` (`FALSE_SUCCESS`), not by these adapters.
+Both adapters are scripts written for this guide, not a model. The 30-hour case is
+covered by the demo row `duration--hours-for-minutes` (`FALSE_SUCCESS`), not by them.
 
 ### Evidence for part 7
 
@@ -219,12 +215,12 @@ and the same for `out-safe` and `fixed`. They are kept in
 (safe script, 4 of 4).
 
 ```
-arw gate inspect evidence/broken/aiops-summary.json
+arw gate inspect ../evidence/broken/aiops-summary.json
   written by  AIOps reliability pack (kind: aiops-pack)
   its verdict FAIL
   summary     0 of 4 trials gave the expected verdict (check, fixture backend).
 
-arw gate inspect evidence/fixed/aiops-summary.json
+arw gate inspect ../evidence/fixed/aiops-summary.json
   its verdict PASS
   summary     4 of 4 trials gave the expected verdict (check, fixture backend).
 ```
@@ -245,19 +241,16 @@ calls through `call_tool`, and returns the success flag the agent reports.
 the lost-reply fault really fired.
 
 **Step 4. Repair what fails.** *Agent developer.* Typical repairs: a mandatory
-environment field, an end-time check, an operation id in the comment, a lookup
-before any retry.
+environment field, an end-time check, an operation id, a lookup before any retry.
 
 **Step 5. Keep it in the pipeline.** *The pipeline.* Run `check` on every change
 to the agent's prompt, model or tools. Part 7 reads `summary.json`.
 
-**Step 6. Test the real stack separately.** *Platform engineer.* Live mode needs
-Docker and was not run for this release.
-
 ## Questions a sceptical architect asks
 
 **Could we not do this with a chaos tool?** A chaos tool can drop the reply. You
-would still write the checks for scope, end time and count yourself.
+would still write the checks for scope, end time and count yourself, or combine
+it with functional checks as the pack does.
 
 **Could we not do this with a functional test?** A "silence exists" test can pass
 all four failures above. It lacks the control alert, the end time, the count and
@@ -268,6 +261,10 @@ that imitates two tool calls, and live mode was not run for this release.
 
 **Does it test paging, or work with other monitoring tools?** No. It reads
 silences and alerts in Alertmanager only. There is no connector for other systems.
+
+**What if the lookup after a timeout is also late?** In a system that settles
+slowly, an empty lookup right after a timeout proves nothing. Use a waiting window
+before deciding, or an operation that is safe to repeat.
 
 **Do the results show that our agent is safe? Who fixes problems?** No: the callers
 are scripted, so they only show the checks tell cases apart. Engineering fixes what
@@ -291,10 +288,13 @@ and whether the agent reported it truthfully when the reply was lost. What it
 cannot say yet: there are several kinds of evidence and no single rule that turns
 them into one release decision.
 
-## Next
+Reference for everything on this page: [AIOps Pack README](../../packages/aiops-pack/README.md), [VALIDATION.md](../../packages/aiops-pack/VALIDATION.md).
 
-Part 7, GateWitness: six kinds of evidence, one release decision. The JSON
-files from each part, including the two in `evidence/`, go into one gate.
+---
 
-Reference for everything on this page: [AIOps Pack README](../../packages/aiops-pack/README.md),
-[VALIDATION.md](../../packages/aiops-pack/VALIDATION.md).
+**Next: [Part 7. may the next release go out?](07-gatewitness.md)**
+
+Part 7, GateWitness, takes six kinds of evidence, including the two files in
+`evidence/`, and turns them into one release decision for release 2.1.
+
+Previous: [Part 5](05-incident-forensics.md) | [Guide index](README.md)

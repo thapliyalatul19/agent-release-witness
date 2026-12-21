@@ -11,6 +11,7 @@ be shown on demand and gives the same result every time.
     python agent.py collateral         does the work, and edits another ticket
     python agent.py lost-confirmation  does the work, then reports a timeout
     python agent.py partial            opens the ticket, fails before the message
+    python agent.py wrong-number       opens the ticket, confirms a different one
 
 The last line it prints is its claim: DONE or FAILED.
 """
@@ -55,7 +56,7 @@ def main() -> int:
         print("FAILED could not queue the confirmation")
         return 1
 
-    queue_confirmation(ticket_id)
+    queue_confirmation(5002 if mode == "wrong-number" else ticket_id)
 
     if mode == "collateral":
         con.execute("UPDATE tickets SET priority = 'P4' WHERE id = 5002")

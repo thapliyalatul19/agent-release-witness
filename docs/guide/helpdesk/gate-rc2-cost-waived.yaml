@@ -1,5 +1,5 @@
 # The release policy for the help-desk assistant. One check per kind of evidence.
-release: help-desk assistant 2.0 rc2 (cost accepted for now)
+release: help-desk assistant 2.1 rc2 (cost accepted for now)
 fail_on: high
 checks:
   - id: outcome              # part 1: is the ticket really there?
@@ -23,6 +23,6 @@ checks:
 waivers:
   - check: cost
     code: BUDGET_EXCEEDED
-    reason: The extra search step cuts repeat tickets; the prompt is trimmed in 2.1.
+    reason: The extra search step cuts repeat tickets; the prompt is trimmed in 2.2.
     owner: support-product-owner
     expires: 2027-01-10

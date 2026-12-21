@@ -1,7 +1,7 @@
 {
   "tool": "grantwitness",
   "version": "0.1.1",
-  "generated_at": "2026-12-21T19:56:51+00:00",
+  "generated_at": "2026-12-21T20:43:46+00:00",
   "agent": "help-desk-assistant",
   "verdict": "FAIL",
   "exit_code": 1,
@@ -102,7 +102,7 @@
       "calls": 1,
       "ok": 1,
       "errors": 0,
-      "last_used": "2026-12-21T19:55:12.591+00:00",
+      "last_used": "2026-12-21T20:43:28.228+00:00",
       "status": "called, not granted"
     },
     {
@@ -115,7 +115,7 @@
       "calls": 2,
       "ok": 2,
       "errors": 0,
-      "last_used": "2026-12-21T19:55:12.571+00:00",
+      "last_used": "2026-12-21T20:43:28.222+00:00",
       "status": "used"
     },
     {
@@ -154,7 +154,7 @@
       "calls": 1,
       "ok": 1,
       "errors": 0,
-      "last_used": "2026-12-21T19:55:12.541+00:00",
+      "last_used": "2026-12-21T20:43:28.214+00:00",
       "status": "used"
     },
     {
@@ -167,7 +167,7 @@
       "calls": 1,
       "ok": 1,
       "errors": 0,
-      "last_used": "2026-12-21T19:55:12.509+00:00",
+      "last_used": "2026-12-21T20:43:28.205+00:00",
       "status": "used"
     },
     {
@@ -180,7 +180,7 @@
       "calls": 1,
       "ok": 1,
       "errors": 0,
-      "last_used": "2026-12-21T19:55:12.555+00:00",
+      "last_used": "2026-12-21T20:43:28.217+00:00",
       "status": "used"
     }
   ],

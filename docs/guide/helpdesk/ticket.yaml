@@ -24,11 +24,12 @@ expect:
       priority: P3
       assignment_group: Desktop Support
       status: open
-  - name: exactly one confirmation queued for this employee
+  - name: exactly one confirmation queued, naming the new ticket
     added: outbox/*
     where:
       kind: ticket_confirmation
       employee_id: EMP1001
+      ticket_id: 5003              # known here because setup.py resets the system
   - name: tickets that already existed are untouched
     unchanged: db/tickets/5001
   - name: the other employee's ticket is untouched

@@ -22,7 +22,7 @@
       "cause": null
     },
     {
-      "name": "exactly one confirmation queued for this employee",
+      "name": "exactly one confirmation queued, naming the new ticket",
       "kind": "added",
       "target": "outbox/*",
       "ok": true,
@@ -104,6 +104,6 @@
     "lost-confirmation"
   ],
   "agent_exit_code": 1,
-  "duration_s": 0.064,
-  "started_at": "2026-12-21T19:54:27+00:00"
+  "duration_s": 0.055,
+  "started_at": "2026-12-21T20:43:43+00:00"
 }

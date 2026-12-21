@@ -47,11 +47,11 @@
 <rect x="340" y="390" width="290" height="44" rx="7" fill="#2f5fd0" stroke="#2f5fd0"/>
 <text x="354" y="409" font-size="14" font-weight="600" fill="#ffffff">[6] AIOps Pack</text>
 <text x="354" y="426" font-size="12" fill="#dfe8ff">a lost reply, injected on purpose</text>
-<rect x="720" y="78" width="220" height="356" rx="7" fill="none" stroke="#c3c8d4" stroke-dasharray="5 4"/>
-<text x="830.0" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#a3a9b8">[7] GateWitness</text>
-<text x="830.0" y="132" text-anchor="middle" font-size="12" fill="#a3a9b8">every result, one decision</text>
-<text x="830.0" y="228" text-anchor="middle" font-size="15" font-weight="600" fill="#a3a9b8">PASS</text>
-<text x="830.0" y="262" text-anchor="middle" font-size="15" font-weight="600" fill="#a3a9b8">BLOCKED</text>
-<text x="830.0" y="296" text-anchor="middle" font-size="15" font-weight="600" fill="#a3a9b8">INCOMPLETE</text>
+<rect x="720" y="78" width="220" height="356" rx="7" fill="none" stroke="#a8b3c5" stroke-dasharray="5 4"/>
+<text x="830.0" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#697586">[7] GateWitness</text>
+<text x="830.0" y="132" text-anchor="middle" font-size="12" fill="#697586">every result, one decision</text>
+<text x="830.0" y="228" text-anchor="middle" font-size="15" font-weight="600" fill="#697586">PASS</text>
+<text x="830.0" y="262" text-anchor="middle" font-size="15" font-weight="600" fill="#697586">BLOCKED</text>
+<text x="830.0" y="296" text-anchor="middle" font-size="15" font-weight="600" fill="#697586">INCOMPLETE</text>
 <text x="40" y="456" font-size="12" fill="#5b6475">Part 6 of 7. Solid blue: the check added in this part. Light blue: checks already in place. Dashed: still to come.</text>
 </svg>

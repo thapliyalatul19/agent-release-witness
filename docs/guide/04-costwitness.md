@@ -7,20 +7,20 @@ for an existing ticket before opening a new one". With the repairs from parts 1
 to 3 in, every check so far passes.
 This part asks a question none of them asks: does the same work now cost more?
 
-Everything on this page can be run. The traces are **synthetic**: a small
-Python script writes them with a fixed seed, no model and no API key are
-involved, and the prices are **fictional**. A real team exports traces from its
-own telemetry and uses the rates of its own contract.
+Everything here can be run. The traces are **synthetic**: a small Python script
+writes them with a fixed seed, no model or API key is involved, and the prices
+are **fictional**. A real team exports traces from its own telemetry and uses
+the rates of its own contract.
 
 ## Why this exists
 
 An agent's cost is set by things a functional test never looks at: how many
 model calls it makes, how much text goes into each call, and whether the
 provider can reuse a cached part of the prompt. A change to a prompt or a tool
-can move all three while every answer stays correct. Dashboards and invoices
-show spend for the whole system, so a rise in one task is mixed with all the
-others and appears weeks later. Tracing tools show the numbers per call, but
-leave the comparison, the prices and the limits to whoever reads them.
+can move all three while every answer stays correct. Invoices and
+dashboards show spend for the whole system, so a rise in one task is mixed with
+all the others. Tracing tools show the numbers per call, but leave the
+comparison, the prices and the limits to whoever reads them.
 
 **The thinking behind it.**
 
@@ -30,8 +30,8 @@ leave the comparison, the prices and the limits to whoever reads them.
 2. **Use one price file for both sides.** The report records its date, currency
    and hash. A change in rates is then never mixed into a change in behaviour.
 3. **Too little evidence is "inconclusive", never a pass.** With fewer runs than
-   the policy asks for, or an unknown price, the tool exits 2 and does not
-   treat the missing number as zero.
+   the policy asks for, or an unknown price, the tool cannot pass, and it does
+   not treat the missing number as zero.
 
 ## The problem
 
@@ -59,43 +59,47 @@ sequenceDiagram
     T-->>A: ticket 5003
     A-->>E: Done
     E->>A: Open a ticket again on version 2
-    A->>T: V2 search_knowledge and get_ticket first
+    A->>T: V2 search_knowledge and get_ticket for the known ticket
     T-->>A: long results go back into the prompt
     A->>T: V2 create_ticket (5 model calls, 4 tool calls in all)
     A-->>E: Done
 ```
 
+For this synthetic example, assume the employee's existing ticket number is
+known from the conversation. Version 2 fetches that ticket and searches the
+knowledge base before opening another one. A real assistant would need a search
+tool to find tickets whose numbers it does not know.
+
 **The answer can be right and the price still wrong.** CostWitness reads the
 traces of two versions, prices them with a dated price file, and compares each
 task against a budget.
 
-## The old way and the new way
+## How this compares with existing tools
 
-| | The usual way | With CostWitness |
+Tracing platforms can show cost, token use and cache behaviour during
+development. CostWitness applies one price list and one budget policy to two
+sets of per-task runs and returns a verdict a pipeline can act on.
+
+| | Tracing and cost dashboards | With CostWitness |
 |---|---|---|
-| Where cost shows up | the provider's invoice or dashboard, weeks later | in the release check, before release |
-| What is compared | a monthly total, mixed over all tasks | the same task id on both versions, run by run |
-| A lost prompt cache | visible only in the cache lines of the invoice | `CACHE_HIT_LOSS`, with the cache-read share per task |
-| Budget | an alert on monthly spend | a per-task limit in a file, with an exit code |
-| Few runs | one run is shown as if it were a result | `INCONCLUSIVE` until the policy's minimum number of runs exists |
-
-Observability tools already show tokens and spend per call. A release needs a
-comparison fixed in advance: same tasks, same prices, same limits.
+| What is shown | tokens, cost and cache use per call, trace or day | the same figures per task, for two versions side by side |
+| What is compared | whatever the reader selects | the same task id on both versions, run by run |
+| A lost prompt cache | visible if someone opens the cache figures | `CACHE_HIT_LOSS`, with the cache-read share per task |
+| Budget | an alert on spend, if one is set up | a per-task limit in a file, with an exit code |
+| Few runs | one run can be read as a result | `INCONCLUSIVE` until the policy's minimum number of runs exists |
 
 ## The example, run for real
 
+Set up once as described in the [guide index](README.md#run-the-examples), then:
+
 ```
-pip install agent-release-witness
 cd docs/guide/helpdesk/cost
 ```
 
 | File | What it is |
 |---|---|
 | [`make_traces.py`](helpdesk/cost/make_traces.py) | Writes the synthetic traces. Seed fixed; running it twice gives the same bytes. |
-| [`traces/baseline.json`](helpdesk/cost/traces/baseline.json) | Version 1: 8 runs of each task. |
-| [`traces/candidate.json`](helpdesk/cost/traces/candidate.json) | Version 2: 8 runs of each task. |
-| [`traces/repaired.json`](helpdesk/cost/traces/repaired.json) | Version 2 after a repair: 8 runs of each task. |
-| [`traces/candidate-few.json`](helpdesk/cost/traces/candidate-few.json) | Version 2 again, but only 2 runs of each task. |
+| [`traces/`](helpdesk/cost/traces/) | `baseline.json` (version 1), `candidate.json` (version 2), `repaired.json` (version 2 after a repair): 8 runs of each task each. `candidate-few.json`: version 2 with 2 runs of each task. |
 | [`prices.yaml`](helpdesk/cost/prices.yaml) | Fictional price per million tokens, dated. |
 | [`policy.yaml`](helpdesk/cost/policy.yaml) | The budget. |
 
@@ -104,10 +108,10 @@ The traces are OpenTelemetry JSON. One trace is one run. The root span carries
 counts (`gen_ai.usage.*`); each tool call is an `execute_tool` span.
 
 In these made-up traces `open-ticket` goes from 3 to 5 model calls, and
-`check-ticket` keeps 2 calls but loses its cached 3,600 input tokens. The repaired
-version has neither change. The budget says: a task's median cost may rise by at most 15%, no single
-candidate run may make more than 5 model calls, and a verdict needs at least 5
-runs per task:
+`check-ticket` keeps 2 calls but loses its cached 3,600 input tokens. The
+repaired version has neither change. The budget: a task's median cost may rise
+by at most 15%, no candidate run may make more than 5 model calls, and a verdict
+needs at least 5 runs per task:
 
 ```yaml
 minimum_samples: 5
@@ -151,12 +155,10 @@ Findings:
 
 Read it per task. `open-ticket` costs 189.2% more per run, because it makes 5
 calls where it made 3 and each call carries more input. One of its eight runs
-made 6 calls, which is why the cap of 5 also fired: the cap looks at the
-largest run, so one bad run cannot hide behind a good median. `check-ticket`
-costs 241.0% more with the same number of calls. The only change is the cache
-reading, from 89.31% of the input to 0.00%. This is the case a token total
-misses. These are numbers from made-up traces and made-up prices, not a
-prediction for any real system.
+made 6 calls, so the cap of 5 also fired: the cap looks at the largest run. `check-ticket`
+costs 241.0% more although it makes the same number of model calls and uses
+about the same number of tokens. What changed is the cached share of the input,
+from 89.31% to 0.00%. This is the case a token total misses. These are made-up traces and prices, not a prediction.
 
 **Version 1 against the repaired version 2.** The same command with
 `traces/repaired.json`, `--out out-fixed`, exits 0:
@@ -197,22 +199,23 @@ Findings:
 
 The increase is large, and the tool still refuses to rule on it: neither
 "pass" nor "over budget". Exit 2 is not success, so a pipeline that treats it
-as a pass has a bug.
+as a pass has a bug. Missing prices or too few samples prevent a pass. If
+another measure already shows a budget violation, the result is OVER_BUDGET
+(exit 1). Otherwise it is INCONCLUSIVE (exit 2).
 
-Each run also wrote `result.json` and a standalone `report.html` to the `--out`
-folder. The two `result.json` files are saved for part 7 as
-[`evidence/broken/costwitness-compare.json`](helpdesk/evidence/broken/costwitness-compare.json)
-and
-[`evidence/fixed/costwitness-compare.json`](helpdesk/evidence/fixed/costwitness-compare.json).
-`arw gate inspect` recognises both as a witness result: the first as
-`its verdict OVER_BUDGET`, three high findings (two `BUDGET_EXCEEDED` on
-`open-ticket` and `check-ticket`, one cap), the second as `its verdict PASS`
-with only info findings.
+Each run wrote `result.json` and a standalone `report.html` to `--out`. The two
+`result.json` files are kept for part 7, copied by hand
+(`cp out-broken/result.json ../evidence/broken/costwitness-compare.json`, and the
+same for `out-fixed` and `fixed`), as
+[`evidence/broken/`](helpdesk/evidence/broken/costwitness-compare.json) and
+[`evidence/fixed/`](helpdesk/evidence/fixed/costwitness-compare.json).
+`arw gate inspect ../evidence/broken/costwitness-compare.json` (and the same for
+`fixed`) reads both as a witness result: `its verdict OVER_BUDGET`
+with three high findings, and `its verdict PASS` with info findings only.
 
 The repository's recorded result: one sentence added to a prompt raised median
-input tokens by 77.7% while every functional check still passed
-([What the recorded runs show](../../README.md#what-the-recorded-runs-show)).
-It is one experiment, not a forecast for your agent.
+input tokens by 77.7% while every functional check still passed, in one
+experiment ([What the recorded runs show](../../README.md#what-the-recorded-runs-show)).
 
 ## How a team puts it to work
 
@@ -220,34 +223,28 @@ It is one experiment, not a forecast for your agent.
 lead.* Start with the tasks that run most or cost most. The id must mean the
 same work on both versions.
 
-**Step 2. Export traces from your telemetry.** *Platform engineer.* The agent
-writes OpenTelemetry spans with token counts and the task id on the root span.
-`--task-attribute` names a task field you already have. Nothing is guessed from
-the prompt.
+**Step 2. Export traces and record both versions.** *Platform and QA automation
+engineers.* The agent writes OpenTelemetry spans with token counts and the task
+id on the root span (`--task-attribute` names a field you already have). Run
+each version on the same requests, several times, with the same test data and
+model settings.
 
-**Step 3. Record a baseline and a candidate.** *QA automation engineer.* Run
-each version on the same fixed requests, several times each, with the same test
-data, knowledge-base content and model settings. Each run gets a fresh trace id.
+**Step 3. Put the prices in a file.** *FinOps or the commercial owner.* Rates
+per million tokens, a date and a currency, one file for both sides. An unknown
+rate leaves the money unknown; it is never treated as zero.
 
-**Step 4. Put the prices in a file.** *FinOps or the commercial owner.* Rates
-per million tokens, a date and a currency, one file for both sides. The tool has
-no price table of its own, and an unknown rate leaves the money unknown; it is
-never treated as zero.
-
-**Step 5. Write the budget.** *Product owner, FinOps and architect.* A maximum
+**Step 4. Write the budget.** *Product owner, FinOps and architect.* A maximum
 rise per task, optional caps, and the minimum number of runs. Decide it before
 the comparison, not after.
 
-**Step 6. Compare and keep the result.** *The pipeline.* `arw cost compare`
+**Step 5. Compare and keep the result.** *The pipeline.* `arw cost compare`
 exits 0, 1 or 2 and writes `result.json` and `report.html`. Exit 64 means bad input.
 
-**Step 7. Read the findings, then decide.** *Engineering lead and product
+**Step 6. Read the findings, then decide.** *Engineering lead and product
 owner.* A finding says what changed (calls, prompt size, cache share), not why;
 an engineer opens the traces for the cause. Sometimes the extra cost is the
 point, as with the duplicate check.
 
-Where it fits: set the budget when the feature is planned; run it in regression
-testing for any change to prompt, tools or model.
 
 ## Questions a sceptical architect asks
 
@@ -256,19 +253,21 @@ shows tokens and spend per call or per day. It does not by itself compare two
 versions for the same task, apply a fixed budget and fail a pipeline. If you
 already export traces, this tool only adds that comparison step.
 
-**Are the dollar amounts real?** No. They are an estimate of text-token cost at
-the rates you supply, not an invoice. Use the percentages and call counts first.
+**Are the dollar amounts real?** No. They estimate text-token cost at the rates
+you supply, not an invoice. Use the percentages and call counts first.
 
-**How many runs do we need?** The policy sets a minimum, and the tool will not
-pass or fail a task with fewer. The statistics are descriptive (medians and
-ranges); there is no significance test.
+**How many runs do we need?** The policy sets a minimum. The statistics are
+descriptive (medians and ranges); there is no significance test.
 
 **Can a change in the mix of runs fool us?** Yes. The repository records a 19.6%
 drop in session-start cost on its author's own sessions that was almost entirely
 a change in how sessions were started
 ([What it found on a real setup](../../README.md#what-it-found-on-a-real-setup)).
-Compare like with like. Agent transcripts get a `MIX_SHIFT` finding; for traces
-the safeguard is the stable task id and the same test set on both sides.
+Compare like with like: a stable task id and the same test set on both sides.
+
+**Could a cheaper agent simply be doing less work?** Yes. Confirm the task
+outcome is the same (part 1's check) before reading a lower cost as an
+improvement.
 
 **Does a PASS mean the agent is correct?** No. It means the budget was met with
 enough runs. Correctness is the job of parts 1 to 3.
@@ -276,9 +275,9 @@ enough runs. Correctness is the job of parts 1 to 3.
 ## Limits
 
 The full list is in the [CostWitness README](../../packages/costwitness/README.md#privacy-and-limits).
-The three that matter most for a first trial: it judges only the traces it is
-given, money is a fixed-rate estimate of text tokens and not an invoice, and it
-does not decide whether two tasks with one id are really the same work.
+The three that matter most: it judges only the traces it is given, money is a
+fixed-rate estimate and not an invoice, and it cannot tell whether two tasks
+with one id are really the same work.
 
 ## The stack so far
 
@@ -291,11 +290,14 @@ answer. It could not say that before the invoice.
 What it cannot say yet: what to do when something goes wrong after release
 despite all of this: [5] Incident Forensics.
 
-## Next
-
-Part 5, Incident Forensics. Three days after the release, employees report
-duplicate tickets. Every check passed, and the cost was within budget. Where do
-you look first?
-
 Reference for everything on this page: [CostWitness README](../../packages/costwitness/README.md),
 [gate integration note](../../packages/costwitness/docs/GATE-INTEGRATION.md).
+
+---
+
+**Next: [Part 5. which part of the system made the second ticket?](05-incident-forensics.md)**
+
+Three days after the release, employees report duplicate tickets, though every
+check passed. Where do you look first?
+
+Previous: [Part 3](03-grantwitness.md) | [Guide index](README.md)

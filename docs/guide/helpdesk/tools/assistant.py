@@ -52,7 +52,9 @@ async def main(mode: str, command: list[str]) -> None:
             for said, tool, arguments in script(mode):
                 result = await session.call_tool(tool, arguments)
                 text = result.content[0].text if result.content else ""
-                print(f"{said}\n  -> {tool}: {'ERROR ' if result.isError else ''}{text[:90]}")
+                # The MCP SDK renamed this field: isError before 2.0, is_error from 2.0 on.
+                failed = getattr(result, "is_error", getattr(result, "isError", False))
+                print(f"{said}\n  -> {tool}: {'ERROR ' if failed else ''}{text[:90]}")
 
 
 if __name__ == "__main__":

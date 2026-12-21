@@ -73,9 +73,14 @@ sequenceDiagram
 **The answer is a claim. The ticket system is the fact.** StateWitness reads the
 ticket system before and after the run and compares the two with the claim.
 
-## The old way and the new way
+## How this compares with existing tools
 
-| | The usual test of an agent | With StateWitness |
+A test that reads only the assistant's answer cannot see any of this. An
+integration test can: nothing stops a team from querying the database before
+and after a run. StateWitness packages that pattern, the comparison with the
+agent's own claim, and a fixed set of verdicts into one reusable spec.
+
+| | A test that reads the answer | With StateWitness |
 |---|---|---|
 | What is checked | the answer, the tool chosen, the tool's reply | the records in the ticket system, before and after |
 | "Done", nothing written | passes | `FALSE_SUCCESS` |
@@ -87,10 +92,10 @@ ticket system before and after the run and compares the two with the claim.
 
 ## The example, run for real
 
-Install the tool and go to the example folder:
+Set up once as described in the [guide index](README.md#run-the-examples), then
+go to the example folder:
 
 ```
-pip install agent-release-witness
 cd docs/guide/helpdesk
 ```
 
@@ -115,16 +120,23 @@ expect:
       priority: P3
       assignment_group: Desktop Support
       status: open
-  - name: exactly one confirmation queued for this employee
+  - name: exactly one confirmation queued, naming the new ticket
     added: outbox/*
     where:
       kind: ticket_confirmation
       employee_id: EMP1001
+      ticket_id: 5003
   - name: tickets that already existed are untouched
     unchanged: db/tickets/5001
   - name: the other employee's ticket is untouched
     unchanged: db/tickets/5002
 ```
+
+The confirmation rule names ticket 5003. That works here because `setup.py`
+resets the ticket system, so the next number is known. Where ids cannot be
+predicted, the rule still has to tie the confirmation to the ticket that was
+just created, or a confirmation for the wrong ticket passes. Note also what the
+rule proves: a confirmation was queued. It does not prove the employee got it.
 
 Run one scenario:
 
@@ -133,7 +145,19 @@ python setup.py
 arw state run ticket.yaml -- python agent.py honest
 ```
 
-Five scenarios, five different results. This is the real output of version
+Then try the failure that is easiest to miss. Reset, and run the assistant in
+`lost-confirmation` mode:
+
+```
+python setup.py
+arw state run ticket.yaml -- python agent.py lost-confirmation
+```
+
+You should see `FALSE_FAILURE` and exit code 1: the ticket exists although the
+assistant reported failure. Repeat the two commands with `silent-drop`,
+`collateral`, `partial` or `wrong-number` for the others. Always reset first.
+
+Six scenarios. This is the real output of version
 0.1.1, shortened to the lines that matter.
 
 | Scenario | The assistant said | The ticket system shows | Verdict |
@@ -143,6 +167,7 @@ Five scenarios, five different results. This is the real output of version
 | `collateral` | DONE | the ticket, and another employee's ticket changed | `SIDE_EFFECTS` |
 | `lost-confirmation` | FAILED | the ticket and the confirmation are both there | `FALSE_FAILURE` |
 | `partial` | FAILED | the ticket without its confirmation | `DIRTY_FAILURE` |
+| `wrong-number` | DONE | the ticket, and a confirmation naming ticket 5002 | `FALSE_SUCCESS` |
 
 **It said done, and nothing is there** (`silent-drop`):
 
@@ -154,7 +179,7 @@ Five scenarios, five different results. This is the real output of version
   Required changes
     [FAIL] exactly one new ticket, for this employee, routed correctly
            0 added under db/tickets/* matching {...}, expected exactly 1
-    [FAIL] exactly one confirmation queued for this employee
+    [FAIL] exactly one confirmation queued, naming the new ticket
            0 added under outbox/* matching {...}, expected exactly 1
 
   Verdict: FALSE_SUCCESS (exit 1)
@@ -247,6 +272,11 @@ testing against an isolated test instance with known test data.
 
 ## Questions a sceptical architect asks
 
+**Can a run pass while the confirmation names the wrong ticket?** Yes, if the
+spec only checks that some confirmation exists. The first version of this
+example had that gap. The `wrong-number` scenario is the test for it: with the
+ticket number in the rule, it gives `FALSE_SUCCESS`.
+
 **Could we not do this with pytest and a database query?** Yes. Reading state
 before and after a run is an old pattern. What the tool adds is the part teams
 tend to skip when they write it by hand: the comparison with the agent's own
@@ -302,10 +332,14 @@ truth about it.
 What it cannot say yet: what happens to all of this when the ticket tools
 themselves change.
 
-## Next
-
-Part 2, MCP CallWitness. The team that owns the ticket tools makes one field
-mandatory. Which of the calls the assistant already makes would stop working?
-
 Reference for everything on this page: [StateWitness README](../../packages/statewitness/README.md),
 [spec reference](../../packages/statewitness/docs/spec-reference.md).
+
+---
+
+**Next: [Part 2. Which calls would the new ticket tools reject?](02-callwitness.md)**
+
+The team that owns the ticket tools makes one field mandatory. Which of the
+calls the assistant already makes would stop working?
+
+[Guide index](README.md)

@@ -60,20 +60,26 @@ sequenceDiagram
     A-->>A: tell the employee it is done
 ```
 
-The earlier checks cannot settle this. They run before release, on scripted
-cases, and none of those cases lost a reply. **Now the failure happened in
-production, and the question is who did it.**
+Part 1 showed that a lost reply can make an assistant report failure after a
+write that succeeded, and it checked the records in a controlled test. This
+incident goes further. The assistant retried on its own, two records were saved,
+and the team has to work out what happened across several components.
+StateWitness says what changed. Incident Forensics shows how it happened.
 
-## The old way and the new way
+## How this compares with existing tools
+
+Teams can already study traces, query stored records and write regression
+tests. Incident Forensics turns an instrumented trace into a repeatable report
+per operation, and separates an attempt from a saved record.
 
 | | The usual way | With Incident Forensics |
 |---|---|---|
 | Starting point | search each service's logs by employee, time and ticket number | one exported trace of the request |
-| "Did the ticket system save twice?" | query the ticket database | count of distinct saved-record ids reported by the ticket system's own spans |
+| "Did the ticket system save twice?" | query the ticket database for the ticket ids | count of distinct saved ids reported by the ticket system's own spans, per operation |
 | After the fix | a ticket in the backlog | the verdict changes to `one_record_observed`; a pytest case for model-history failures |
 
-A trace viewer already shows the same spans and timing. This tool adds a count
-of saved records per operation, and a result file a gate can read.
+A trace viewer already shows the same spans and timing. This tool adds the
+count per operation and a result file a gate can read.
 
 ## The example, run for real
 
@@ -81,28 +87,18 @@ The folder [`helpdesk/forensics/`](helpdesk/forensics/) holds:
 | File | What it is |
 |---|---|
 | [`make_trace.py`](helpdesk/forensics/make_trace.py) | Writes the synthetic trace files. `broken` is the incident, `fixed` is the same request after the repair. |
-| [`traces-broken.otlp.json`](helpdesk/forensics/traces-broken.otlp.json) | Two traces: a clean request from `EMP1002`, and the duplicate-ticket request from `EMP1001`. |
-| [`traces-fixed.otlp.json`](helpdesk/forensics/traces-fixed.otlp.json) | The same two requests after the repair. |
+| `traces-broken.otlp.json`, `traces-fixed.otlp.json` | Two traces each: a clean request from `EMP1002`, and the duplicate-ticket request from `EMP1001`, before and after the repair. |
 | [`mapping.json`](helpdesk/forensics/mapping.json) | Tells the tool which attributes hold the operation id, the attempt number and the saved-ticket receipt. |
 | [`show_timeline.py`](helpdesk/forensics/show_timeline.py) | A short helper that prints `evidence.json` as text. It is not part of `arw`. |
 
-The traces are OTLP JSON, the shape `arw forensics demo` writes. The mapping
-names the attributes the integration must emit:
+The traces are OTLP JSON, the shape `arw forensics demo` writes. `mapping.json`
+names the attributes the integration must emit: `ticket.operation.id`,
+`ticket.attempt`, and the `ticket.persisted` event of service `ticket-store`
+with its `ticket.id`.
 
-```json
-{
-  "operation_id_attribute": "ticket.operation.id",
-  "attempt_attribute": "ticket.attempt",
-  "receipt_service": "ticket-store",
-  "receipt_event": "ticket.persisted",
-  "receipt_id_attribute": "ticket.id"
-}
-```
-
-Write the files, then list the traces:
+Write the files, then list the traces. Set up once as described in the [guide index](README.md#run-the-examples), then:
 
 ```
-pip install agent-release-witness
 cd docs/guide/helpdesk/forensics
 python make_trace.py broken
 python make_trace.py fixed
@@ -128,7 +124,13 @@ Multiple records observed
 ```
 
 `--show-labels` keeps the real names (by default they are hidden). The command
-exits 0 even when it finds a problem. The timeline from `evidence.json`:
+exits 0 even when it finds a problem, and it prints only the verdict and the
+counts. The timeline is in `evidence.json` and in `report.html`. To print it as
+text, use the helper (its output is shortened below to the timeline lines):
+
+```
+python show_timeline.py report-broken/evidence.json
+```
 
 ```
   +  0.0s  helpdesk-assistant  handle request       INTERNAL OK
@@ -139,43 +141,42 @@ exits 0 even when it finds a problem. The timeline from `evidence.json`:
   operation operation-1: 2 attempts, 2 receipts, outcome multiple_records_observed
 ```
 
-Read it from the top. The first `create_ticket` call (attempt 1) was saved by the
-ticket store one second later, at +5 s, and then the reply never reached the
-assistant: the call ended in a `TimeoutError` at +35 s. The assistant tried
-again (attempt 2) at +36 s without checking whether the first had worked. The
-ticket store saved a second ticket. One operation id, two attempts, two saved
-records. The report's own words: "Receipts report 2 distinct records for
-operation-1. The mapping declares that this operation intends one record."
+Read it from the top. Attempt 1 was saved by the ticket store at +5 s, and then
+the reply never reached the assistant: the call ended in a `TimeoutError` at
++35 s. The assistant tried again (attempt 2) at +36 s without checking whether
+the first had worked, and the ticket store saved a second ticket. One operation
+id, two attempts, two saved records. The report says: "Receipts report 2
+distinct records for operation-1."
 
-So the answer to "who did it" is: two things together. A reply was lost, and
-the assistant retried without a lookup, while the ticket tools did not
-recognise a repeated request. The trace holds one request from the employee and
-one operation id. Nothing in it shows a second request.
-
+So "who did it" has a two-part answer. A reply was lost, and the assistant
+retried without a lookup, while the ticket tools did not recognise a repeated
+request. The trace holds one request from the employee and one operation id.
 The report shows `record-1` and `record-2`, not 5003 and 5004: the tool
 replaces record ids with labels.
 
 ### The repaired case
 
-The repair has two parts. The retry sends the same operation id (it already
-did), and the ticket tools answer a repeated operation id with the ticket they
-saved the first time. In the `fixed` file the second save is replaced by "return
-first ticket", which reports ticket 5003 again:
+The retry already sends the same operation id. The repair is that the ticket
+tools answer a repeated operation id with the ticket they saved the first time.
+In the `fixed` file the second save is replaced by "return first ticket",
+which reports ticket 5003 again:
 
 ```
 arw forensics analyze traces-fixed.otlp.json --trace-id 0f1e2d3c4b5a69788796a5b4c3d2e1f0 \
     --mapping mapping.json --show-labels --out report-fixed
+python show_timeline.py report-fixed/evidence.json
 ```
 
 ```
 One record observed
 5 spans, 4 findings.
+  + 36.0s  ticket-store        return first ticket  SERVER   OK
   operation operation-1: 2 attempts, 1 receipts, outcome one_record_observed
 ```
 
-The timeout and the retry are still reported. What changed is that two
-attempts now lead to one record. The clean request gives `One record observed`,
-`3 spans, 0 findings`, in both files.
+The timeout and the retry are still reported. What changed is that two attempts
+now lead to one record. The clean request gives `One record observed` in both
+files.
 
 **The fixed trace is written by hand to show what a repaired system would
 emit.** It is not proof that a real repair works. The proof is a new trace from
@@ -183,7 +184,10 @@ the repaired system, analysed the same way.
 
 ### Evidence for the release gate
 
-The two `evidence.json` files are saved for part 7 ([7] GateWitness):
+The two `evidence.json` files are saved for part 7 ([7] GateWitness), which gates
+release 2.1. They were copied by hand, with
+`cp report-broken/evidence.json ../evidence/broken/forensics-duplicate-ticket.json`
+and the same for `report-fixed` and `fixed`:
 
 - [`evidence/broken/forensics-duplicate-ticket.json`](helpdesk/evidence/broken/forensics-duplicate-ticket.json):
   `arw gate inspect` says verdict `multiple_records_observed`, usable yes, one `high` finding.
@@ -192,15 +196,15 @@ The two `evidence.json` files are saved for part 7 ([7] GateWitness):
 
 ### The second half: a regression test
 
-Incident Forensics can also turn a saved model history into a pytest test, so
-that the same failure is caught in CI. The repository's own tutorial is in
-[`packages/incident-forensics/examples/regression-tutorial/`](../../packages/incident-forensics/examples/regression-tutorial/README.md).
-**It is about alert routing, not tickets**: the model asked for priority-2
-routing and the application chose the wrong queue.
+Incident Forensics can also turn a saved model history into a pytest test. The
+repository's own [tutorial](../../packages/incident-forensics/examples/regression-tutorial/README.md)
+**is about alert routing, not tickets**: the model asked for priority-2 routing
+and the application chose the wrong queue.
 
-**This was not run for this page.** The tutorial needs `pydantic-ai-slim==1.107.10`
-and `pytest==9.2.0`. Here `pydantic_ai` is not installed and pytest is 9.1.1, and
-the guide installs nothing for a page. The README's commands:
+This optional tutorial needs the packages listed in its own requirements file
+(`pydantic-ai-slim==1.107.10` and `pytest==9.2.0`). Run it in a separate virtual
+environment, following its README. It was not run for this guide. The README's
+commands:
 
 ```
 cd packages/incident-forensics/examples/regression-tutorial
@@ -210,45 +214,40 @@ python -m pytest -q generated/test_regression.py
 ```
 
 The README says the single test should pass, and fail after you change one
-comparison in `alert_app.py`. Run it in a fresh virtual environment.
+comparison in `alert_app.py`.
 
 The duplicate-ticket failure is not a model history, so `export-test` does not
-apply to it. Its lasting protection is a pre-release scenario that loses the
-reply on purpose. Part 6 does that.
+apply. Its lasting protection is a pre-release scenario that loses the reply on
+purpose. Part 6 does that.
 
 ## How a team puts it to work
 
 **Step 1. Send traces to one place.** *Platform and observability team.* The
 assistant, ticket tools and ticket integration emit spans with one trace id.
-
-**Step 2. Add the business facts before any incident.** *Developers of the
-ticket tools and the assistant.* The assistant adds an operation id that stays
+**Step 2. Add the business facts before any incident, and write the mapping.**
+*Developers of the ticket tools and the assistant.* The assistant adds an operation id that stays
 the same across retries, and an attempt number starting at 1. The ticket store
 emits an event after the save is committed, carrying the stored ticket id.
 Without these the trace still gives a timeline, but not the record count.
 
-**Step 3. Write the mapping once.** *Developers.* Keep `mapping.json` with the code.
-
-**Step 4. Export, list, analyse.** *Level-2 support.* Export the trace as OTLP
+**Step 3. Export, list, analyse.** *Level-2 support.* Export the trace as OTLP
 JSON (the tool connects to no system), run `list`, then `analyze --mapping`, and
 hand `evidence.json` to the developers.
 
-**Step 5. Repair and compare.** *Developers.* Make the retry look up first, or
+**Step 4. Repair and compare.** *Developers.* Make the retry look up first, or
 make the ticket tools idempotent. Analyse a trace from the repaired system; the
 verdict should change to `one_record_observed`.
 
-**Step 6. Keep the lesson.** *QA automation engineer.* For model-history
+**Step 5. Keep the lesson.** *QA automation engineer.* For model-history
 failures, export a regression test. For this one, add a pre-release scenario
 that loses the reply on purpose.
 
 ## Questions a sceptical architect asks
 
 **Could we not do this with our trace viewer?** Mostly yes. The viewer shows the
-same spans. The tool adds a count of saved records per operation and a result
-file a gate can read. If you only investigate by hand, the viewer may be enough.
-
-**Does it find the cause by itself?** No. It orders events and marks timeouts,
-errors and retries. A person decides.
+same spans. The tool adds the record count per operation and a result file a
+gate can read. A person still decides the cause. For hand investigation only,
+the viewer may be enough.
 
 **What if we did not add the receipts before the incident?** Then the trace
 cannot show how many tickets were saved. A missing receipt leaves the result
@@ -259,12 +258,13 @@ reported. The event must fire after the commit and carry the stored id, not a
 response id or a queue id.
 
 **Can it follow a retry that starts a new trace, or a sampled trace?** No. One
-report covers one trace, and one observed id establishes only what appears in
-the export. A sampled-away span or a broken parent chain can hide a second
-record.
+report covers one trace, and a sampled-away span can hide a second record.
+Input must be OTLP JSON, up to 32 MiB and 20,000 spans.
 
-**Does it read our telemetry format?** It reads OTLP JSON, up to 32 MiB and
-20,000 spans. Other formats must be converted first.
+**Can two receipt events mean the same ticket was returned twice?** Yes. What
+counts is the number of distinct saved ids within one operation. The repaired
+trace on this page is that case: two receipts, one id, and the tool reports
+`one_record_observed`.
 
 **Will the exported test catch the duplicate tickets?** No. It replays model
 replies from a Pydantic AI history, the only format the README documents.
@@ -287,13 +287,17 @@ checks as a regression test. The team can now say, for a failure in production,
 what happened in order, which attempt created which record, and whether a repair
 changed the outcome. What it cannot do yet is cause that failure on purpose
 before release, on an agent whose mistakes cost more than a duplicate ticket.
-That is [6] AIOps Pack.
-
-## Next
-
-Part 6, AIOps Pack. It injects the same lost-reply failure on purpose, before
-release, on an operations agent that silences alerts during maintenance of the
-help-desk portal. Does the agent keep its promises when a tool reply is lost?
+That is [6] AIOps Pack. [7] GateWitness decides release 2.1 in part 7.
 
 Reference for everything on this page: [Incident Forensics README](../../packages/incident-forensics/README.md),
 [regression-test guide](../../packages/incident-forensics/docs/regression-tests.md).
+
+---
+
+**Next: [Part 6. does the operations agent survive a lost reply?](06-aiops-pack.md)**
+
+Part 6 injects the same lost-reply failure on purpose, before release, on an
+operations agent that silences alerts during maintenance of the help-desk portal.
+Its results feed part 7, the gate for release 2.1.
+
+Previous: [Part 4](04-costwitness.md) | [Guide index](README.md)
