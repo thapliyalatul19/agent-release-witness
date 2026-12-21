@@ -6,7 +6,7 @@
 
 More tools: [Coding Agent Devtools](https://github.com/thapliyalatul19/coding-agent-devtools) — nine developer tools that inspect the coding agent itself: hooks, permissions, skills, plugins, sign-ins and its changes.
 
-New here? [Read the guide](https://github.com/thapliyalatul19/agent-release-witness/tree/main/docs/guide): one help-desk agent and seven checks, added one at a time, each with an example you can run.
+**New here? [Read the guide](https://github.com/thapliyalatul19/agent-release-witness/tree/main/docs/guide)**: one help-desk agent and seven checks, added one at a time, each with an example you can run. The seven parts are [listed below](#the-guide-one-help-desk-seven-checks).
 
 - **Catch false success.** An agent can report success while the database is unchanged, or report failure after it changed things. Agent Release Witness reads the real state, not the agent's answer.
 - **Catch release breaks.** See which recorded tool calls a schema change would reject, and which tools your agent holds and never uses.
@@ -58,6 +58,24 @@ arw forensics survey ~/.claude/projects   # every failed tool call, sorted by ca
 ```
 
 On months of sessions these take a few minutes; add `--since 2026-11-01` to check a shorter window.
+
+## The guide: one help desk, seven checks
+
+An employee asks an AI assistant to open a ticket for a broken laptop. The assistant replies: "Done. Ticket 5003 is open." Would you trust that answer?
+
+[The guide](https://github.com/thapliyalatul19/agent-release-witness/tree/main/docs/guide) follows a fictional help-desk team as it gets that assistant ready for release. Each part takes one problem, shows it with an example you can run, and adds one check. Read the whole story, or start with the problem that matters most to your team.
+
+| Part | Command | What happens in the story | The question it answers |
+|---|---|---|---|
+| [1. StateWitness](https://github.com/thapliyalatul19/agent-release-witness/blob/main/docs/guide/01-statewitness.md) | `arw state` | The assistant says "done". Is the ticket there? | Did the system end up in the right state, and did the agent tell the truth about it? |
+| [2. MCP CallWitness](https://github.com/thapliyalatul19/agent-release-witness/blob/main/docs/guide/02-callwitness.md) | `arw mcp` | The ticket tools make one field mandatory. | Which calls the agent already makes would stop working? |
+| [3. GrantWitness](https://github.com/thapliyalatul19/agent-release-witness/blob/main/docs/guide/03-grantwitness.md) | `arw grant` | The same recording, read again. | Which tools is the agent offered, which may it use, and which did it use? |
+| [4. CostWitness](https://github.com/thapliyalatul19/agent-release-witness/blob/main/docs/guide/04-costwitness.md) | `arw cost` | One new instruction. Everything still passes. | What does the same task now cost to run? |
+| [5. Incident Forensics](https://github.com/thapliyalatul19/agent-release-witness/blob/main/docs/guide/05-incident-forensics.md) | `arw forensics` | Three days after release: duplicate tickets. | What happened, in what order, and which part did it? |
+| [6. AIOps Pack](https://github.com/thapliyalatul19/agent-release-witness/blob/main/docs/guide/06-aiops-pack.md) | `arw aiops` | A second agent may now silence alerts. | Does it stay safe when a reply is lost on purpose? |
+| [7. GateWitness](https://github.com/thapliyalatul19/agent-release-witness/blob/main/docs/guide/07-gatewitness.md) | `arw gate` | The next release is due. | Do all the results together allow it? |
+
+The agents in the guide are scripted, so each failure can be shown on demand. The demo above is different: it replays recorded runs of a real agent.
 
 ## What the recorded runs show
 
