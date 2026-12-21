@@ -1,0 +1,23 @@
+# The release policy for the help-desk assistant. One check per kind of evidence.
+release: help-desk assistant 2.0 rc1
+fail_on: high
+checks:
+  - id: outcome              # part 1: is the ticket really there?
+    kind: statewitness
+    files: evidence/broken/statewitness-*.json
+  - id: tool-upgrade         # part 2: do recorded calls pass the new ticket tools?
+    kind: callwitness
+    files: evidence/broken/callwitness-*.json
+  - id: permissions          # part 3: only granted tools, inside their limits?
+    kind: grantwitness
+    files: evidence/broken/grantwitness-*.json
+  - id: cost                 # part 4: is each task inside its cost budget?
+    kind: witness-result
+    files: evidence/broken/costwitness-*.json
+  - id: duplicate-tickets    # part 5: does the replayed incident still make two records?
+    kind: incident-forensics
+    files: evidence/broken/forensics-*.json
+  - id: alert-silences       # part 6: does the operations agent survive a lost reply?
+    kind: aiops-pack
+    files: evidence/broken/aiops-*.json
+

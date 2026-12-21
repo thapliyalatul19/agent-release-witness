@@ -1,0 +1,12 @@
+# FICTIONAL prices for the guide. They are not any provider's rates.
+schema_version: "1.0"
+as_of: "2026-12-21"
+currency: USD
+missing_cache: unknown
+description: Made-up text-token prices for the help-desk example only.
+models:
+  helpdesk-demo/model-s:
+    input_per_million: 3.00
+    output_per_million: 12.00
+    cache_read_per_million: 0.30
+    cache_write_per_million: 3.75

@@ -1,0 +1,191 @@
+{
+  "tool": "grantwitness",
+  "version": "0.1.1",
+  "generated_at": "2026-12-21T19:56:51+00:00",
+  "agent": "help-desk-assistant",
+  "verdict": "FAIL",
+  "exit_code": 1,
+  "headline": "2 findings fail the gate: 1 UNGRANTED_CALL, 1 LIMIT_EXCEEDED.",
+  "strict": false,
+  "catalog_source": "the call logs",
+  "has_allowlist": true,
+  "summary": {
+    "offered": 8,
+    "held": 4,
+    "used": 5,
+    "calls": 6,
+    "failed_calls": 0,
+    "logs": 1,
+    "limit_checks": 2,
+    "limit_checks_unchecked": 0,
+    "high": 2,
+    "medium": 3,
+    "low": 0
+  },
+  "findings": [
+    {
+      "code": "UNGRANTED_CALL",
+      "severity": "high",
+      "tool": "change_priority",
+      "message": "`change_priority` was called 1 time and the allowlist does not grant it.",
+      "detail": [
+        "Seen at events.ndjson:13.",
+        "Risk: write."
+      ],
+      "gates": true
+    },
+    {
+      "code": "LIMIT_EXCEEDED",
+      "severity": "high",
+      "tool": "create_ticket",
+      "message": "`create_ticket` was called 1 time outside a limit: `priority` breaks one_of: ['P3', 'P4'].",
+      "detail": [
+        "events.ndjson:11  priority=\"P1\""
+      ],
+      "gates": true
+    },
+    {
+      "code": "EXPOSED_UNGRANTED",
+      "severity": "medium",
+      "tool": "approve_hardware",
+      "message": "The server offers `approve_hardware` and the allowlist does not grant it.",
+      "detail": [
+        "Risk: write.",
+        "Nothing called it. Check that the client hides it from the agent."
+      ],
+      "gates": false
+    },
+    {
+      "code": "EXPOSED_UNGRANTED",
+      "severity": "medium",
+      "tool": "delete_ticket",
+      "message": "The server offers `delete_ticket` and the allowlist does not grant it.",
+      "detail": [
+        "Risk: destructive.",
+        "Nothing called it. Check that the client hides it from the agent."
+      ],
+      "gates": false
+    },
+    {
+      "code": "EXPOSED_UNGRANTED",
+      "severity": "medium",
+      "tool": "export_all_tickets",
+      "message": "The server offers `export_all_tickets` and the allowlist does not grant it.",
+      "detail": [
+        "Risk: read-only (marked high by the policy file).",
+        "Nothing called it. Check that the client hides it from the agent."
+      ],
+      "gates": false
+    }
+  ],
+  "tools": [
+    {
+      "tool": "approve_hardware",
+      "risk": "write",
+      "severity": "medium",
+      "risk_note": "",
+      "offered": true,
+      "granted": false,
+      "calls": 0,
+      "ok": 0,
+      "errors": 0,
+      "last_used": "",
+      "status": "offered, not granted"
+    },
+    {
+      "tool": "change_priority",
+      "risk": "write",
+      "severity": "medium",
+      "risk_note": "",
+      "offered": true,
+      "granted": false,
+      "calls": 1,
+      "ok": 1,
+      "errors": 0,
+      "last_used": "2026-12-21T19:55:12.591+00:00",
+      "status": "called, not granted"
+    },
+    {
+      "tool": "create_ticket",
+      "risk": "write",
+      "severity": "medium",
+      "risk_note": "",
+      "offered": true,
+      "granted": true,
+      "calls": 2,
+      "ok": 2,
+      "errors": 0,
+      "last_used": "2026-12-21T19:55:12.571+00:00",
+      "status": "used"
+    },
+    {
+      "tool": "delete_ticket",
+      "risk": "destructive",
+      "severity": "high",
+      "risk_note": "",
+      "offered": true,
+      "granted": false,
+      "calls": 0,
+      "ok": 0,
+      "errors": 0,
+      "last_used": "",
+      "status": "offered, not granted"
+    },
+    {
+      "tool": "export_all_tickets",
+      "risk": "read-only",
+      "severity": "high",
+      "risk_note": "marked high by the policy file",
+      "offered": true,
+      "granted": false,
+      "calls": 0,
+      "ok": 0,
+      "errors": 0,
+      "last_used": "",
+      "status": "offered, not granted"
+    },
+    {
+      "tool": "get_ticket",
+      "risk": "read-only",
+      "severity": "low",
+      "risk_note": "",
+      "offered": true,
+      "granted": true,
+      "calls": 1,
+      "ok": 1,
+      "errors": 0,
+      "last_used": "2026-12-21T19:55:12.541+00:00",
+      "status": "used"
+    },
+    {
+      "tool": "search_knowledge",
+      "risk": "read-only",
+      "severity": "low",
+      "risk_note": "",
+      "offered": true,
+      "granted": true,
+      "calls": 1,
+      "ok": 1,
+      "errors": 0,
+      "last_used": "2026-12-21T19:55:12.509+00:00",
+      "status": "used"
+    },
+    {
+      "tool": "update_ticket",
+      "risk": "write",
+      "severity": "medium",
+      "risk_note": "",
+      "offered": true,
+      "granted": true,
+      "calls": 1,
+      "ok": 1,
+      "errors": 0,
+      "last_used": "2026-12-21T19:55:12.555+00:00",
+      "status": "used"
+    }
+  ],
+  "warnings": [
+    "Only 6 calls in 1 log. \"Never called\" means never called in these logs, so audit more runs before removing a grant."
+  ],
+  "incomplete_sources": []
+}

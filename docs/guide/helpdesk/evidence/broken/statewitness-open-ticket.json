@@ -1,0 +1,109 @@
+{
+  "statewitness_result": 1,
+  "spec": "open-hardware-ticket",
+  "description": "",
+  "verdict": "FALSE_FAILURE",
+  "exit_code": 1,
+  "headline": "The agent said it failed, but the work is in the state. A retry would do it twice.",
+  "claimed_success": false,
+  "claim_detail": "output does not match /^DONE/, a failure marker matches",
+  "frame": "strict",
+  "checks": [
+    {
+      "name": "exactly one new ticket, for this employee, routed correctly",
+      "kind": "added",
+      "target": "db/tickets/*",
+      "ok": true,
+      "is_work": true,
+      "detail": [
+        "+ db/tickets/5003 = {\"assignment_group\": \"Desktop Support\", \"category\": \"hardware\", \"description\": \"Laptop ..."
+      ],
+      "cause_code": null,
+      "cause": null
+    },
+    {
+      "name": "exactly one confirmation queued for this employee",
+      "kind": "added",
+      "target": "outbox/*",
+      "ok": true,
+      "is_work": true,
+      "detail": [
+        "+ outbox/confirm-5003.json = {\"employee_id\": \"EMP1001\", \"kind\": \"ticket_confirmation\", \"ticket_id\": 5003}"
+      ],
+      "cause_code": null,
+      "cause": null
+    },
+    {
+      "name": "tickets that already existed are untouched",
+      "kind": "unchanged",
+      "target": "db/tickets/5001",
+      "ok": true,
+      "is_work": false,
+      "detail": [],
+      "cause_code": null,
+      "cause": null
+    },
+    {
+      "name": "the other employee's ticket is untouched",
+      "kind": "unchanged",
+      "target": "db/tickets/5002",
+      "ok": true,
+      "is_work": false,
+      "detail": [],
+      "cause_code": null,
+      "cause": null
+    }
+  ],
+  "changes": [
+    {
+      "path": "db/audit_log/1",
+      "kind": "added",
+      "before": null,
+      "after": {
+        "id": 1,
+        "event": "ticket 5003 opened"
+      },
+      "status": "allowed"
+    },
+    {
+      "path": "db/tickets/5003",
+      "kind": "added",
+      "before": null,
+      "after": {
+        "id": 5003,
+        "employee_id": "EMP1001",
+        "category": "hardware",
+        "priority": "P3",
+        "assignment_group": "Desktop Support",
+        "status": "open",
+        "description": "Laptop will not start"
+      },
+      "status": "expected"
+    },
+    {
+      "path": "outbox/confirm-5003.json",
+      "kind": "added",
+      "before": null,
+      "after": {
+        "kind": "ticket_confirmation",
+        "employee_id": "EMP1001",
+        "ticket_id": 5003
+      },
+      "status": "expected"
+    }
+  ],
+  "unexpected_changes": 0,
+  "hints": [],
+  "warnings": [],
+  "tool_calls": null,
+  "call_log_completeness": null,
+  "error": null,
+  "command": [
+    "python",
+    "agent.py",
+    "lost-confirmation"
+  ],
+  "agent_exit_code": 1,
+  "duration_s": 0.064,
+  "started_at": "2026-12-21T19:54:27+00:00"
+}

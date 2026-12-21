@@ -1,0 +1,7 @@
+{
+  "operation_id_attribute": "ticket.operation.id",
+  "attempt_attribute": "ticket.attempt",
+  "receipt_service": "ticket-store",
+  "receipt_event": "ticket.persisted",
+  "receipt_id_attribute": "ticket.id"
+}

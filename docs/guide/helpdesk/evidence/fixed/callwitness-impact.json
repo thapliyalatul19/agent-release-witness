@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "summary": {
+    "total": 6,
+    "regression": 0,
+    "retained": 6,
+    "baseline_invalid": 0,
+    "recovered": 0
+  },
+  "calls": [
+    {
+      "id": "helpdesk:3",
+      "workflow": "helpdesk",
+      "tool": "search_knowledge",
+      "status": "retained",
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "helpdesk:5",
+      "workflow": "helpdesk",
+      "tool": "create_ticket",
+      "status": "retained",
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "helpdesk:7",
+      "workflow": "helpdesk",
+      "tool": "get_ticket",
+      "status": "retained",
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "helpdesk:9",
+      "workflow": "helpdesk",
+      "tool": "update_ticket",
+      "status": "retained",
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "helpdesk:11",
+      "workflow": "helpdesk",
+      "tool": "create_ticket",
+      "status": "retained",
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "helpdesk:13",
+      "workflow": "helpdesk",
+      "tool": "change_priority",
+      "status": "retained",
+      "before": [],
+      "after": []
+    }
+  ],
+  "coverage": {
+    "baseline_tools": [
+      "approve_hardware",
+      "change_priority",
+      "create_ticket",
+      "delete_ticket",
+      "export_all_tickets",
+      "get_ticket",
+      "search_knowledge",
+      "update_ticket"
+    ],
+    "candidate_tools": [
+      "approve_hardware",
+      "change_priority",
+      "create_ticket",
+      "delete_ticket",
+      "export_all_tickets",
+      "get_ticket",
+      "search_knowledge",
+      "update_ticket"
+    ],
+    "observed_tools": [
+      "change_priority",
+      "create_ticket",
+      "get_ticket",
+      "search_knowledge",
+      "update_ticket"
+    ],
+    "unobserved_candidate_tools": [
+      "approve_hardware",
+      "delete_ticket",
+      "export_all_tickets"
+    ]
+  },
+  "catalog": {
+    "added": [],
+    "removed": [],
+    "changed_input": []
+  }
+}

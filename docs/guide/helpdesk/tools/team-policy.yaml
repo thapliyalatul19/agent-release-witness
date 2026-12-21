@@ -1,0 +1,16 @@
+# What the team meant to grant the help-desk assistant.
+agent: help-desk-assistant
+
+grant:
+  - create_ticket
+  - get_ticket
+  - update_ticket
+  - search_knowledge
+
+limits:
+  create_ticket:
+    priority: {one_of: [P3, P4]}   # P1 and P2 are set by a person
+
+risk:
+  # The server marks this read-only. It returns every employee's tickets.
+  export_all_tickets: high

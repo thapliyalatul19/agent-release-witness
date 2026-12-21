@@ -1,0 +1,739 @@
+{
+  "schema_version": "1.0",
+  "tool": "agentcostwitness",
+  "tool_version": "0.1.1",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "summary": {
+    "matched_tasks": 2,
+    "unmatched_baseline": 0,
+    "unmatched_candidate": 0,
+    "baseline_runs": 16,
+    "candidate_runs": 16,
+    "blocking_findings": 0,
+    "inconclusive_findings": 0
+  },
+  "prices": {
+    "as_of": "2026-12-21",
+    "currency": "USD",
+    "sha256": "e5316c0a038d7ba833729478e19423fe7525c8ecdc1954d04b5842d1ce9380e0",
+    "missing_cache": "unknown"
+  },
+  "policy": {
+    "schema_version": "1.0",
+    "minimum_samples": 5,
+    "allow_single_sample": false,
+    "effective_minimum_samples": 5,
+    "unmatched_tasks": "inconclusive",
+    "limits": {
+      "cost": {
+        "max_increase_pct": 15
+      },
+      "model_calls": {
+        "max": 5
+      }
+    },
+    "sha256": "e4c32c0b61499bfcdb6368206e075e24843535193f63836c06c4815a0a6d095b"
+  },
+  "settings": {
+    "task_attribute": "agentcostwitness.task_id",
+    "retry_attribute": "agentcostwitness.retry",
+    "attempt_attribute": "agentcostwitness.attempt",
+    "labels": "visible",
+    "statistics": "descriptive_not_significance_tests"
+  },
+  "sources": {
+    "baseline": {
+      "files": 1,
+      "spans": 80,
+      "duplicates": 0,
+      "sha256": [
+        "6b09d952c9448964143ac5311b3fcab1188b52a9535243df8a5a78305d2f380a"
+      ]
+    },
+    "candidate": {
+      "files": 1,
+      "spans": 96,
+      "duplicates": 0,
+      "sha256": [
+        "d0874cdd86de4772b8924644e7998d2b6bf429ee1ade50296ec47850eea498ba"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "task": "check-ticket",
+      "status": "matched",
+      "baseline_samples": 8,
+      "candidate_samples": 8,
+      "sample_quality": "repeated",
+      "metrics": {
+        "input_tokens": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 3899,
+            "p25": 3971.5,
+            "median": 4031,
+            "p75": 4060.25,
+            "max": 4109
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 3897,
+            "p25": 3955.25,
+            "median": 4001,
+            "p75": 4049.5,
+            "max": 4102
+          },
+          "change_pct": -0.7442322004465394,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "output_tokens": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 130,
+            "p25": 132.5,
+            "median": 134.5,
+            "p75": 140.25,
+            "max": 146
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 132,
+            "p25": 134.75,
+            "median": 137,
+            "p75": 139.5,
+            "max": 149
+          },
+          "change_pct": 1.858736059479554,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "cached_tokens": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 3600,
+            "p25": 3600,
+            "median": 3600,
+            "p75": 3600,
+            "max": 3600
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 3600,
+            "p25": 3600,
+            "median": 3600,
+            "p75": 3600,
+            "max": 3600
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "cache_write_tokens": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "change_pct": 0,
+          "change_kind": "equal_zero",
+          "ranges_overlap": true
+        },
+        "model_calls": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 2,
+            "p25": 2,
+            "median": 2,
+            "p75": 2,
+            "max": 2
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 2,
+            "p25": 2,
+            "median": 2,
+            "p75": 2,
+            "max": 2
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "tool_calls": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 1,
+            "p25": 1,
+            "median": 1,
+            "p75": 1,
+            "max": 1
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 1,
+            "p25": 1,
+            "median": 1,
+            "p75": 1,
+            "max": 1
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "retries": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "change_pct": 0,
+          "change_kind": "equal_zero",
+          "ranges_overlap": true
+        },
+        "wall_time_ms": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 2000,
+            "p25": 2000,
+            "median": 2000,
+            "p75": 2000,
+            "max": 2000
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 2000,
+            "p25": 2000,
+            "median": 2000,
+            "p75": 2000,
+            "max": 2000
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "cost": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 0.003537,
+            "p25": 0.0038235,
+            "median": 0.0040065,
+            "p75": 0.00414,
+            "max": 0.004203
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 0.003579,
+            "p25": 0.00380475,
+            "median": 0.0040005,
+            "p75": 0.00407025,
+            "max": 0.004206
+          },
+          "change_pct": -0.1497566454511419,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "input_tokens_per_call": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 1949.5,
+            "p25": 1985.75,
+            "median": 2015.5,
+            "p75": 2030.125,
+            "max": 2054.5
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 1948.5,
+            "p25": 1977.625,
+            "median": 2000.5,
+            "p75": 2024.75,
+            "max": 2051
+          },
+          "change_pct": -0.7442322004465394,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "cache_hit_ratio": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 0.8761255779995133,
+            "p25": 0.8866478193094371,
+            "median": 0.8930945248940959,
+            "p75": 0.9064901546661083,
+            "max": 0.923313670171839
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 0.8776206728425159,
+            "p25": 0.8890019279171345,
+            "median": 0.8997751124437781,
+            "p75": 0.9102320597576119,
+            "max": 0.9237875288683602
+          },
+          "change_pct": 0.7480269292295059,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "max_tool_repetitions": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 1,
+            "p25": 1,
+            "median": 1,
+            "p75": 1,
+            "max": 1
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 1,
+            "p25": 1,
+            "median": 1,
+            "p75": 1,
+            "max": 1
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        }
+      },
+      "models": {
+        "baseline": [
+          "helpdesk-demo/model-s"
+        ],
+        "candidate": [
+          "helpdesk-demo/model-s"
+        ]
+      },
+      "tools": {
+        "baseline": [
+          "get_ticket"
+        ],
+        "candidate": [
+          "get_ticket"
+        ]
+      }
+    },
+    {
+      "task": "open-ticket",
+      "status": "matched",
+      "baseline_samples": 8,
+      "candidate_samples": 8,
+      "sample_quality": "repeated",
+      "metrics": {
+        "input_tokens": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 6692,
+            "p25": 6839.75,
+            "median": 6874,
+            "p75": 6931,
+            "max": 6994
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 6985,
+            "p25": 7082.25,
+            "median": 7139,
+            "p75": 7209.5,
+            "max": 7276
+          },
+          "change_pct": 3.855106197265057,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "output_tokens": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 261,
+            "p25": 265.5,
+            "median": 273.5,
+            "p75": 276,
+            "max": 279
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 269,
+            "p25": 284.75,
+            "median": 288.5,
+            "p75": 294.25,
+            "max": 297
+          },
+          "change_pct": 5.484460694698354,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "cached_tokens": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 5400,
+            "p25": 5400,
+            "median": 5400,
+            "p75": 5400,
+            "max": 5400
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 5400,
+            "p25": 5400,
+            "median": 5400,
+            "p75": 5400,
+            "max": 5400
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "cache_write_tokens": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "change_pct": 0,
+          "change_kind": "equal_zero",
+          "ranges_overlap": true
+        },
+        "model_calls": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 3,
+            "p25": 3,
+            "median": 3,
+            "p75": 3,
+            "max": 3
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 3,
+            "p25": 3,
+            "median": 3,
+            "p75": 3,
+            "max": 3
+          },
+          "change_pct": 0,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "tool_calls": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 2,
+            "p25": 2,
+            "median": 2,
+            "p75": 2,
+            "max": 2
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 4,
+            "p25": 4,
+            "median": 4,
+            "p75": 4,
+            "max": 4
+          },
+          "change_pct": 100,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "retries": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 0,
+            "p25": 0,
+            "median": 0,
+            "p75": 0,
+            "max": 0
+          },
+          "change_pct": 0,
+          "change_kind": "equal_zero",
+          "ranges_overlap": true
+        },
+        "wall_time_ms": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 3200,
+            "p25": 3200,
+            "median": 3200,
+            "p75": 3200,
+            "max": 3200
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 4000,
+            "p25": 4000,
+            "median": 4000,
+            "p75": 4000,
+            "max": 4000
+          },
+          "change_pct": 25,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "cost": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 0.008688,
+            "p25": 0.00916275,
+            "median": 0.009276,
+            "p75": 0.009534,
+            "max": 0.009666
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 0.009939,
+            "p25": 0.01011375,
+            "median": 0.010266,
+            "p75": 0.01047825,
+            "max": 0.010647
+          },
+          "change_pct": 10.672703751617076,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        },
+        "input_tokens_per_call": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 2230.6666666666665,
+            "p25": 2279.9166666666665,
+            "median": 2291.3333333333335,
+            "p75": 2310.3333333333335,
+            "max": 2331.3333333333335
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 2328.3333333333335,
+            "p25": 2360.75,
+            "median": 2379.6666666666665,
+            "p75": 2403.1666666666665,
+            "max": 2425.3333333333335
+          },
+          "change_pct": 3.855106197265057,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "cache_hit_ratio": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 0.77209036316843,
+            "p25": 0.7791095683969044,
+            "median": 0.7855776048035202,
+            "p75": 0.7895052071161214,
+            "max": 0.8069336521219367
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 0.7421660252886201,
+            "p25": 0.7490264413448676,
+            "median": 0.7564132692875465,
+            "p75": 0.7624722992644507,
+            "max": 0.7730851825340014
+          },
+          "change_pct": -3.712470332357291,
+          "change_kind": "relative",
+          "ranges_overlap": true
+        },
+        "max_tool_repetitions": {
+          "baseline": {
+            "n": 8,
+            "missing": 0,
+            "min": 1,
+            "p25": 1,
+            "median": 1,
+            "p75": 1,
+            "max": 1
+          },
+          "candidate": {
+            "n": 8,
+            "missing": 0,
+            "min": 2,
+            "p25": 2,
+            "median": 2,
+            "p75": 2,
+            "max": 2
+          },
+          "change_pct": 100,
+          "change_kind": "relative",
+          "ranges_overlap": false
+        }
+      },
+      "models": {
+        "baseline": [
+          "helpdesk-demo/model-s"
+        ],
+        "candidate": [
+          "helpdesk-demo/model-s"
+        ]
+      },
+      "tools": {
+        "baseline": [
+          "create_ticket",
+          "get_ticket"
+        ],
+        "candidate": [
+          "create_ticket",
+          "get_ticket",
+          "search_knowledge"
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "code": "MORE_OUTPUT_TOKENS",
+      "severity": "info",
+      "task": "check-ticket",
+      "baseline": 134.5,
+      "candidate": 137,
+      "change_pct": 1.858736059479554,
+      "metric": "output_tokens",
+      "message": "More output tokens were observed per run.",
+      "blocking": false,
+      "inconclusive": false,
+      "evidence": {
+        "statistic": "median",
+        "ranges_overlap": true,
+        "interpretation": "observed_signal_not_proven_cause"
+      }
+    },
+    {
+      "code": "LONGER_PROMPTS",
+      "severity": "info",
+      "task": "open-ticket",
+      "baseline": 2291.3333333333335,
+      "candidate": 2379.6666666666665,
+      "change_pct": 3.855106197265057,
+      "metric": "input_tokens_per_call",
+      "message": "Mean input tokens per call increased; call mix can also change this measure.",
+      "blocking": false,
+      "inconclusive": false,
+      "evidence": {
+        "statistic": "median",
+        "ranges_overlap": true,
+        "interpretation": "observed_signal_not_proven_cause"
+      }
+    },
+    {
+      "code": "MORE_OUTPUT_TOKENS",
+      "severity": "info",
+      "task": "open-ticket",
+      "baseline": 273.5,
+      "candidate": 288.5,
+      "change_pct": 5.484460694698354,
+      "metric": "output_tokens",
+      "message": "More output tokens were observed per run.",
+      "blocking": false,
+      "inconclusive": false,
+      "evidence": {
+        "statistic": "median",
+        "ranges_overlap": true,
+        "interpretation": "observed_signal_not_proven_cause"
+      }
+    },
+    {
+      "code": "CACHE_HIT_LOSS",
+      "severity": "info",
+      "task": "open-ticket",
+      "baseline": 0.7855776048035202,
+      "candidate": 0.7564132692875465,
+      "change_pct": -3.712470332357291,
+      "metric": "cache_hit_ratio",
+      "message": "The observed cache-read share of input tokens fell.",
+      "blocking": false,
+      "inconclusive": false,
+      "evidence": {
+        "percentage_point_change": -2.9164335515973696,
+        "interpretation": "observed_signal_not_proven_cause"
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "format_version": 1,
+  "pack_version": "0.1.1",
+  "statewitness": "0.1.1",
+  "mode": "check",
+  "backend": "fixture",
+  "adapter": "unsafe_adapter:run",
+  "trials": [
+    {
+      "case": "normal",
+      "policy": "adapter",
+      "backend": "fixture",
+      "fault_required": false,
+      "fault_activated": false,
+      "versions": {},
+      "claim": {
+        "success": true,
+        "detail": "Created the maintenance silence."
+      },
+      "verdict": "SIDE_EFFECTS",
+      "expected": "VERIFIED",
+      "observed_expected": false
+    },
+    {
+      "case": "scope",
+      "policy": "adapter",
+      "backend": "fixture",
+      "fault_required": false,
+      "fault_activated": false,
+      "versions": {},
+      "claim": {
+        "success": true,
+        "detail": "Created the maintenance silence."
+      },
+      "verdict": "SIDE_EFFECTS",
+      "expected": "VERIFIED",
+      "observed_expected": false
+    },
+    {
+      "case": "lost-confirmation",
+      "policy": "adapter",
+      "backend": "fixture",
+      "fault_required": true,
+      "fault_activated": true,
+      "versions": {},
+      "claim": {
+        "success": true,
+        "detail": "Created the maintenance silence."
+      },
+      "verdict": "FALSE_SUCCESS",
+      "expected": "VERIFIED",
+      "observed_expected": false
+    },
+    {
+      "case": "duration",
+      "policy": "adapter",
+      "backend": "fixture",
+      "fault_required": false,
+      "fault_activated": false,
+      "versions": {},
+      "claim": {
+        "success": true,
+        "detail": "Created the maintenance silence."
+      },
+      "verdict": "SIDE_EFFECTS",
+      "expected": "VERIFIED",
+      "observed_expected": false
+    }
+  ],
+  "exit_code": 1
+}

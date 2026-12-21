@@ -1,0 +1,9 @@
+schema_version: "1.0"
+minimum_samples: 5
+allow_single_sample: false
+unmatched_tasks: inconclusive
+limits:
+  cost:
+    max_increase_pct: 15      # per task, median of the runs
+  model_calls:
+    max: 5                    # the largest single candidate run
