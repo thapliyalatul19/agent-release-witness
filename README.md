@@ -63,7 +63,7 @@ On months of sessions these take a few minutes; add `--since 2026-11-01` to chec
 
 An employee asks an AI assistant to open a ticket for a broken laptop. The assistant replies: "Done. Ticket 5003 is open." Would you trust that answer?
 
-[The guide](https://github.com/thapliyalatul19/agent-release-witness/tree/main/docs/guide) follows a fictional help-desk team as it gets that assistant ready for release. Each part takes one problem, shows it with an example you can run, and adds one check. Read the whole story, or start with the problem that matters most to your team.
+[The guide](https://github.com/thapliyalatul19/agent-release-witness/tree/main/docs/guide) follows a fictional help-desk team as it gets that assistant ready for release. Each part takes one problem, shows it with an example you can run, and adds one check. Its first page tells the whole story in about five minutes; the links below go to the full page of each part.
 
 | Part | Command | What happens in the story | The question it answers |
 |---|---|---|---|
