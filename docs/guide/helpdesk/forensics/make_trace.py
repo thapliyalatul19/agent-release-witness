@@ -1,3 +1,5 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
 """Write a SYNTHETIC OpenTelemetry trace file for the help-desk story.
 
 Nothing here is exported from a real system. A real team exports its traces

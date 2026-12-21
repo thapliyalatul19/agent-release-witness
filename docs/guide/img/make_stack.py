@@ -1,3 +1,5 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
 """Draw the "stack so far" picture for each part of the guide.
 
 Writes stack-1.svg ... stack-7.svg next to this file. Part N shows tools 1..N

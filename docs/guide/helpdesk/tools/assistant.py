@@ -1,3 +1,5 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
 """A scripted stand-in for the help-desk assistant that talks MCP. No model, no API key.
 
 It plays a fixed list of requests against the ticket tools. The server command

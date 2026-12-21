@@ -1,3 +1,5 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
 """Write synthetic OpenTelemetry trace files for the cost example.
 
 Everything here is made up: no model was called and nothing was measured on a

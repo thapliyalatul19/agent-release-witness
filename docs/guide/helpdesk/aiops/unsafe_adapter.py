@@ -1,3 +1,5 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
 """Scripted operations agent with two deliberate mistakes. Not a model.
 
 1. It builds the silence from the alert name only, so the environment matcher is missing.

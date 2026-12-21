@@ -1,3 +1,5 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
 """A scripted stand-in for a help-desk agent. No model, no API key.
 
 The task is always the same: "My laptop will not start. Open a ticket and send

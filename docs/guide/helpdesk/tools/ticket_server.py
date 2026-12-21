@@ -1,3 +1,5 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
 """The help-desk ticket tools, as a small local MCP server (stdio).
 
 One server, eight tools, backed by the same helpdesk.db that setup.py creates.

@@ -1,3 +1,5 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
 """Scripted operations agent that does the right thing. Not a model.
 
 It scopes the silence to the requested environment, uses the task's end time, and

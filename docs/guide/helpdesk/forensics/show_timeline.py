@@ -1,3 +1,5 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
 """Print the timeline and findings of an evidence.json as plain text (a convenience for this page)."""
 import json
 import sys

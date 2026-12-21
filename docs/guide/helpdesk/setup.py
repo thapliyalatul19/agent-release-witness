@@ -1,3 +1,5 @@
+# Copyright 2026 Atul Thapliyal
+# SPDX-License-Identifier: Apache-2.0
 """Create a small help-desk ticket system to test against.
 
 Writes helpdesk.db (SQLite) with two tickets that already exist, and an empty
